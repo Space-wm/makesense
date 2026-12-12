@@ -194,3 +194,10 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - 실수 #28: 웹 모드에서 기존 X2(Claude로 보내기)가 숨겨진 버튼을 눌러 실패 → X2는 아티팩트 환경(art:true)으로 실행.
 - 검사: 42/42 · 돌연변이(코드펜스 제거 삭제) → W1 실패 0/1, 복구 후 1/1 · 실제 http 서버+CSP에서 영상 로드·가짜 OpenAI 연결 OK, CSP 위반 0.
 - 미검증: 실제 키로 4개 회사 호출(CORS 포함), GitHub Pages 실제 주소.
+
+## v9.1 웹 보안 보강 · 원본 백업
+- 글꼴 자체 내장(web_assets/fonts, OFL) → 방문자 요청이 Google로 가지 않음. 실제 주소에서 외부 요청 0건 확인.
+- CSP: script-src = 인라인 스크립트 sha256만(빌드 때 자동 계산) · img/media = self·blob·data만 · font = self.
+- 검증: 주입한 스크립트 실행 안 됨(pwn=0), 외부 이미지·fetch 차단(위반 4건 기록), 정상 기능(예시·스틸 올리기·가짜 OpenAI 생성) 그대로.
+- 원본은 dev 브랜치(GitHub Pages가 내보내지 않음). 같은 폴더(dev/)로 두면 CSP 없는 사본이 같은 주소에서 열려 키 저장소를 공유하므로 브랜치로 분리.
+- 아티팩트도 같은 index.html로 발행: 1797073660-818a (아티팩트에서는 WEB=false라 기존 동작 그대로).
