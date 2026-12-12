@@ -236,3 +236,7 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 ## dev README (English, contributor guide)
 - `dev:README.md` rewritten in English: branch roles, one-file/two-places, layout, requirements, 8-step release flow, test groups, security rules.
 - Self-check against the code: the draft said `node tests/run.js W1 CLI` runs chosen tests. `run.js` reads no arguments, so that line was removed (mistake #30: describe only what the code does — check by grep before documenting).
+
+## v9.7 lead text
+- Subtitle under "Make sense" rewritten as one sentence + 3 points (Korean scene → model-ready English; fixed sentences in every scene; auto-repair). Size 19–26px display → 13px body.
+- 44/44 tests pass (U1 accessibility: contrast, no text under 12px). Screenshots lead_before.png / lead_after.png.
