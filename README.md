@@ -1,5 +1,7 @@
 # Make sense — source branch (`dev`)
 
+**English** · [한국어](README.ko.md)
+
 This branch holds the **source code, tests and build tools** for Make sense, a cinematic prompt studio for product films.
 
 - **Live site:** https://space-wm.github.io/makesense/ (served from the `main` branch)
