@@ -263,3 +263,9 @@ Measured first (desktop 1280, phone 390, dark; example loaded): 0 console errors
 - Phone: scene buttons wrapped one to a second line → deliberate 2×2 grid, label "펼치기·접기". ⋯ menu overflowed 5 px (right 395/390) → now 26–246 px.
 - Lens diagram SVG text 11 → 12 px. Example now has a product photo (first/s1.jpg) so step 0 is not "사진 없음". aria-label on 5 use-length inputs and the pitch concept field.
 - 44/44 pass.
+
+## v10.1 CSS cleanup (no visual change)
+- tools/prune_css.js (postcss): removes a declaration only when a LATER rule with the same selector, in the same @media/@supports context, sets the same property (and is !important if the earlier one was). Such a declaration can never apply. Custom properties, same-rule duplicates and fallbacks (color-mix, light-dark, oklab, dvh, -webkit-, :has) are left alone.
+- Result: 156 dead declarations + 22 empty rules removed; CSS 71.4 KB → 68.0 KB; file 342 KB → 337 KB.
+- Proof: computed style of every element (+ ::before/::after/::marker/::placeholder), sorted, before vs after in 21 states (1280/820/390 × light/dark × touch on phone × start/example/all open): 39,888 elements, 0 real differences. The 15 flagged once (⋯ 더보기 width 77.75 vs 71.5 px) were web-font load timing; re-run 4× gave 77.75 both. Pixel diff of the first screen: identical. 44/44 tests pass.
+- !important stays 31: those are the overrides that win; removing them needs a manual reorder (not done, would risk visual change).
