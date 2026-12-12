@@ -159,6 +159,29 @@ test('W1 웹 버전(키 각자): AI 연결 상자 · 복사 모드 GPT용 복사
   ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('makesense_ai'))).key==='','key saved without remember');
   await p.check('#ai_remember');ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('makesense_ai'))).key==='sk-test-123','key not remembered');
   ok(!p.errs.length,p.errs.join());await p.close()});
+test('LF 내 컴퓨터 저장: 폴더(크롬) · .zip(그 외) · 사진까지 저장 → 다시 열면 장면·스틸 그대로',async b=>{
+  /* folder: in-memory stand-in for the browser's directory handles */
+  const FS=()=>{const mk=(name)=>{const d={kind:'directory',name,kids:{},
+      getDirectoryHandle:async(n,o={})=>{if(!d.kids[n]){if(!o.create)throw new DOMException('x','NotFoundError');d.kids[n]=mk(n)}return d.kids[n]},
+      getFileHandle:async(n,o={})=>{if(!d.kids[n]){if(!o.create)throw new DOMException('x','NotFoundError');const f={kind:'file',name:n,blob:new Blob([]),createWritable:async()=>{const parts=[];return {write:async x=>parts.push(x),close:async()=>{f.blob=new Blob(parts)}}},getFile:async()=>new File([f.blob],n)};d.kids[n]=f}return d.kids[n]}};return d};
+    window.__root=mk('내 작업');window.__pick=()=>window.__root;window.showDirectoryPicker=async()=>window.__pick()};
+  const p=await page(b);await p.addInitScript(FS);await p.reload();await p.waitForTimeout(500);
+  await p.click('#exLoad');await p.waitForTimeout(300);await openScenes(p);await p.setInputFiles('input[data-still="1"]',path.resolve(__dirname,'..','first','s1.jpg'));await p.waitForTimeout(600);
+  const ko=await p.$eval('details.sc textarea[data-f="ko"]',t=>t.value);await p.fill('#pj_name','봄 캠페인');
+  await p.click('#lfSave');await p.waitForTimeout(800);ok(/저장했어요.*사진 [1-9]\d*장/.test(await p.$eval('#pj_msg',e=>e.textContent)),'folder save msg '+await p.$eval('#pj_msg',e=>e.textContent));
+  const saved=await p.evaluate(async()=>{const d=window.__root.kids['봄 캠페인'];return {json:!!d.kids['makesense.json'],img:Object.keys(d.kids.images.kids).length}});ok(saved.json&&saved.img>=1,'folder files '+JSON.stringify(saved));
+  await p.click('#pj_new');await okDlg(p);await p.evaluate(()=>window.__pick=()=>window.__root.kids['봄 캠페인']);
+  await p.click('#lfOpen');await p.waitForTimeout(800);await openScenes(p);
+  ok(await p.$eval('details.sc textarea[data-f="ko"]',t=>t.value)===ko,'scene text not restored');ok(await p.$eval('#pj_name',e=>e.value)==='봄 캠페인','name');
+  ok(await p.evaluate(()=>[...document.images].some(i=>i.src.startsWith('blob:')&&i.naturalWidth>0)),'still not restored');
+  /* zip: browsers without folder access */
+  const q=await b.newPage({viewport:{width:1200,height:900},acceptDownloads:true});q.errs=[];q.on('pageerror',e=>q.errs.push(e.message));await q.addInitScript(()=>{delete window.showDirectoryPicker;window.showDirectoryPicker=undefined});await q.goto(URL);await q.waitForTimeout(500);
+  ok(/\.zip/.test(await q.$eval('#lfSave',e=>e.textContent)),'zip label');
+  await q.click('#exLoad');await q.waitForTimeout(300);await openScenes(q);await q.setInputFiles('input[data-still="1"]',path.resolve(__dirname,'..','first','s1.jpg'));await q.waitForTimeout(600);
+  const [dl]=await Promise.all([q.waitForEvent('download'),q.click('#lfSave')]);const zp=path.resolve(__dirname,'out','lf_test.zip');await dl.saveAs(zp);
+  await q.click('#pj_new');await okDlg(q);await q.setInputFiles('#lfZip',zp);await q.waitForTimeout(800);await openScenes(q);
+  ok(await q.$eval('details.sc textarea[data-f="ko"]',t=>t.value)===ko,'zip scene text');ok(await q.evaluate(()=>[...document.images].some(i=>i.src.startsWith('blob:')&&i.naturalWidth>0)),'zip still');
+  ok(!p.errs.length&&!q.errs.length,p.errs.concat(q.errs).join());await p.close();await q.close()});
 test('C1 첫 결과물 캡션: 영상 왼쪽 끝에서 시작 · 한 줄(1440·1100)',async b=>{for(const w of [1440,1100]){const p=await page(b,{w});await p.evaluate(()=>document.getElementById('msTitle').open=true);await p.waitForTimeout(200);
   const r=await p.evaluate(()=>{const c=document.querySelector('.mst-cap'),v=document.querySelector('.mst-v');return [Math.round(c.getBoundingClientRect().left-v.getBoundingClientRect().left),c.scrollWidth>c.clientWidth,c.getClientRects().length,parseFloat(getComputedStyle(c).lineHeight)*1.5>c.clientHeight]});
   ok(r[0]===0,w+' caption starts at video edge: '+r[0]);ok(!r[1],w+' not cut');ok(r[3],w+' one line');await p.close()}});

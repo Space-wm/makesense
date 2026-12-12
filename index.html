@@ -800,7 +800,7 @@ textarea{line-height:1.6}
   <div class="proj" id="proj">
     <label>프로젝트<select id="pj_sel"></select></label>
     <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div>
+    <div class="row"><button class="sm" id="pj_save">저장</button><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div>
     <span class="note" id="pj_msg">저장소 연결 중…</span>
   </div>
 </aside>
@@ -1655,7 +1655,7 @@ const xmsg=t=>{$("xmsg").textContent=t};
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
 function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
-  for(const [name,text] of files){const nb=enc.encode(name),db=enc.encode(text),crc=crc32(db);
+  for(const [name,text] of files){const nb=enc.encode(name),db=text instanceof Uint8Array?text:enc.encode(text),crc=crc32(db);
     const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
     parts.push(new Uint8Array(h.buffer),nb,db);
     const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
@@ -2358,6 +2358,48 @@ $("pj_new").addEventListener("click",async()=>{if(dirty&&!(await ask("저장하�
 $("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 프로젝트를 먼저 고르세요.");return}const p=LIST.find(x=>x.id===cur);if(!(await ask((p?p.name:"이 프로젝트")+"를 삭제할까요? 되돌릴 수 없습니다.","삭제")))return;
   try{await STORE.del(cur);cur=null;$("pj_name").value="";drawProjects();msg("삭제했어요.")}catch(e){msg("삭제하지 못했어요.")}});
 
+
+/* ================= save to the person's own computer: a folder (Chrome, Edge) or a .zip (everywhere else) ================= */
+const LF_DIR=!!window.showDirectoryPicker&&window.self===window.top;let LFH=null;
+if(!LF_DIR){$("lfSave").textContent="💾 .zip으로 저장";$("lfOpen").textContent="📂 .zip 열기"}
+const lfName=()=>($("pj_name").value.trim()||"이름 없는 프로젝트").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60);
+/* full state with every picture, pictures written as files */
+async function lfPack(){const st=JSON.parse(JSON.stringify({ver:VER,name:$("pj_name").value.trim(),P,PROD,CH:{on:CH.on,list:CH.list},cuid,S,uid}));const files=[];let n=0;
+  const walk=async o=>{if(!o||typeof o!=="object")return;if(Array.isArray(o)){for(const x of o)await walk(x);return}
+    if(typeof o.url==="string"&&/^(blob:|\/_blob\/)/.test(o.url)){try{const b=await (await fetch(o.url)).blob();const ext=(b.type.split("/")[1]||"bin").replace("jpeg","jpg").replace(/[^a-z0-9]/g,"");const f="images/"+(++n)+"."+ext;files.push([f,new Uint8Array(await b.arrayBuffer()),b.type]);o.file=f;delete o.url;delete o.local;delete o.id}catch(e){}}
+    for(const k of Object.keys(o))await walk(o[k])};
+  await walk(st);return {json:JSON.stringify(st,null,1),files}}
+async function lfUnpack(json,read){const st=JSON.parse(json);if(st.ver!==VER)throw new Error("ver");
+  const walk=async o=>{if(!o||typeof o!=="object")return;if(Array.isArray(o)){for(const x of o)await walk(x);return}
+    if(typeof o.file==="string"&&/^images\/[\w.]+$/.test(o.file)){const b=await read(o.file);if(b){o.url=URL.createObjectURL(b);o.local=true}delete o.file}
+    for(const k of Object.keys(o))await walk(o[k])};
+  await walk(st);return st}
+function lfApply(st){cur=null;resetAll();restore(st);$("pj_name").value=st.name||"";drawAll();dirty=false;drawProjects()}
+$("lfSave").addEventListener("click",async()=>{try{msg("저장 준비 중…");const pk=await lfPack(),nm=lfName();
+  if(LF_DIR){if(!LFH){const root=await window.showDirectoryPicker({id:"makesense",mode:"readwrite"});LFH=await root.getDirectoryHandle(nm,{create:true})}
+    const im=await LFH.getDirectoryHandle("images",{create:true});
+    for(const [f,d] of pk.files){const w=await (await im.getFileHandle(f.slice(7),{create:true})).createWritable();await w.write(d);await w.close()}
+    const w=await (await LFH.getFileHandle("makesense.json",{create:true})).createWritable();await w.write(pk.json);await w.close();
+    msg("내 컴퓨터에 저장했어요 · 폴더 '"+LFH.name+"' · 사진 "+pk.files.length+"장 포함");dirty=false}
+  else{const z=makeZip([["makesense.json",pk.json],...pk.files.map(f=>[f[0],f[1]])]);await DL.save({filename:nm+".zip",data:z});msg(".zip으로 저장했어요 · 사진 "+pk.files.length+"장 포함 · '.zip 열기'로 다시 불러와요");dirty=false}
+ }catch(e){msg(e&&e.name==="AbortError"?"저장을 취소했어요.":"저장하지 못했어요. 다시 시도해 주세요.")}});
+async function lfLoad(json,read){if(dirty&&!(await ask("저장하지 않은 변경이 있어요. 내 컴퓨터의 프로젝트를 열까요?","열기")))return;
+  try{const st=await lfUnpack(json,read);lfApply(st);msg("내 컴퓨터에서 불러왔어요 · "+(st.name||"이름 없는 프로젝트"))}catch(e){msg(e&&e.message==="ver"?"다른 버전에서 저장한 프로젝트라 열 수 없어요.":"프로젝트 파일을 읽지 못했어요.")}}
+$("lfOpen").addEventListener("click",async()=>{if(!LF_DIR){$("lfZip").click();return}
+  try{const d=await window.showDirectoryPicker({id:"makesense",mode:"readwrite"});let jf;try{jf=await d.getFileHandle("makesense.json")}catch(e){msg("이 폴더에는 Make sense 프로젝트(makesense.json)가 없어요. 프로젝트 이름 폴더를 골라 주세요.");return}
+    LFH=d;const im=await d.getDirectoryHandle("images").catch(()=>null);
+    await lfLoad(await (await jf.getFile()).text(),async f=>{try{return await (await im.getFileHandle(f.slice(7))).getFile()}catch(e){return null}})}
+  catch(e){if(!(e&&e.name==="AbortError"))msg("폴더를 열지 못했어요.")}});
+/* our own zips are stored (no compression): read entries straight from the central directory */
+function unzipStored(buf){const v=new DataView(buf),u=new Uint8Array(buf),out={},dec=new TextDecoder();let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("zip");
+  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
+  for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),sz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);const name=dec.decode(u.subarray(p+46,p+46+nl));
+    if(m===0){const ln=v.getUint16(off+26,true),lx=v.getUint16(off+28,true),st=off+30+ln+lx;out[name]=u.slice(st,st+sz)}p+=46+nl+xl+cl}return out}
+$("lfZip").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const z=unzipStored(await f.arrayBuffer());if(!z["makesense.json"]){msg("Make sense에서 저장한 .zip이 아니에요.");return}
+    const mime=n=>/\.png$/.test(n)?"image/png":/\.webp$/.test(n)?"image/webp":/\.gif$/.test(n)?"image/gif":"image/jpeg";
+    await lfLoad(new TextDecoder().decode(z["makesense.json"]),async n=>z[n]?new Blob([z[n]],{type:mime(n)}):null)}catch(err){msg("이 .zip을 읽지 못했어요. 압축을 다시 하지 말고 받은 그대로 열어 주세요.")}});
+$("pj_new").addEventListener("click",()=>{LFH=null});
 /* ================= pitch view ================= */
 const safeUrl=u=>typeof u==="string"&&(/^\/_blob\//.test(u)||/^blob:/.test(u)||/^https:\/\//.test(u))?u:"";
 function thumbOf(s){const t=isVid(s)?byId(s.start):s;return t&&t.still?safeUrl(t.still.url):""}
