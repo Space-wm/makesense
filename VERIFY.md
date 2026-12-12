@@ -221,3 +221,9 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - 크롬·엣지: 폴더를 고르면 프로젝트이름/makesense.json + images/ 저장, "폴더에서 열기"로 사진까지 복원. 그 외·아티팩트: .zip 저장/열기(무압축, 자체 파서).
 - 테스트 LF(가짜 폴더 핸들 + 실제 zip 다운로드·업로드) · 돌연변이(사진 복원 제거) 0/1 → 복구 · 43/43.
 - 미검증: 헤드리스 크롬은 한글 파일명을 download로 바꿈(환경 문제로 추정, 실제 브라우저 확인 필요).
+
+## Higgsfield 웹 연동 조사 (2026-12-12)
+- 공개 API: api.higgsfield.ai, Authorization: Key KEY_ID:SECRET, 비동기(request_id→status_url), 업로드는 /files/generate-upload-url 사전서명 PUT. 문서: "브라우저에서 직접 호출 금지, 서버 측 키".
+- CORS 실측: console.higgsfield.ai만 허용, space-wm.github.io·higgsfield.ai·localhost는 400 "Disallowed CORS origin" → 웹사이트 직접 연동 불가.
+- 공식 CLI(@higgsfield/cli)는 계정 OAuth(clerk)로 fnf-api-gw 사용 — 사이트가 흉내 내면 안 됨.
+- 대안: 아티팩트+Higgsfield 커넥터(이미 동작), CLI 명령 복사(제안), 중계 서버(비추천).
