@@ -760,6 +760,14 @@ textarea{line-height:1.6}
 .side .lead li{padding-left:12px;position:relative}
 .side .lead li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:currentColor}
 .side .lead b{color:var(--ink);font-weight:600;margin-right:6px}
+/* v9.8 tooltip */
+.tipq{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border:1px solid var(--line);border-radius:50%;font:600 12px/1 var(--sans);color:var(--mute);cursor:help;vertical-align:middle}
+.tipq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tipb{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:260px;padding:9px 11px;border-radius:8px;background:var(--ink);color:var(--bg);font:400 12px/1.55 var(--sans);text-align:left;white-space:normal;opacity:0;visibility:hidden;transition:opacity .15s;z-index:50;pointer-events:none}
+.tipq:hover .tipb,.tipq:focus .tipb{opacity:1;visibility:visible}
+@media (max-width:640px){.brandrow{position:relative}.tipq{position:static}.tipb{left:0;right:0;top:100%;transform:none;width:auto;max-width:none}}
+.brandrow button,.srcsw{white-space:nowrap}
+@media (max-width:640px){.brandrow{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px}.brandrow h1{flex-basis:100%}.brandrow button{margin-left:0!important}}
 </style>
 </head>
 <body>
@@ -784,8 +792,8 @@ textarea{line-height:1.6}
 </div>
 </details>
 <aside class="side">
-  <div class="brandrow"><h1>Make sense</h1><button class="sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label></div>
-  <div class="lead"><p>한글로 장면을 쓰면, 고른 이미지·영상 모델이 잘 알아듣는 영문 프롬프트로 바꿔 줍니다.</p><ul>
+  <div class="brandrow"><h1>Make sense</h1><button class="sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE §1-5, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
+  <div class="lead"><p>한글로 장면을 쓰면, 모든 씬이 일관성 있게 이어지는 영문 프롬프트로 바꿔 줍니다.</p><ul>
 <li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 됩니다.</li>
 <li><b>고정값은 모든 씬에 똑같이</b> ①에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어집니다.</li>
 <li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣습니다.</li></ul></div>
