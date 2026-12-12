@@ -254,3 +254,12 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - Removed English "(Do not clutter)" from the Korean checklist.
 - 44/44 pass after each step.
 - § (section sign) → "N-N항" in all 10 places (tooltip, 근거 tags, EDIT BIBLE preset list), one common form. 44/44 pass.
+
+## v10.0 audit fixes (high + medium)
+Measured first (desktop 1280, phone 390, dark; example loaded): 0 console errors, load 0.2 s.
+- Quick guide numbered 1–4 while pointing at steps 0/4/6 → step tags "0단계/4단계/6단계", list numbers removed.
+- AI status line repeated the copy-mode box → status only ("AI 키 없음 · 복사 모드로 쓰는 중").
+- Artifact title "Make sense (도구 v7.5)" → "Make sense". claude:search meta rewritten for current features (was v4 + circled numbers).
+- Phone: scene buttons wrapped one to a second line → deliberate 2×2 grid, label "펼치기·접기". ⋯ menu overflowed 5 px (right 395/390) → now 26–246 px.
+- Lens diagram SVG text 11 → 12 px. Example now has a product photo (first/s1.jpg) so step 0 is not "사진 없음". aria-label on 5 use-length inputs and the pitch concept field.
+- 44/44 pass.
