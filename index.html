@@ -753,6 +753,13 @@ h1,h2,h3,.mst-h{line-height:1.3;word-break:keep-all}
 .note,small.note,p.note{line-height:1.6}
 label{line-height:1.45}
 textarea{line-height:1.6}
+/* v9.7 lead: smaller, explained */
+.side .lead{font:400 13px/1.6 var(--sans);letter-spacing:0;color:var(--mute);max-width:36em}
+.side .lead p{margin:0 0 6px;color:var(--ink)}
+.side .lead ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.side .lead li{padding-left:12px;position:relative}
+.side .lead li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:currentColor}
+.side .lead b{color:var(--ink);font-weight:600;margin-right:6px}
 </style>
 </head>
 <body>
@@ -778,7 +785,10 @@ textarea{line-height:1.6}
 </details>
 <aside class="side">
   <div class="brandrow"><h1>Make sense</h1><button class="sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label></div>
-  <p class="lead">한글로 장면을 쓰면 모델에 맞는 영문 프롬프트가 만들어집니다. 조명·배경·컬러는 모든 씬에 그대로 들어갑니다.</p>
+  <div class="lead"><p>한글로 장면을 쓰면, 고른 이미지·영상 모델이 잘 알아듣는 영문 프롬프트로 바꿔 줍니다.</p><ul>
+<li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 됩니다.</li>
+<li><b>고정값은 모든 씬에 똑같이</b> ①에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어집니다.</li>
+<li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣습니다.</li></ul></div>
   <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol>
 <li><b>레퍼런스 넣기</b><span>⓪ 레퍼런스 보드에 제품 사진부터. 만들고 싶은 영상이 있으면 영상도 넣어요</span></li>
 <li><b>장면을 한글로 쓰기</b><span>④ 씬에 원하는 장면을 적고 영문 생성을 눌러요</span></li>
