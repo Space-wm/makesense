@@ -1149,7 +1149,7 @@ function aiSave(c){try{localStorage.setItem(AIK,JSON.stringify(Object.assign({},
 const AIN=()=>AI&&AI.web?AIP[AI.web.prov].nm:WEB?"AI":"Claude";
 const NOVIS=()=>WEB?"AI 키를 연결하면 사진을 읽을 수 있어요 (맨 위 'AI 연결'). ":"Claude가 이미지를 볼 수 없는 환경이에요. ";
 function aiErr(code,detail){const e=new Error("ai "+code);e.code=code;e.web=true;e.detail=String(detail||"").slice(0,200);return e}
-const AIERR=e=>{if(!e||!e.web)return "";return {bad_key:"API 키가 맞지 않거나 권한이 없어요. 맨 위 'AI 연결'에서 키를 확인해 주세요.",no_model:"모델을 찾을 수 없어요. 'AI 연결'에서 '모델 불러오기'로 골라 주세요.",network:"AI 서버에 연결하지 못했어요. 인터넷 연결이나 광고 차단 확장을 확인해 주세요.",rate_limited:"요청이 많거나 사용 한도에 닿았어요. 잠시 뒤 다시 하거나 AI 계정의 결제·한도를 확인해 주세요.",bad_request:"AI가 요청을 거절했어요"+(e.detail?": "+e.detail:"."),empty:"AI 응답이 비었어요. 다시 눌러 주세요."}[e.code]||"AI 오류"+(e.detail?": "+e.detail:"")};
+const AIERR=e=>{if(!e||!e.web)return "";return {bad_key:"API 키가 맞지 않거나 권한이 없어요. 맨 위 'AI 연결'에서 키를 확인해 주세요.",no_model:"모델을 찾을 수 없어요. 'AI 연결'에서 '모델 불러오기'로 골라 주세요.",network:"AI 서버에 연결하지 못했어요. 인터넷 연결이나 광고 차단 확장을 확인해 주세요.",rate_limited:"요청이 많거나 사용 한도에 닿았어요. 잠시 뒤 다시 하거나 AI 계정의 결제·한도를 확인해 주세요.",bad_request:"AI가 요청을 거절했어요"+(e.detail?": "+e.detail:"."),empty:"AI 응답이 비었어요. 다시 눌러 주세요.",key_chars:"키에 한글·공백·특수 문자가 섞여 있어요. 키를 다시 복사해서 붙여 넣어 주세요.",oa_billing:"키는 맞아요. 그런데 OpenAI가 요청을 받지 않았어요. ChatGPT 구독과 API는 별개라서, platform.openai.com → Billing에서 크레딧을 충전(결제 등록)해야 API가 작동해요. 이미 충전했다면 '모델 불러오기'로 쓸 수 있는 모델을 골라 보세요."}[e.code]||"AI 오류"+(e.detail?": "+e.detail:"")};
 const stCode=st=>st===401||st===403?"bad_key":st===404?"no_model":st===429||st===402?"rate_limited":st>=400&&st<500?"bad_request":"failed";
 async function aiFetch(url,o){let r;try{r=await fetch(url,o)}catch(e){throw aiErr("network")}const t=await r.text();
   if(!r.ok){let m=t;try{const j=JSON.parse(t);m=(j.error&&(j.error.message||(typeof j.error==="string"?j.error:"")))||j.message||t}catch(e){}throw aiErr(stCode(r.status),m)}
@@ -1159,17 +1159,24 @@ async function b64img(b){try{const bm=await createImageBitmap(b),k=Math.min(1,15
   const u=new Uint8Array(await b.arrayBuffer());let x="";for(let i=0;i<u.length;i+=32768)x+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return {mime:b.type||"image/jpeg",data:btoa(x)}}
 const ANTH_H=k=>({"x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"});
 function webAI(c){const p=c.prov,model=(c.model||AIP[p].model).trim();
-  const fn=async(input,opts={})=>{const ims=[];for(const b of (opts.images||[]).filter(Boolean).slice(0,8))ims.push(await b64img(b));
+  const fn=async(input,opts={})=>{if(/[^\x21-\x7e]/.test(c.key))throw aiErr("key_chars");const ims=[];for(const b of (opts.images||[]).filter(Boolean).slice(0,8))ims.push(await b64img(b));
     const H=h=>Object.assign({"content-type":"application/json"},h);let text="";
     if(p==="anthropic"){const j=await aiFetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:H(ANTH_H(c.key)),body:JSON.stringify({model,max_tokens:4096,messages:[{role:"user",content:[...ims.map(i=>({type:"image",source:{type:"base64",media_type:i.mime,data:i.data}})),{type:"text",text:input}]}]})});
       text=(j.content||[]).filter(x=>x.type==="text").map(x=>x.text).join("")}
     else if(p==="gemini"){const j=await aiFetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model.replace(/^models\//,""))+":generateContent",{method:"POST",headers:H({"x-goog-api-key":c.key}),body:JSON.stringify({contents:[{role:"user",parts:[...ims.map(i=>({inline_data:{mime_type:i.mime,data:i.data}})),{text:input}]}]})});
       const cd=j.candidates&&j.candidates[0];text=((cd&&cd.content&&cd.content.parts)||[]).map(x=>x.text||"").join("")}
-    else{const j=await aiFetch(p==="openrouter"?"https://openrouter.ai/api/v1/chat/completions":"https://api.openai.com/v1/chat/completions",{method:"POST",headers:H({authorization:"Bearer "+c.key}),body:JSON.stringify({model,messages:[{role:"user",content:ims.length?[{type:"text",text:input},...ims.map(i=>({type:"image_url",image_url:{url:"data:"+i.mime+";base64,"+i.data}}))]:input}]})});
+    else{let j;try{j=await aiFetch(p==="openrouter"?"https://openrouter.ai/api/v1/chat/completions":"https://api.openai.com/v1/chat/completions",{method:"POST",headers:H({authorization:"Bearer "+c.key}),body:JSON.stringify({model,messages:[{role:"user",content:ims.length?[{type:"text",text:input},...ims.map(i=>({type:"image_url",image_url:{url:"data:"+i.mime+";base64,"+i.data}}))]:input}]})})}catch(e){if(p==="openai"&&e.code==="network")throw await oaDiagnose(c,model);throw e};
       const m=j.choices&&j.choices[0]&&j.choices[0].message;text=m?(typeof m.content==="string"?m.content:(m.content||[]).map(x=>x.text||"").join("")):""}
     if(!text.trim())throw aiErr("empty");
     return {text:text.trim().replace(/^```[a-z]*\s*\n/i,"").replace(/\n?```$/,"")}};
   return fn}
+/* OpenAI's chat endpoint sends error answers (bad key, no credit, no model access) without a CORS header,
+   so the browser reports them as a network failure. Its model list does send the header: ask it what is wrong. */
+async function oaDiagnose(c,model){let r;try{r=await fetch("https://api.openai.com/v1/models/"+encodeURIComponent(model),{headers:{authorization:"Bearer "+c.key}})}catch(e){return aiErr("network")}
+  if(r.status===401||r.status===403)return aiErr("bad_key");
+  if(r.status===404)return aiErr("no_model");
+  if(r.ok)return aiErr("oa_billing");
+  return aiErr("network")}
 async function aiModels(c){const p=c.prov;let j;
   if(p==="openrouter")j=await aiFetch("https://openrouter.ai/api/v1/models");
   else if(p==="openai")j=await aiFetch("https://api.openai.com/v1/models",{headers:{authorization:"Bearer "+c.key}});

@@ -145,8 +145,11 @@ test('W1 웹 버전(키 각자): AI 연결 상자 · 복사 모드 GPT용 복사
   ok(reqs.length===1&&reqs[0].h.authorization==='Bearer sk-test-123'&&reqs[0].b.model==='gpt-5-mini','request '+JSON.stringify(reqs[0]&&reqs[0].b.model));
   ok(/^(image 1 is|Extreme macro)/.test(en)&&!/```/.test(en),'fences/text '+en.slice(0,60));
   const L=await p.evaluate(i=>lockedOf(i),id);ok(L.every(x=>en.includes(x)),'locked missing');
-  await p.unroute('https://api.openai.com/**');await p.route('https://api.openai.com/**',r=>r.fulfill({status:401,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"error":{"message":"Incorrect API key"}}'}));
-  await p.click('#ai_test');await p.waitForTimeout(300);ok(/키가 맞지 않거나/.test(await p.$eval('#ai_msg',e=>e.textContent)),'bad key msg');
+  /* real OpenAI: chat errors come WITHOUT a CORS header (browser sees a network failure); the model list has one */
+  const oa=async(models)=>{await p.unroute('https://api.openai.com/**');await p.route('https://api.openai.com/**',r=>/\/v1\/models/.test(r.request().url())?r.fulfill({status:models,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{}'}):r.abort('failed'));await p.click('#ai_test');await p.waitForTimeout(400);return p.$eval('#ai_msg',e=>e.textContent)};
+  ok(/키가 맞지 않거나/.test(await oa(401)),'bad key msg');{const m=await oa(200);ok(/Billing/.test(m),'billing msg '+m)};ok(/모델을 찾을 수 없어요/.test(await oa(404)),'model msg');
+  await p.fill('#ai_key','sk-테스트');await p.dispatchEvent('#ai_key','change');await p.click('#ai_test');await p.waitForTimeout(200);ok(/한글·공백/.test(await p.$eval('#ai_msg',e=>e.textContent)),'key chars msg');
+  await p.fill('#ai_key','sk-test-123');await p.dispatchEvent('#ai_key','change');
   ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('makesense_ai'))).key==='','key saved without remember');
   await p.check('#ai_remember');ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('makesense_ai'))).key==='sk-test-123','key not remembered');
   ok(!p.errs.length,p.errs.join());await p.close()});
