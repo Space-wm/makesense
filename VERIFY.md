@@ -240,3 +240,7 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 ## v9.7 lead text
 - Subtitle under "Make sense" rewritten as one sentence + 3 points (Korean scene → model-ready English; fixed sentences in every scene; auto-repair). Size 19–26px display → 13px body.
 - 44/44 tests pass (U1 accessibility: contrast, no text under 12px). Screenshots lead_before.png / lead_after.png.
+
+## v9.8 tooltip + lead wording
+- "근거 보기" ? tooltip (hover/keyboard focus/tap; role=tooltip, aria-describedby). Lead: "모든 씬이 일관성 있게 이어지는 영문 프롬프트".
+- Found while checking: at 390px the brand row broke "제안서"/"근거 보기" mid-word. Fixed (nowrap, title on its own line). Tooltip measured inside screen: desktop 352–612/1280, phone 16–374/390.
