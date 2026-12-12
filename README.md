@@ -75,8 +75,7 @@ Note: the whole script body sits inside a `{ … }` block. `const` and `let` nam
 
 ### 2. Run the tests
 ```bash
-node tests/run.js            # all tests
-node tests/run.js W1 CLI     # only the named tests
+node tests/run.js
 ```
 All 44 tests must pass. A short report is written to `tests/last-report.txt`.
 
