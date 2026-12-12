@@ -253,3 +253,4 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - Clarity: "한글을 남긴 틀" → "한글 장면이 남은 초안"; light-diagram note made concrete; mood-photo note no longer repeats the card above.
 - Removed English "(Do not clutter)" from the Korean checklist.
 - 44/44 pass after each step.
+- § (section sign) → "N-N항" in all 10 places (tooltip, 근거 tags, EDIT BIBLE preset list), one common form. 44/44 pass.
