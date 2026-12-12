@@ -741,6 +741,17 @@ button,label.up,summary,select,[data-radd]{touch-action:manipulation}
 .aibox .note{margin:6px 0 0}
 #ai_msg:not(:empty){font-weight:600}
 .aibox .warn{font-size:12px;opacity:.8}
+
+/* v9.4 type rhythm: one scale, Korean-friendly line height, readable STEP label */
+body{line-height:1.6;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.mst-h{line-height:1.3;word-break:keep-all}
+.step>header{align-items:baseline;gap:14px}
+.step header .no{font:600 13px var(--mono)!important;letter-spacing:.08em!important;color:color-mix(in oklab,var(--ink) 72%,transparent)!important;padding-top:0!important}
+.step>header h2{font-size:21px;letter-spacing:-.012em}
+.step>header p{font-size:13.5px;line-height:1.55;margin-top:4px}
+.note,small.note,p.note{line-height:1.6}
+label{line-height:1.45}
+textarea{line-height:1.6}
 </style>
 </head>
 <body>
