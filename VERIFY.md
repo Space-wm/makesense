@@ -245,3 +245,11 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - "근거 보기" ? tooltip (hover/keyboard focus/tap; role=tooltip, aria-describedby). Lead: "모든 씬이 일관성 있게 이어지는 영문 프롬프트".
 - Found while checking: at 390px the brand row broke "제안서"/"근거 보기" mid-word. Fixed (nowrap, title on its own line). Tooltip measured inside screen: desktop 352–612/1280, phone 16–374/390.
 - Circled numbers (⓪①…⑥) in visible text rendered from a fallback font (thin, mis-sized, odd spacing). Replaced with "N단계" in all 19 visible places (meta search text left). Test R1 pattern updated. Mistake #31: check glyph coverage of the self-hosted font subset before using symbol characters.
+
+## v9.9 copy-editing pass (skill: copy-editing, mode B — keep the author's voice)
+- Extracted all visible text (every step unfolded, details open): 520 lines.
+- Voice: UI help mixed "~합니다" and "~해요" (often in adjacent lines). Unified to 해요체 in ~55 places; brand manifesto ("Make sense는 … 에이전트입니다") kept as a statement.
+- Grammar: "9:16는" → particle now follows the last digit (2·4·5·9 → 는, else 은). "기준컷" → "기준 컷" (9 places).
+- Clarity: "한글을 남긴 틀" → "한글 장면이 남은 초안"; light-diagram note made concrete; mood-photo note no longer repeats the card above.
+- Removed English "(Do not clutter)" from the Korean checklist.
+- 44/44 pass after each step.

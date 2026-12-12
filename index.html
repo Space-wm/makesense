@@ -792,10 +792,10 @@ textarea{line-height:1.6}
 </details>
 <aside class="side">
   <div class="brandrow"><h1>Make sense</h1><button class="sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE §1-5, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
-  <div class="lead"><p>한글로 장면을 쓰면, 모든 씬이 일관성 있게 이어지는 영문 프롬프트로 바꿔 줍니다.</p><ul>
-<li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 됩니다.</li>
-<li><b>고정값은 모든 씬에 똑같이</b> 1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어집니다.</li>
-<li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣습니다.</li></ul></div>
+  <div class="lead"><p>한글로 장면을 쓰면, 모든 씬이 일관성 있게 이어지는 영문 프롬프트로 바꿔 줘요.</p><ul>
+<li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.</li>
+<li><b>고정값은 모든 씬에 똑같이</b> 1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어져요.</li>
+<li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.</li></ul></div>
   <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol>
 <li><b>레퍼런스 넣기</b><span>0단계 레퍼런스 보드에 제품 사진부터. 만들고 싶은 영상이 있으면 영상도 넣어요</span></li>
 <li><b>장면을 한글로 쓰기</b><span>4단계 씬에 원하는 장면을 적고 영문 생성을 눌러요</span></li>
@@ -811,8 +811,8 @@ textarea{line-height:1.6}
    </div>
    <div class="row aik"><label class="srcsw"><input type="checkbox" id="ai_remember"> 이 브라우저에 키 기억</label><button type="button" class="sm" id="ai_test">연결 확인</button><button type="button" class="ghost sm" id="ai_list">모델 불러오기</button><a class="xs" id="ai_getkey" target="_blank" rel="noopener noreferrer">키 받는 곳 ↗</a></div>
    <p class="note" id="ai_msg" role="status"></p>
-   <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보냅니다. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
-   <p class="note warn" id="aiNone">키가 없어도 됩니다. 씬을 만들고 아래 6단계의 'GPT용 복사'를 누른 뒤 ChatGPT·Gemini·Claude 대화창에 붙여 넣으면, 한글 장면만 영어로 바뀌고 고정 문장은 그대로 남아요. 구독(ChatGPT Plus 등)과 API 키는 별개예요.</p>
+   <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보내요. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
+   <p class="note warn" id="aiNone">키가 없어도 돼요. 씬을 만들고 아래 6단계의 'GPT용 복사'를 누른 뒤 ChatGPT·Gemini·Claude 대화창에 붙여 넣으면, 한글 장면만 영어로 바뀌고 고정 문장은 그대로 남아요. 구독(ChatGPT Plus 등)과 API 키는 별개예요.</p>
   </details></div>
   <p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p>
   <div class="proj" id="proj">
@@ -837,15 +837,15 @@ textarea{line-height:1.6}
 <main>
 <div class="nextbar" id="nextBar" aria-live="polite"></div>
 <div class="grp g1">준비 · 한 번 정해 두면 되는 것</div>
-<section class="step g1" id="sR"><header><span class="no gb1">0</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나옵니다. 사진·영상 넣기 → 읽기 → 기준컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="sR"><header><span class="no gb1">0</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
   <div class="rstep"><h3><span class="rn">가</span> 사진 넣기</h3><div class="rboard" id="rBoard"></div>
-    <p class="note">무드 사진은 생성에 넣지 않고 분위기를 읽는 데만 써요. 남의 사진·브랜드 이미지를 그대로 생성 참조로 쓰면 권리 문제가 생길 수 있어요.</p></div>
+    <p class="note">남의 사진·브랜드 이미지를 생성 참조로 그대로 쓰면 저작권 문제가 생길 수 있어요.</p></div>
   <div class="rstep"><h3><span class="rn">나</span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
   <div class="rstep"><h3><span class="rn">다</span> Claude가 읽기 <small class="note">사진 → 고정값 문장</small></h3>
     <div class="row"><button type="button" class="sm" id="rRead">레퍼런스 읽기</button><span class="note" id="rReadMsg" aria-live="polite"></span></div><div id="rProp"></div></div>
-  <div class="rstep"><h3><span class="rn">라</span> 기준컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
+  <div class="rstep"><h3><span class="rn">라</span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
 </section>
-<section class="step g1" id="s1"><header><span class="no gb1">1</span><div><h2>프로젝트 고정값</h2><p>여기서 고른 문장이 모든 씬에 그대로 들어갑니다.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="s1"><header><span class="no gb1">1</span><div><h2>프로젝트 고정값</h2><p>여기서 고른 문장이 모든 씬에 그대로 들어가요.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
   <div class="grid2">
     <div>
       <div class="fixgrid" id="fixed"></div>
@@ -856,7 +856,7 @@ textarea{line-height:1.6}
         <label id="castWrap">색조<select id="f_cast"></select></label>
         <label id="castCustomWrap" class="full">색조 직접 입력 (영문)<input id="f_castCustom" placeholder="e.g. soft dusty rose"></label>
       </div>
-      <label class="mono"><input type="checkbox" id="f_mono"> <span><b>모노 (흑백)</b> 켜면 컬러 설정보다 우선합니다 <span class="src">EDIT BIBLE §1-5</span></span></label>
+      <label class="mono"><input type="checkbox" id="f_mono"> <span><b>모노 (흑백)</b> 켜면 컬러 설정보다 우선해요 <span class="src">EDIT BIBLE §1-5</span></span></label>
       <div class="form" style="margin-top:12px">
         <label>화면비<select id="f_ratio"></select></label>
       </div>
@@ -870,7 +870,7 @@ textarea{line-height:1.6}
   </div>
 </section>
 
-<section class="step g1" id="s2"><header><span class="no gb1">2</span><div><h2>제품</h2><p>사진을 올리면 묘사와 보존 요소가 채워집니다.</p><p class="fsum" id="fs_s2"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s2" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="s2"><header><span class="no gb1">2</span><div><h2>제품</h2><p>사진을 올리면 묘사와 보존 요소가 채워져요.</p><p class="fsum" id="fs_s2"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s2" aria-expanded="true">숨기기</button></header>
   <div class="grid2">
     <div class="form" id="prodf">
       <div class="full prodpick"><label class="up">제품 사진 넣기<input type="file" id="f_photo" accept="image/*"></label><span class="note">0단계 레퍼런스 보드의 제품 사진과 같은 칸이에요. 넣으면 묘사·보존 요소가 채워져요.</span></div>
@@ -891,17 +891,17 @@ textarea{line-height:1.6}
   </div>
 </section>
 
-<section class="step g1" id="sC"><header><span class="no gb1">3</span><div><h2>캐릭터 시트</h2><p>사람이나 마스코트가 나올 때만 켭니다.</p><p class="fsum" id="fs_sC"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sC" aria-expanded="true">숨기기</button></header>
-  <label class="mono" style="margin-top:0"><input type="checkbox" id="ch_on"> <span><b>이 프로젝트에 캐릭터 사용</b> 끄면 씬에서 캐릭터 선택지가 사라지고 프롬프트에도 들어가지 않습니다</span></label>
+<section class="step g1" id="sC"><header><span class="no gb1">3</span><div><h2>캐릭터 시트</h2><p>사람이나 마스코트가 나올 때만 켜세요.</p><p class="fsum" id="fs_sC"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sC" aria-expanded="true">숨기기</button></header>
+  <label class="mono" style="margin-top:0"><input type="checkbox" id="ch_on"> <span><b>이 프로젝트에 캐릭터 사용</b> 끄면 씬에서 캐릭터 선택지가 사라지고 프롬프트에도 들어가지 않아요</span></label>
   <div id="chWrap">
     <div id="chars"></div>
     <div class="row" id="chUndo" hidden style="margin-top:8px"></div>
-    <div class="row" style="margin-top:10px"><button class="ghost sm" id="addChar">+ 캐릭터</button><button class="ghost sm" id="foldChars">모두 접기</button><span class="note">시트는 아무 이미지 모델로 만들어도 됩니다. 가로(3:2·16:9)가 네 방향을 담기 좋습니다.</span></div>
+    <div class="row" style="margin-top:10px"><button class="ghost sm" id="addChar">+ 캐릭터</button><button class="ghost sm" id="foldChars">모두 접기</button><span class="note">시트는 아무 이미지 모델로 만들어도 돼요. 가로(3:2·16:9)가 네 방향을 담기 좋아요.</span></div>
   </div>
 </section>
 
 <div class="grp g2">제작 · 씬을 만들고 이어 보기</div>
-<section class="step g2" id="s3"><header><span class="no gb2">4</span><div><h2>씬</h2><p>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 누릅니다.</p><p class="fsum" id="fs_s3"></p></div></header>
+<section class="step g2" id="s3"><header><span class="no gb2">4</span><div><h2>씬</h2><p>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 눌러요.</p><p class="fsum" id="fs_s3"></p></div></header>
   <div class="row" style="margin-bottom:10px"><button class="sm" id="addImg">+ 이미지 씬</button><button class="ghost sm" id="addVid">+ 영상 씬</button><button class="ghost sm" id="genAll">모두 생성</button><button class="ghost sm" id="toggleAll">모두 펼치기/접기</button><button class="sm estbtn" id="estBtn" hidden><span class="estc" aria-hidden="true"></span>예상 크레딧</button><span class="note" id="genMsg"></span></div>
   <p class="note est" id="estMsg" aria-live="polite"></p>
   <div id="scenes"></div>
@@ -909,15 +909,15 @@ textarea{line-height:1.6}
   <details class="more"><summary>검수 체크리스트</summary><div class="grid2"><div><div class="sub" style="margin-top:0">이미지</div><ul class="check" id="chkImg"></ul></div><div><div class="sub" style="margin-top:0">영상</div><ul class="check" id="chkVid"></ul></div></div></details>
 </section>
 
-<section class="step g2" id="s4"><header><span class="no gb2">5</span><div><h2>보드 · 연결표</h2><p>스틸과 그 스틸로 만드는 영상을 이어 봅니다.</p><p class="fsum" id="fs_s4"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s4" aria-expanded="true">숨기기</button></header>
+<section class="step g2" id="s4"><header><span class="no gb2">5</span><div><h2>보드 · 연결표</h2><p>스틸과 그 스틸로 만드는 영상을 이어 봐요.</p><p class="fsum" id="fs_s4"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s4" aria-expanded="true">숨기기</button></header>
   <div class="bbar"><span class="note">카드 크기</span><div class="seg" role="group" aria-label="보드 카드 크기"><button type="button" data-bsize="s">작게</button><button type="button" data-bsize="m">보통</button><button type="button" data-bsize="l">크게</button></div><button type="button" class="ghost sm" id="bFold" aria-controls="board" hidden></button></div>
   <div class="board" id="board"></div>
-  <details class="more" style="margin-top:12px"><summary>표로 보기 · 참조 번호</summary><p class="note">참조 번호는 프롬프트 안의 image 1, image 2와 같습니다.</p><div class="scroll"><table class="stack"><thead><tr><th>씬</th><th>종류 · 모델</th><th>넣을 이미지</th><th>상태</th><th>스틸</th></tr></thead><tbody id="links"></tbody></table></div></details>
+  <details class="more" style="margin-top:12px"><summary>표로 보기 · 참조 번호</summary><p class="note">참조 번호는 프롬프트 안의 image 1, image 2와 같아요.</p><div class="scroll"><table class="stack"><thead><tr><th>씬</th><th>종류 · 모델</th><th>넣을 이미지</th><th>상태</th><th>스틸</th></tr></thead><tbody id="links"></tbody></table></div></details>
   <div class="row" style="margin-top:12px"><button class="ghost sm" id="copyAll">전체 프롬프트 복사</button><button class="ghost sm" id="copyGpt" title="ChatGPT·Gemini·Claude 대화창에 붙여 넣는 요청문 + 모든 씬">GPT용 복사</button><button class="ghost sm" id="copyCli" title="Higgsfield 공식 CLI로 모든 씬을 생성하는 명령 (터미널에 붙여 넣기)">Higgsfield CLI 복사</button></div>
 </section>
 
 <div class="grp g3">마무리</div>
-<section class="step g3" id="s5"><header><span class="no gb3">6</span><div><h2>편집</h2><p>사용 길이로 타임라인을 점검합니다.</p><p class="fsum" id="fs_s5"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s5" aria-expanded="true">숨기기</button></header>
+<section class="step g3" id="s5"><header><span class="no gb3">6</span><div><h2>편집</h2><p>사용 길이로 타임라인을 점검해요.</p><p class="fsum" id="fs_s5"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s5" aria-expanded="true">숨기기</button></header>
   <div class="form"><label>편집 프리셋<select id="f_preset"><option value="bible">EDIT BIBLE · 모노 콜드 루프</option><option value="free">자유 편집 (규칙 없음)</option></select></label></div>
   <ul class="check" id="rules" style="margin-top:10px"></ul>
   <div class="timeline" id="tl"></div>
@@ -926,20 +926,20 @@ textarea{line-height:1.6}
   <div class="eref"><h3>편집 스타일 레퍼런스</h3><p class="note">따라 하고 싶은 편집의 영상을 넣으면 컷 길이·음악 비트를 재고, Claude가 전환·자막·색·속도 스타일을 읽어 프리미어 작업 순서로 정리해요. 결과는 아래 리듬 점검과 편집 계획 내보내기에 함께 들어가요.</p><div class="vref" id="vrefE"></div></div>
   <div class="rhythm" id="rhythm"><h3>컷 리듬 점검</h3><p class="rlbl" id="rRefLbl" hidden></p><div class="rbars ref" id="rRef" hidden aria-hidden="true"></div><p class="rlbl" id="rMineLbl" hidden>내 영상</p><div class="rbars" id="rBars" aria-hidden="true"></div><p class="note rlegend">막대 길이 = 사용 길이 · 높이 = 샷 크기 (낮을수록 가까움) · <span class="lg i"></span>스틸 <span class="lg v"></span>영상</p><ul class="rlist" id="rList"></ul></div>
   <div class="xport" id="xport"><h3>편집 계획 내보내기 · 프리미어</h3>
-  <p class="note">각 씬에서 ★채택한 테이크가 타임라인에 들어갑니다. 길이는 위의 '사용 길이'를 프레임으로 바꿔 씁니다. <span class="xs url">원본 링크</span>는 Claude가 프리미어로 바로 불러올 수 있어요.</p>
+  <p class="note">각 씬에서 ★채택한 테이크가 타임라인에 들어가요. 길이는 위의 '사용 길이'를 프레임으로 바꿔 써요. <span class="xs url">원본 링크</span>는 Claude가 프리미어로 바로 불러올 수 있어요.</p>
   <div class="form"><label>프레임 레이트<select id="f_fps"><option value="24">24 fps (영화)</option><option value="25">25 fps</option><option value="30">30 fps (SNS)</option><option value="60">60 fps</option></select></label><label>시퀀스 이름<input id="f_seq" placeholder="프로젝트 이름"></label><p class="note" id="xfmt"></p></div>
   <div class="scroll"><table class="stack xtab"><thead><tr><th>씬</th><th>들어갈 미디어</th><th>파일 이름</th><th>시작 · 길이</th></tr></thead><tbody id="xrows"></tbody></table></div>
   <ul class="xwarn" id="xwarn"></ul>
   <div class="row xbtns"><button type="button" class="sm" id="xSend">Claude로 보내기 (프리미어 직접 조립)</button><button type="button" class="ghost sm" id="xZip" hidden>파일로 저장 (.zip)</button><button type="button" class="ghost sm" id="xXml">Premiere XML 복사</button><button type="button" class="ghost sm" id="xOtio">OTIO 복사</button><button type="button" class="ghost sm" id="xNames">파일 이름 목록 복사</button></div>
   <details class="xhow"><summary>어떻게 쓰나요?</summary><ol>
-   <li id="xSendHow"><b>Claude로 보내기</b> → 이 대화에서 "편집 계획을 프리미어로 보내줘"라고 말하세요. 프리미어에서 Higgsfield 패널의 Connect를 눌러 두면 Claude가 원본을 불러와 시퀀스를 한 번에 조립합니다.</li>
+   <li id="xSendHow"><b>Claude로 보내기</b> → 이 대화에서 "편집 계획을 프리미어로 보내줘"라고 말하세요. 프리미어에서 Higgsfield 패널의 Connect를 눌러 두면 Claude가 원본을 불러와 시퀀스를 한 번에 조립해요.</li>
    <li><b>파일로 저장</b> → XML·OTIO·파일 목록이 든 zip을 받아 압축을 풀고 <code>편집계획.xml</code>을 프리미어에서 가져오세요.</li>
    <li><b>Premiere XML</b> → 복사해서 메모장에 붙여 넣고 <code>편집계획.xml</code>로 저장 → 프리미어 '파일 › 가져오기'. 미디어가 '오프라인'으로 보이면 '미디어 연결'에서 아래 파일 이름으로 저장해 둔 폴더를 고르세요.</li>
-   <li><b>OTIO</b> → <code>편집계획.otio</code>로 저장. DaVinci Resolve 등 OpenTimelineIO를 읽는 프로그램에서 가져옵니다.</li></ol></details>
+   <li><b>OTIO</b> → <code>편집계획.otio</code>로 저장. DaVinci Resolve 등 OpenTimelineIO를 읽는 프로그램에서 가져와요.</li></ol></details>
   <p class="note" id="xmsg" aria-live="polite"></p></div>
   <div class="row" style="margin-top:16px"><button data-pitch>제안서 보기 · 공유</button></div>
 </section>
-<p class="note" style="padding:18px 0">근거: 샘플 프롬프트 구조 (스틸 13장 · 클립 10개) · EDIT BIBLE v1 (편집 규칙). 처음에는 빈 프로젝트로 열립니다. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
+<p class="note" style="padding:18px 0">근거: 샘플 프롬프트 구조 (스틸 13장 · 클립 10개) · EDIT BIBLE v1 (편집 규칙). 처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
 </main>
 <dialog id="camDlg" class="camdlg" aria-labelledby="camTtl"><div class="cdh"><b id="camTtl">카메라 스튜디오</b><span class="note" id="camSc"></span><button type="button" class="cdreset" id="camReset">Reset all</button><button type="button" class="cdx" id="camX" aria-label="닫기">×</button></div><div class="cdbody"><nav class="cdnav" aria-label="스튜디오 메뉴"><button type="button" data-tab="setup" class="on">Setup<small>카메라 · 렌즈 · 조리개 · 셔터</small></button><button type="button" data-tab="angle">Angle<small>카메라 각도</small></button><button type="button" data-tab="move">Movement<small>카메라 움직임</small></button></nav><div class="cdmain" id="camMain"></div></div><p class="cdfoot" id="camFoot"></p></dialog>
 <dialog id="archDlg" class="archdlg" aria-labelledby="archTtl"><div class="adh"><b id="archTtl">아카이브</b><select id="archFilter" aria-label="보기"><option value="all">모든 테이크</option><option value="ok">통과만</option><option value="pick">채택만</option></select><button type="button" class="ghost sm" id="archMd">트리 복사 (Markdown)</button><button type="button" class="ghost sm" id="archJson">JSON 복사</button><button type="button" class="cdx" id="archX" aria-label="닫기">×</button></div><div class="adbody"><nav class="atree" id="archTree" aria-label="아카이브 폴더"></nav><section class="adet" id="archDet" aria-live="polite"></section></div></dialog>
@@ -948,7 +948,7 @@ textarea{line-height:1.6}
 </div>
 
 <section id="pitch" hidden aria-label="제안서 보기">
-  <div class="pbar"><span class="brand">Make sense</span><span class="note">제안서 보기 · 지금 구성이 그대로 반영됩니다</span><button class="sm" id="pitchClose">닫기</button></div>
+  <div class="pbar"><span class="brand">Make sense</span><span class="note">제안서 보기 · 지금 구성이 그대로 반영돼요</span><button class="sm" id="pitchClose">닫기</button></div>
   <div class="pwrap">
     <p class="note" id="pPack"></p>
     <h1 id="pTitle" style="font-size:clamp(30px,3.4vw,42px)"></h1>
@@ -1040,7 +1040,7 @@ const negFor=s=>{const m=find(VCAM,s.cam);let t=NEG;if(m[4]==="z")t=t.replace("c
 const EDIT_LOCK="Critical: Do not reposition the product. Do not change the composition. Keep the same environment, lighting and colour as the source image.";
 const NEG="Negative prompt: morphing, warping, flicker, label distortion, extra objects, added text, camera zoom, fast movement, compression artefacts.";
 const NONE_IN="No product, hand or any other object enters the frame.";
-const CHK_IMG=["(캐릭터) 얼굴·헤어·의상이 시트와 같은가","라벨 글자가 제품 사진과 한 글자도 다르지 않은가","제품 형태·캡·비율이 그대로인가","조명 방향과 색이 기준 컷과 같은가","전경이 어지럽지 않은가 (Do not clutter)","광원이 화면에 보이지 않는가","화면비가 맞는가"];
+const CHK_IMG=["(캐릭터) 얼굴·헤어·의상이 시트와 같은가","라벨 글자가 제품 사진과 한 글자도 다르지 않은가","제품 형태·캡·비율이 그대로인가","조명 방향과 색이 기준 컷과 같은가","전경이 어지럽지 않은가","광원이 화면에 보이지 않는가","화면비가 맞는가"];
 const CHK_VID=["(캐릭터) 움직이는 동안 얼굴이 바뀌지 않는가","라벨이 일렁이거나 바뀌지 않는가","제품 위치가 처음부터 끝까지 그대로인가","깜빡임이 없는가","화면에 없던 물체가 들어오지 않는가","끝 프레임을 썼다면 마지막 장면이 그와 맞는가","카메라가 갑자기 튀지 않는가"];
 const SFX=[["none","—"],["crack","얼음 깨짐 · 서리"],["whoosh","쉭 (연기·미스트)"],["tick","틱 (그리드)"]];
 const RAT={"45":"4:5","916":"9:16","11":"1:1","169":"16:9"};
@@ -1127,8 +1127,8 @@ const subjEff=s=>{let v=(!charOn()&&/char/.test(s.subj))?"prod":s.subj;if(!hasPr
 const NOPROD_IMG="No product, bottle, bag, box or any packaged object appears anywhere in the frame; show only the set itself.";
 const noProdClr=t=>{const p=t.split(/;\s*/).filter(x=>!/product/i.test(x));return p.join("; ").replace(/([^.])$/,"$1.")};
 const shotTxt=s=>{const t=find(SHOT,s.shot)[2];return subjEff(s)==="none"?t.replace(/ product photograph/i," photograph"):t};
-const REFK={bg:{p:"bgRef",nm:"배경 레퍼런스",en:"the background reference (match its set, surfaces and colours)",txt:"Match the set, surfaces, materials and colours of the attached background reference image.",hint:"원하는 배경 사진이 있으면 첨부하세요. 이미지 씬마다 참조 이미지로 들어갑니다"},
- light:{p:"ltRef",nm:"조명 레퍼런스",en:"the lighting reference (match only its light, not its subject)",txt:"Match the lighting of the attached lighting reference image: light direction, softness, contrast, shadow shape and colour temperature, ignoring its subject and set.",hint:"원하는 빛이 담긴 사진을 첨부하세요. 빛의 방향·세기·그림자·색온도만 따라갑니다"}};
+const REFK={bg:{p:"bgRef",nm:"배경 레퍼런스",en:"the background reference (match its set, surfaces and colours)",txt:"Match the set, surfaces, materials and colours of the attached background reference image.",hint:"원하는 배경 사진이 있으면 첨부하세요. 이미지 씬마다 참조 이미지로 들어가요"},
+ light:{p:"ltRef",nm:"조명 레퍼런스",en:"the lighting reference (match only its light, not its subject)",txt:"Match the lighting of the attached lighting reference image: light direction, softness, contrast, shadow shape and colour temperature, ignoring its subject and set.",hint:"원하는 빛이 담긴 사진을 첨부하세요. 빛의 방향·세기·그림자·색온도만 따라가요"}};
 const refOn=k=>{const r=P[REFK[k].p];return !!(r&&r.url)};
 const bgRefOn=()=>refOn("bg");
 const noProdTxt=t=>t.replace(/^Product (on|in) /i,"An empty set: ").replace(/,? ?(behind and under|under|around|behind|beneath|next to|of|with) the product/gi,"").replace(/(complements|suits) the product/gi,"suits the scene").replace(/\bthe product\b/gi,"the set");
@@ -1225,7 +1225,7 @@ function aiApply(c){aiSave(c);AI=c.prov!=="none"&&c.key?{fn:webAI(c),images:true
   const box=$("aiBox");box.classList.toggle("key",!!AI);box.classList.toggle("on",!!AI&&AIOK===aiSig(c));$("aiSum").textContent=AI?AIP[c.prov].full+" · "+(c.model||AIP[c.prov].model)+(AIOK===aiSig(c)?" · 연결됨":" · 연결 확인 전"):c.prov==="none"?"키 없이 · 복사 모드":"키를 넣어 주세요";
   box.querySelectorAll(".aik").forEach(e=>e.hidden=c.prov==="none");$("aiNone").hidden=c.prov!=="none";
   if(AIP[c.prov]){$("ai_getkey").href=AIP[c.prov].key;$("ai_key").placeholder=AIP[c.prov].ph;$("ai_model").placeholder=AIP[c.prov].model}
-  $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · 영문 생성은 한글을 남긴 틀로 만들고, 'GPT용 복사'로 내 AI 대화창에서 완성해요"}
+  $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · '영문 생성'은 한글 장면이 남은 초안을 만들어요. 6단계 'GPT용 복사'로 내 AI 대화창에서 영어로 완성하세요"}
 function readAiForm(){return {prov:$("ai_prov").value,model:$("ai_model").value.trim(),key:$("ai_key").value.trim(),remember:$("ai_remember").checked}}
 function initWebAI(){const c=aiCfg(),box=$("aiBox");box.hidden=false;
   $("ai_prov").value=c.prov;$("ai_model").value=c.model;$("ai_key").value=c.key;$("ai_remember").checked=c.remember;aiApply(c);if(!AI)box.open=true;
@@ -1270,10 +1270,10 @@ function verify(s,text){const miss=locked(s).filter(x=>!text.includes(x));if(mis
 async function stillBlob(sc){if(!sc||!sc.still)return null;try{const r=await fetch(sc.still.url);return r.ok?await r.blob():null}catch(e){return null}}
 async function generate(s,quiet){
   if(!s.ko.trim()){note(s,"한글 장면을 먼저 써 주세요.");return}
-  if(isVid(s)&&!byId(s.start)){note(s,"시작 프레임을 먼저 고르세요 (통과한 스틸만 나옵니다).");return}
-  if(s.edited&&!quiet&&!(await ask(num(s)+" 씬은 직접 고친 내용이 있어요. 다시 생성하면 덮어씁니다. 계속할까요?","다시 생성")))return;
+  if(isVid(s)&&!byId(s.start)){note(s,"시작 프레임을 먼저 고르세요 (통과한 스틸만 나와요).");return}
+  if(s.edited&&!quiet&&!(await ask(num(s)+" 씬은 직접 고친 내용이 있어요. 다시 생성하면 덮어써요. 계속할까요?","다시 생성")))return;
   let text,miss=[];
-  if(!AI){text=template(s);note(s,WEB?"AI 키가 없어 한글을 남긴 틀만 만들었어요. 6단계의 'GPT용 복사'로 내 AI 대화창에서 완성하세요.":"Claude 연결이 없어 한글을 남긴 틀만 만들었어요.")}
+  if(!AI){text=template(s);note(s,WEB?"AI 키가 없어 한글 장면이 남은 초안만 만들었어요. 6단계의 'GPT용 복사'로 내 AI 대화창에서 영어로 완성하세요.":"Claude 연결이 없어 한글 장면이 남은 초안만 만들었어요.")}
   else{note(s,"생성 중…");
     try{const opts={modelTier:"default"};
       if(isVid(s)&&AI.images){const bl=[await stillBlob(byId(s.start)),endOK(s.model)?await stillBlob(byId(s.end)):null].filter(Boolean);if(bl.length)opts.images=bl}
@@ -1285,7 +1285,7 @@ async function generate(s,quiet){
   drawScenes(openSet());update();
 }
 function commitEn(s,text,miss){s.en=text;s.edited=false;s.restored=miss;s.rev++;if(isVid(s)){s.usedRev={start:(byId(s.start)||{}).rev,end:(byId(s.end)||{}).rev}}if(s.st==="ng")s.st="";drawScenes(openSet());update()}
-async function genAll(){const L=S.filter(s=>s.ko.trim()&&!s.en&&(!isVid(s)||byId(s.start)));$("genMsg").textContent=L.length?"생성 중 0/"+L.length:"새로 생성할 씬이 없어요 (한글이 있고 아직 영문이 없는 씬만 만듭니다).";for(let i=0;i<L.length;i++){await generate(L[i],true);$("genMsg").textContent="생성 중 "+(i+1)+"/"+L.length}if(L.length)$("genMsg").textContent="모두 생성 완료"}
+async function genAll(){const L=S.filter(s=>s.ko.trim()&&!s.en&&(!isVid(s)||byId(s.start)));$("genMsg").textContent=L.length?"생성 중 0/"+L.length:"새로 생성할 씬이 없어요 (한글이 있고 아직 영문이 없는 씬만 만들어요).";for(let i=0;i<L.length;i++){await generate(L[i],true);$("genMsg").textContent="생성 중 "+(i+1)+"/"+L.length}if(L.length)$("genMsg").textContent="모두 생성 완료"}
 const NOTES={},PX=new Set();const note=(s,t)=>{NOTES[s.id]=t;const el=$("n"+s.id);if(el)el.textContent=t};
 
 /* ================= rendering ================= */
@@ -1307,18 +1307,18 @@ const L1=(t,src)=>'<span class="lh"><span class="lt">'+t+'</span>'+(src?'<span c
 const KIND={img:"이미지 · 새 장면",edit:"이미지 · 이전 스틸 수정",vid:"영상"};
 function sceneHTML(s,open){
   const vid=isVid(s);let f='<label>'+L1("종류")+'<select data-f="kind">'+opt(Object.keys(KIND).map(k=>[k,KIND[k]]),s.kind)+'</select></label><label>'+L1("모델")+'<select data-f="model">'+modelOpts(s)+'</select></label>';
-  if(s.kind==="img")f+='<label>'+L1("대상")+'<select data-f="subj">'+opt(SUBJ.filter(o=>charOn()||!/char/.test(o[0])||o[0]===s.subj),s.subj)+'</select>'+(!hasProd()&&!/none|charonly/.test(s.subj)?'<span class="subjnote">2단계 제품이 비어 있어 제품 없이 만들어요</span>':'')+'</label>'+(charOn()&&/char/.test(s.subj)?'<label>'+L1("캐릭터")+'<select data-f="ch">'+CH.list.map(c=>'<option value="'+c.id+'"'+(chOf(s)===c?' selected':'')+'>'+esc(c.name||"이름 없음")+(c.sheet?"":" · 시트 없음")+'</option>').join("")+'</select></label>':'')+'<label>'+L1("샷",find(SHOT,s.shot)[3])+'<select data-f="shot">'+opt(SHOT,s.shot)+'</select></label><label>'+L1("렌즈",find(LENS,s.lens)[3])+'<select data-f="lens">'+LENS_G.map(g=>'<optgroup label="'+g[0]+'">'+opt(LENS.filter(g[1]),s.lens)+'</optgroup>').join("")+'</select></label><label>'+L1("앵글",find(ANGLE,s.angle)[3])+'<select data-f="angle">'+opt(ANGLE,s.angle)+'</select></label>'+(s.kind==="img"&&!isKey(s)&&keyScene()?'<label>'+L1("기준컷 따르기","#"+(S.indexOf(keyScene())+1)+"의 무엇을 따라갈지")+'<select data-f="follow">'+opt(FOLLOW,s.follow||"look")+'</select></label>':'')+(s.kind==="img"?'<div class="studiorow"><button type="button" class="studiobtn" data-op="studio"><span class="sbic" aria-hidden="true">'+ICON.body(find(BODY,s.body||"auto")[4])+'</span><span><b>카메라 스튜디오</b><small>'+esc(studioSum(s))+'</small></span></button></div>':'');
+  if(s.kind==="img")f+='<label>'+L1("대상")+'<select data-f="subj">'+opt(SUBJ.filter(o=>charOn()||!/char/.test(o[0])||o[0]===s.subj),s.subj)+'</select>'+(!hasProd()&&!/none|charonly/.test(s.subj)?'<span class="subjnote">2단계 제품이 비어 있어 제품 없이 만들어요</span>':'')+'</label>'+(charOn()&&/char/.test(s.subj)?'<label>'+L1("캐릭터")+'<select data-f="ch">'+CH.list.map(c=>'<option value="'+c.id+'"'+(chOf(s)===c?' selected':'')+'>'+esc(c.name||"이름 없음")+(c.sheet?"":" · 시트 없음")+'</option>').join("")+'</select></label>':'')+'<label>'+L1("샷",find(SHOT,s.shot)[3])+'<select data-f="shot">'+opt(SHOT,s.shot)+'</select></label><label>'+L1("렌즈",find(LENS,s.lens)[3])+'<select data-f="lens">'+LENS_G.map(g=>'<optgroup label="'+g[0]+'">'+opt(LENS.filter(g[1]),s.lens)+'</optgroup>').join("")+'</select></label><label>'+L1("앵글",find(ANGLE,s.angle)[3])+'<select data-f="angle">'+opt(ANGLE,s.angle)+'</select></label>'+(s.kind==="img"&&!isKey(s)&&keyScene()?'<label>'+L1("기준 컷 따르기","#"+(S.indexOf(keyScene())+1)+"의 무엇을 따라갈지")+'<select data-f="follow">'+opt(FOLLOW,s.follow||"look")+'</select></label>':'')+(s.kind==="img"?'<div class="studiorow"><button type="button" class="studiobtn" data-op="studio"><span class="sbic" aria-hidden="true">'+ICON.body(find(BODY,s.body||"auto")[4])+'</span><span><b>카메라 스튜디오</b><small>'+esc(studioSum(s))+'</small></span></button></div>':'');
   if(s.kind==="edit")f+='<label>'+L1("고칠 스틸","샘플 스틸 03·04")+'<select data-f="src">'+'<option value="0">고르세요</option>'+imgs().filter(x=>x!==s).map(x=>'<option value="'+x.id+'"'+(x.id===s.src?' selected':'')+'>'+num(x)+" · "+esc(x.ko.slice(0,18))+'</option>').join("")+'</select></label>';
   if(vid){const ds=durs(s.model);if(!ds.includes(+s.gen))s.gen=ds.includes(5)?5:ds[0];
     f+='<label>'+L1("시작 프레임","통과한 스틸만")+'<select data-f="start">'+passOpts(s.start,"고르세요")+'</select></label>'+(endOK(s.model)?'<label>'+L1("끝 프레임","선택")+'<select data-f="end">'+passOpts(s.end,"없음")+'</select></label>':'<label>'+L1("끝 프레임")+'<select disabled><option>이 모델은 미지원</option></select></label>')+'<label>'+L1("카메라 움직임",find(VCAM,s.cam)[3])+'<select data-f="cam">'+VCAM_G.map(g=>'<optgroup label="'+g[0]+'">'+opt(VCAM.filter(m=>g[1].includes(m[0])),s.cam)+'</optgroup>').join("")+'</select></label><div class="studiorow"><button type="button" class="studiobtn" data-op="studio"><span class="sbic" aria-hidden="true">'+ICON.move(s.cam)+'</span><span><b>카메라 스튜디오 · Movement</b><small>'+esc(find(VCAM,s.cam)[1])+(s.sa&&s.sa!=="auto"?' · 셔터 '+esc(find(VSHUT,s.sa)[1].replace(/ .*/,"")):'')+(lookOf(byId(s.start))?' · 룩은 시작 프레임 '+num(lookOf(byId(s.start)))+'을 따라요':'')+'</small></span></button></div><label>'+L1("생성 길이",ve(s.model)[3])+'<select data-f="gen">'+opt(ds.map(d=>[d,d+"초"]),s.gen)+'</select></label><label>'+L1("시간 구간")+'<select data-f="split"><option value="0">나누지 않음</option>'+Array.from({length:Math.max(0,s.gen-1)},(_,i)=>i+1).map(x=>'<option value="'+x+'"'+(x===+s.split?' selected':'')+'>0–'+x+'초 / '+x+'–'+s.gen+'초</option>').join("")+'</select></label><label>'+L1("테이크 변형","선택")+'<input data-f="take" value="'+esc(s.take)+'" placeholder="예: 부드러운 모션 블러"></label>'}
   const ko='<label class="full">'+L1(vid?(s.split?"움직임 (0–"+s.split+"초)":"움직임 (한글)"):s.kind==="edit"?"바꿀 점 (한글)":"장면 (한글)")+'<textarea data-f="ko" rows="3" placeholder="'+(vid?"예: 바람에 풀이 갈라지며 병이 드러난다":s.kind==="edit"?"예: 캡에 초점을 둔 익스트림 매크로로":"예: 이끼 둔덕 위의 병, 왼쪽에 블랙커런트")+'">'+esc(s.ko)+'</textarea></label>'+(vid&&s.split?'<label class="full">'+L1("움직임 ("+s.split+"–"+s.gen+"초)")+'<textarea data-f="ko2" rows="2">'+esc(s.ko2)+'</textarea></label>':'');
-  const still=!vid?'<div class="stillbox">'+(s.still?'<img src="'+esc(s.still.url)+'" alt="'+num(s)+' 스틸">':'<span class="note">통과한 스틸을 올리면 영상 생성과 연결표에 쓰입니다</span>')+'<label class="up">사진 넣기<input type="file" accept="image/*" data-still="'+s.id+'"></label></div>':'';
+  const still=!vid?'<div class="stillbox">'+(s.still?'<img src="'+esc(s.still.url)+'" alt="'+num(s)+' 스틸">':'<span class="note">통과한 스틸을 올리면 영상 생성과 연결표에 쓰여요</span>')+'<label class="up">사진 넣기<input type="file" accept="image/*" data-still="'+s.id+'"></label></div>':'';
   const tk=takeStrip(s);
   return '<details class="sc'+(s.st==="ok"?" ok":s.st==="ng"?" ng":"")+'" data-id="'+s.id+'"'+(open?' open':'')+'><summary><span class="kd kd-'+s.kind+'">'+(vid?"영상":s.kind==="edit"?"수정":"이미지")+'</span><h3>'+num(s)+'</h3>'+(isKey(s)?'<span class="tag key">★ 기준 컷 · img1</span>':'')+'<span class="meta" id="m'+s.id+'"></span><span class="warnbox" id="w'+s.id+'"></span><button type="button" class="ghost sm cdelx" data-op="del" aria-label="'+num(s)+' 씬 삭제">삭제 <span aria-hidden="true">×</span></button></summary><div class="scb">'+
   '<div class="sel">'+f+'</div>'+(s.kind==="img"?lensViz(s):'')+ko+
   '<div class="row" style="margin:8px 0"><button class="sm" data-op="gen">영문 생성</button>'+(HFON()?'<button class="sm hfbtn" data-op="hfgen"'+(s.hf&&s.hf.status==="pending"?' disabled':'')+'>Higgsfield 생성</button>':'')+'<button class="ghost sm" data-copy="'+s.id+'">복사</button><details class="mmenu"><summary aria-label="'+num(s)+' 더보기">⋯ 더보기</summary><div class="menu" role="group"><button type="button" data-op="brief">요청문 복사 <small>ChatGPT 등 다른 AI용</small></button><button type="button" data-op="paste" aria-expanded="'+PX.has(s.id)+'" aria-controls="px'+s.id+'">결과 붙여넣고 검사</button><hr><button type="button" data-op="up">위로</button><button type="button" data-op="down">아래로</button><button type="button" data-op="dup">복제</button>'+(vid?'<button type="button" data-op="take">같은 스틸로 테이크 추가</button>':'')+(s.kind==="img"&&!isKey(s)?'<button type="button" data-op="key">기준 컷으로</button>':'')+'</div></details><span class="note" id="n'+s.id+'">'+esc(NOTES[s.id]||"")+'</span></div>'+
   '<div class="pxbox" id="px'+s.id+'"'+(PX.has(s.id)?'':' hidden')+'><label class="full">'+L1("다른 AI가 쓴 영문 붙여넣기","고정 문장 검사 후 아래 영문 프롬프트에 들어감")+'<textarea data-px rows="4" placeholder="ChatGPT 등에서 받은 결과를 붙여 넣으세요"></textarea></label><div class="row" style="margin-top:6px"><button class="sm" data-op="pasteok">검사하고 넣기</button><button class="ghost sm" data-op="paste">닫기</button></div></div>'+
-  '<label class="full">'+L1("영문 프롬프트",ve&&isVid(s)?ve(s.model)[1]:ie(s.model)[1])+'<textarea class="en" data-f="en" rows="'+(s.en?7:2)+'" placeholder="영문 생성을 누르면 여기에 만들어집니다. 직접 고칠 수 있어요.">'+esc(s.en)+'</textarea></label>'+
+  '<label class="full">'+L1("영문 프롬프트",ve&&isVid(s)?ve(s.model)[1]:ie(s.model)[1])+'<textarea class="en" data-f="en" rows="'+(s.en?7:2)+'" placeholder="영문 생성을 누르면 여기에 만들어져요. 직접 고칠 수 있어요.">'+esc(s.en)+'</textarea></label>'+
   '<div class="flags" id="fl'+s.id+'"></div>'+
   '<div class="hs" id="h'+s.id+'"></div>'+
   '<div class="hfres" id="hr'+s.id+'" aria-live="polite">'+hfResHTML(s)+'</div>'+
@@ -1363,7 +1363,7 @@ function update(){
   $("p_fixVid").innerHTML=['<span class="note">(씬마다) 시작 프레임 묘사 · 움직임 · 카메라</span>',fixText("pace"),fixText("tone"),"[보존 제약]",P.mono?COLOR.mono:"","[네거티브]"].filter(Boolean).map((t,i)=>i?'<span class="s">'+esc(t)+'</span>':t).join(" ");
   $("p_keep").textContent=keepText();$("p_neg").textContent=NEG;
   const r=want(),iBad=IE.filter(e=>!e[3].includes(r)).map(e=>e[1]),vBad=VE.filter(e=>e[2]&&!e[2].includes(r)).map(e=>e[1]);
-  $("ratioNote").innerHTML=(iBad.length||vBad.length?'<span class="warn">'+r+' 미지원</span> '+esc([...iBad,...vBad].join(", "))+' · 이미지를 만들기 전에 영상 모델까지 맞춰 두세요.':r+'는 모든 이미지·영상 모델이 지원합니다.');
+  $("ratioNote").innerHTML=(iBad.length||vBad.length?'<span class="warn">'+r+' 미지원</span> '+esc([...iBad,...vBad].join(", "))+' · 이미지를 만들기 전에 영상 모델까지 맞춰 두세요.':r+(/[2459]$/.test(r)?'는':'은')+' 모든 이미지·영상 모델이 지원해요.');
   S.forEach(updScene);
   drawLinks();drawEdit();
   const ok=imgs().filter(s=>s.st==="ok").length,vids=S.filter(isVid),vok=vids.filter(s=>s.st==="ok").length;
@@ -1398,7 +1398,7 @@ function drawLinks(){drawBoard();
 const total=()=>S.reduce((a,s)=>a+(+s.use||0),0);
 function drawEdit(){drawXport();drawRefKey();drawRhythm();drawVRef("e");
   const bible=P.preset==="bible";
-  $("rules").innerHTML=bible?["컷 길이 3–12프레임 (0.1–0.4초), 하드컷만 · §1-2","전체 7–8초, 마지막 컷이 첫 컷으로 이어지는 루프 · §1-1","BPM 120–128, 컷은 1/2·1/4비트 · 권장안 §1-8","펀치 100→115→135%, 스터터 4–5회 · §1-7"].map(x=>'<li>'+x+'</li>').join(""):'<li>규칙 없이 사용 길이만 맞춥니다.</li>';
+  $("rules").innerHTML=bible?["컷 길이 3–12프레임 (0.1–0.4초), 하드컷만 · §1-2","전체 7–8초, 마지막 컷이 첫 컷으로 이어지는 루프 · §1-1","BPM 120–128, 컷은 1/2·1/4비트 · 권장안 §1-8","펀치 100→115→135%, 스터터 4–5회 · §1-7"].map(x=>'<li>'+x+'</li>').join(""):'<li>규칙 없이 사용 길이만 맞춰요.</li>';
   const tot=total();let t0=0;
   $("tl").innerHTML=S.map(s=>'<div class="'+(isVid(s)?"tv":"ti")+'" style="flex:'+Math.max(+s.use,.05)+'" title="'+num(s)+' '+s.use+'초">'+(s.use/Math.max(tot,.01)>.06?num(s):"")+'</div>').join("");
   $("cuts").innerHTML=S.map(s=>{const a=t0;t0+=+s.use||0;const over=bible&&+s.use>0.4;return '<tr><td data-l="씬" class="n"><b>'+num(s)+'</b> '+(isVid(s)?"영상":"스틸")+'</td><td data-l="시작" class="n">'+a.toFixed(2)+'초</td><td data-l="사용 길이"><input type="number" step="0.1" min="0.1" data-use="'+s.id+'" value="'+s.use+'" style="width:90px"> '+(over?'<span class="warn">0.4초 초과</span>':'')+'</td></tr>'}).join("");
@@ -1416,16 +1416,16 @@ function drawRefBoard(){const el=$("rBoard");if(!el)return;
   const vis=RSLOT.filter(([k])=>k==="prod"||rGet(k)||RSHOW.has(k)),hid=RSLOT.filter(x=>!vis.includes(x)).filter(([k])=>k!=="mood1"||vis.some(v=>v[0]==="mood0"));
   el.innerHTML=vis.map(([k,nm,use])=>{const r=rGet(k);return '<div class="rslot'+(r?' on':'')+(k==="prod"?' must':'')+'"><div class="rimg">'+(r&&r.url?'<img src="'+esc(r.url)+'" alt="'+nm+' 레퍼런스">':'<span>'+(k==="prod"?"제품 사진 (필수)":"사진을 넣으세요")+'</span>')+'</div><b>'+nm+'</b><small class="note">'+use+(r&&r.local?' · 이번 화면에서만':'')+'</small><div class="row"><label class="up sm">'+(r?"바꾸기":"사진 넣기")+'<input type="file" accept="image/*" data-rin="'+k+'"></label>'+(r?'<button type="button" class="ghost sm" data-rdel="'+k+'">지우기</button>':k!=="prod"?'<button type="button" class="ghost sm" data-rhide="'+k+'">닫기</button>':'')+'</div></div>'}).join("")+
    (hid.length?'<div class="radd"><p class="note"><b>'+(PROD.photo?"다음으로 넣을 수 있는 사진":"제품 사진을 먼저 넣은 뒤 하나씩 더해 보세요")+'</b></p>'+hid.map(([k],i)=>'<button type="button" class="'+(i||!PROD.photo?"ghost ":"")+'sm" data-radd="'+k+'"><span>+ '+RADD[k][0]+'</span><small>'+RADD[k][1]+'</small></button>').join("")+'</div>':'');
-  const n=RSLOT.filter(x=>rGet(x[0])).length,vv=P.vref&&P.vref.dur?" · 영상 1":"";$("rR").textContent=(n?"사진 "+n+"장":"사진 없음")+vv+(n&&keyOK()?" · 기준컷 확정":"");
+  const n=RSLOT.filter(x=>rGet(x[0])).length,vv=P.vref&&P.vref.dur?" · 영상 1":"";$("rR").textContent=(n?"사진 "+n+"장":"사진 없음")+vv+(n&&keyOK()?" · 기준 컷 확정":"");
   drawRefKey();drawRProp();drawVRef("v")}
 const keyOK=()=>{const k=keyScene();return !!(k&&k.st==="ok"&&k.still)};
 function drawRefKey(){const el=$("rKey");if(!el)return;const k=keyScene();
-  if(!k){el.innerHTML='<p class="note">기준컷이 될 이미지 씬이 아직 없어요. 레퍼런스를 넣은 뒤 대표 한 장을 먼저 만드세요.</p><button type="button" class="sm" data-rk="make">기준컷 씬 만들기</button>';return}
+  if(!k){el.innerHTML='<p class="note">기준 컷이 될 이미지 씬이 아직 없어요. 레퍼런스를 넣은 뒤 대표 한 장을 먼저 만드세요.</p><button type="button" class="sm" data-rk="make">기준 컷 씬 만들기</button>';return}
   const fol=imgs().filter(x=>x.kind==="img"&&x!==k&&(x.follow||"look")!=="off").length,tk=(k.takes||[]).length;
-  el.innerHTML='<div class="rkey'+(keyOK()?' ok':'')+'"><div class="rimg">'+(k.still&&k.still.url?'<img src="'+esc(k.still.url)+'" alt="기준컷">':'<span>아직 이미지 없음</span>')+'</div><div><b>#'+(S.indexOf(k)+1)+' '+esc((k.ko||"(장면 비어 있음)").slice(0,50))+'</b>'+
-   '<p class="note">'+(keyOK()?'✓ 확정됨 (검수 통과). ':'검수에서 \'통과\'를 고르면 확정돼요. ')+'테이크 '+tk+'개 · 이미지 씬 '+fol+'개가 이 기준컷을 따라가요.</p>'+
-   (!keyOK()&&imgs().some(x=>x.kind==="img"&&x!==k&&x.hf&&x.hf.status==="done")?'<p class="warn">기준컷 확정 전에 다른 씬을 생성했어요. 확정 후 다시 만들면 더 일관돼요.</p>':'')+
-   '<div class="row"><button type="button" class="ghost sm" data-rk="go">기준컷 씬으로 가기</button></div></div></div>'}
+  el.innerHTML='<div class="rkey'+(keyOK()?' ok':'')+'"><div class="rimg">'+(k.still&&k.still.url?'<img src="'+esc(k.still.url)+'" alt="기준 컷">':'<span>아직 이미지 없음</span>')+'</div><div><b>#'+(S.indexOf(k)+1)+' '+esc((k.ko||"(장면 비어 있음)").slice(0,50))+'</b>'+
+   '<p class="note">'+(keyOK()?'✓ 확정됨 (검수 통과). ':'검수에서 \'통과\'를 고르면 확정돼요. ')+'테이크 '+tk+'개 · 이미지 씬 '+fol+'개가 이 기준 컷을 따라가요.</p>'+
+   (!keyOK()&&imgs().some(x=>x.kind==="img"&&x!==k&&x.hf&&x.hf.status==="done")?'<p class="warn">기준 컷 확정 전에 다른 씬을 생성했어요. 확정 후 다시 만들면 더 일관돼요.</p>':'')+
+   '<div class="row"><button type="button" class="ghost sm" data-rk="go">기준 컷 씬으로 가기</button></div></div></div>'}
 function drawRProp(){const el=$("rProp");if(!el)return;if(!RPROP){el.innerHTML="";return}
   el.innerHTML='<div class="rprop">'+(RPROP.summary?'<p><b>읽은 분위기</b> '+esc(RPROP.summary)+'</p>':'')+(RPROP.conflicts.length?'<ul class="xwarn">'+RPROP.conflicts.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul>':'')+
    FIXK.filter(k=>RPROP.f[k]).map(k=>'<label class="rpk"><input type="checkbox" data-rpk="'+k+'" checked><span><b>'+OPT[k][0]+'</b><small class="note"> 지금: '+esc((fixText(k)||"비어 있음").slice(0,70))+'</small><textarea data-rpt="'+k+'" rows="3">'+esc(RPROP.f[k])+'</textarea></span></label>').join("")+
@@ -1643,7 +1643,7 @@ function clipOf(s,i){const vid=isVid(s),t=pickedTake(s),url=t&&t.url||(vid&&s.hf
 function editPlan(){const fps=+P.fps||24,[w,h]=FRAME[P.ratio]||[1080,1920];let f0=0;const W=[];
   const clips=S.map((s,i)=>{const c=clipOf(s,i),fr=Math.max(1,Math.round((+s.use||0)*fps));
     if(Math.abs(fr/fps-(+s.use||0))>.5/fps)W.push("#"+c.no+" "+s.use+"초 → "+fr+"프레임("+(fr/fps).toFixed(3)+"초)로 맞춰짐");
-    if(c.src==="none")W.push("#"+c.no+" 미디어 없음: 빈 자리(검은 화면)로 남습니다");
+    if(c.src==="none")W.push("#"+c.no+" 미디어 없음: 빈 자리(검은 화면)로 남아요");
     if(c.src==="local")W.push("#"+c.no+" 이 화면에서만 보이는 사진: 원본 파일을 "+c.file+" 이름으로 저장해 두세요");
     if(c.kind==="video"&&c.src==="url"&&(+s.use||0)>5)W.push("#"+c.no+" 사용 길이 "+s.use+"초가 생성 클립(보통 5초)보다 길 수 있어요");
     const o=Object.assign(c,{start:f0,frames:fr,marker:"#"+c.no+" "+c.ko.slice(0,40)});f0+=fr;return o});
@@ -1893,8 +1893,8 @@ const sc=$("scenes");
 const sceneOf=el=>{const d=el.closest("details.sc");return d?byId(d.dataset.id):null};
 sc.addEventListener("change",async e=>{
   const sid=e.target.dataset.still;if(sid){const s=byId(sid),f=e.target.files[0];if(!f||!s)return;
-    if(ASSETS){note(s,"올리는 중…");try{const a=await ASSETS.upload(f);s.still={id:a.id,url:a.url}}catch(err){s.still={url:URL.createObjectURL(f),local:true};note(s,"저장소에 올리지 못해 이번 화면에서만 보입니다.")}}
-    else{s.still={url:URL.createObjectURL(f),local:true};note(s,"저장소 연결이 없어 이번 화면에서만 보입니다.")}
+    if(ASSETS){note(s,"올리는 중…");try{const a=await ASSETS.upload(f);s.still={id:a.id,url:a.url}}catch(err){s.still={url:URL.createObjectURL(f),local:true};note(s,"저장소에 올리지 못해 이번 화면에서만 보여요.")}}
+    else{s.still={url:URL.createObjectURL(f),local:true};note(s,"저장소 연결이 없어 이번 화면에서만 보여요.")}
     linkAttach(s);s.rev++;if(!s.still.local&&NOTES[s.id]==="올리는 중…")note(s,"스틸을 올렸어요.");drawScenes(openSet());update();return}
   const k=e.target.dataset.f;if(!k||k==="ko"||k==="ko2"||k==="en"||k==="take")return;const s=sceneOf(e.target);if(!s)return;
   let v=e.target.value;if(["src","start","end","gen","split","ch"].includes(k))v=+v;
@@ -1921,7 +1921,7 @@ sc.addEventListener("click",async e=>{const b=e.target.closest("[data-op]");if(!
   if(op==="pasteok"){const ta=$("px"+s.id).querySelector("textarea");const v=(ta.value||"").trim();if(!v){note(s,"붙여 넣은 내용이 없어요.");return}
     if(isVid(s)&&!byId(s.start)){note(s,"시작 프레임을 먼저 고르세요.");return}
     if(s.edited&&!(await ask(num(s)+" 씬은 직접 고친 내용이 있어요. 붙여 넣은 결과로 덮어쓸까요?","덮어쓰기")))return;
-    const [text,miss]=verify(s,v);commitEn(s,text,miss);PX.delete(s.id);note(s,miss.length?"다른 AI 결과를 넣었어요. 빠지거나 바뀐 고정 문장 "+miss.length+"개를 원문으로 되돌렸어요.":"다른 AI 결과를 넣었어요. 고정 문장이 모두 그대로입니다.");return}
+    const [text,miss]=verify(s,v);commitEn(s,text,miss);PX.delete(s.id);note(s,miss.length?"다른 AI 결과를 넣었어요. 빠지거나 바뀐 고정 문장 "+miss.length+"개를 원문으로 되돌렸어요.":"다른 AI 결과를 넣었어요. 고정 문장이 모두 그대로예요.");return}
   if(op==="up"&&i>0)[S[i-1],S[i]]=[S[i],S[i-1]];
   if(op==="down"&&i<S.length-1)[S[i+1],S[i]]=[S[i],S[i+1]];
   if(op==="dup"||op==="take"){const c=Object.assign(JSON.parse(JSON.stringify(s)),{id:++uid,st:"",en:op==="take"?"":s.en,edited:false,restored:[],usedRev:{},still:null,rev:0});if(op==="take")c.take="";S.splice(i+1,0,c);os.add(c.id)}
@@ -1982,12 +1982,12 @@ function drawChars(){
   '<label class="full">의상 (영문)<input data-c="outfit" value="'+esc(c.outfit)+'" placeholder="e.g. an oversized ivory linen shirt"></label>'+
   '<label class="full">보존 요소 (영문)<input data-c="keep" value="'+esc(c.keep)+'"></label>'+
   '<p class="note full" id="cm'+c.id+'"></p></div>'+
-  '<div><div class="sub" style="margin-top:0">시트 구성 · 누르면 빠지거나 들어갑니다</div><div class="parts">'+(c.parts||[]).map(id=>{const x=PARTS.find(p=>p[0]===id);return x?'<button type="button" class="pchip on" data-pdel="'+id+'" aria-label="'+x[1]+' 빼기">'+x[1]+' <span aria-hidden="true">×</span></button>':''}).join("")+(c.extra||[]).map((x,i)=>'<button type="button" class="pchip on cust" data-xdel="'+i+'" aria-label="직접 추가 항목 빼기">'+esc(x)+' <span aria-hidden="true">×</span></button>').join("")+'</div>'+
+  '<div><div class="sub" style="margin-top:0">시트 구성 · 누르면 빠지거나 들어가요</div><div class="parts">'+(c.parts||[]).map(id=>{const x=PARTS.find(p=>p[0]===id);return x?'<button type="button" class="pchip on" data-pdel="'+id+'" aria-label="'+x[1]+' 빼기">'+x[1]+' <span aria-hidden="true">×</span></button>':''}).join("")+(c.extra||[]).map((x,i)=>'<button type="button" class="pchip on cust" data-xdel="'+i+'" aria-label="직접 추가 항목 빼기">'+esc(x)+' <span aria-hidden="true">×</span></button>').join("")+'</div>'+
   '<div class="parts">'+PARTS.filter(x=>!(c.parts||[]).includes(x[0])).map(x=>'<button type="button" class="pchip" data-padd="'+x[0]+'">+ '+x[1]+'</button>').join("")+'</div>'+
   '<div class="row" style="margin:6px 0 10px"><input data-xnew placeholder="직접 추가 (영문) e.g. a seated pose" style="flex:1 1 180px"><button type="button" class="ghost sm" data-xadd>추가</button></div>'+
   '<div class="sub">시트 프롬프트 · '+esc(ce(c.engine)[1])+'</div><div class="flags" id="cw'+c.id+'">'+sheetWarn(c).map(w=>'<span class="warn">'+esc(w)+'</span>').join("")+'</div><div class="prompt" id="cs'+c.id+'">'+esc(sheetText(c))+'</div>'+
   '<div class="row"><button class="ghost sm" data-csheetcopy="'+c.id+'">복사</button></div>'+
-  '<div class="stillbox" style="margin-top:10px">'+(u?'<img src="'+esc(u)+'" alt="'+esc(c.name)+' 캐릭터 시트">':'<span class="note">만든 시트를 올리면 씬의 참조 이미지로 들어갑니다</span>')+'<label class="up">시트 올리기<input type="file" accept="image/*" data-csheet="'+c.id+'"></label></div></div></div></details>'}).join("");
+  '<div class="stillbox" style="margin-top:10px">'+(u?'<img src="'+esc(u)+'" alt="'+esc(c.name)+' 캐릭터 시트">':'<span class="note">만든 시트를 올리면 씬의 참조 이미지로 들어가요</span>')+'<label class="up">시트 올리기<input type="file" accept="image/*" data-csheet="'+c.id+'"></label></div></div></div></details>'}).join("");
 }
 const CHOPEN=new Set();let LASTDEL=null;
 const cOf=el=>{const d=el.closest(".chcard");return d?CH.list.find(c=>c.id===+d.dataset.cid):null};
@@ -2003,15 +2003,15 @@ chEl.addEventListener("change",async e=>{
   if(e.target.dataset.c==="name"){drawScenes(openSet());update();return}
   if(e.target.dataset.c==="engine"||e.target.dataset.c==="usePhoto"){const c=cOf(e.target);if(!c)return;if(e.target.dataset.c==="engine")c.engine=e.target.value;else c.usePhoto=e.target.checked;drawChars();update();return}
   const sid=e.target.dataset.csheet,pid=e.target.dataset.cphoto;if(!sid&&!pid)return;const c=cOf(e.target),f=e.target.files[0];e.target.value="";if(!c||!f)return;
-  if(sid){if(ASSETS){cmsg(c,"올리는 중…");try{const a=await ASSETS.upload(f);c.sheet={id:a.id,url:a.url};cmsg(c,"시트를 올렸어요.")}catch(err){c.sheet={url:URL.createObjectURL(f),local:true};cmsg(c,"저장소에 올리지 못해 이번 화면에서만 보입니다.")}}
+  if(sid){if(ASSETS){cmsg(c,"올리는 중…");try{const a=await ASSETS.upload(f);c.sheet={id:a.id,url:a.url};cmsg(c,"시트를 올렸어요.")}catch(err){c.sheet={url:URL.createObjectURL(f),local:true};cmsg(c,"저장소에 올리지 못해 이번 화면에서만 보여요.")}}
     else{c.sheet={url:URL.createObjectURL(f),local:true}}
-    const m=$("cm"+c.id)?$("cm"+c.id).textContent:"";drawChars();cmsg(c,m||"이번 화면에서만 보입니다 (저장소 연결 없음).");drawScenes(openSet());update();return}
+    const m=$("cm"+c.id)?$("cm"+c.id).textContent:"";drawChars();cmsg(c,m||"이번 화면에서만 보여요 (저장소 연결 없음).");drawScenes(openSet());update();return}
   if(!AI||!AI.images){cmsg(c,NOVIS()+"외형과 의상을 직접 적어 주세요.");return}
   cmsg(c,"사진 읽는 중…");
   try{const r=await AI.fn("This photo shows a character for a product film. Describe only what is needed to keep the character consistent across AI-generated shots. Reply with JSON only, no markdown: {\"desc\":\"one English phrase: apparent age range, hair (colour, length, style), skin tone, build, notable features\",\"outfit\":\"one English phrase describing the clothing\",\"keep\":\"comma-separated English list of what must never change\"}. Do not guess identity or name.",{images:[f],modelTier:"default"});
     const j=JSON.parse(r.text.slice(r.text.indexOf("{"),r.text.lastIndexOf("}")+1));
     if(typeof j.desc==="string")c.desc=j.desc.slice(0,400);if(typeof j.outfit==="string")c.outfit=j.outfit.slice(0,300);if(typeof j.keep==="string")c.keep=j.keep.slice(0,300);
-    drawChars();cmsg(c,"채웠어요. 내용을 확인해 주세요. 사진은 저장하지 않았습니다.");update();
+    drawChars();cmsg(c,"채웠어요. 내용을 확인해 주세요. 사진은 저장하지 않았어요.");update();
   }catch(err){cmsg(c,AIERR(err)?AIERR(err):err&&err.code==="rate_limited"?"요청이 많아요. 잠시 후 다시 올려 주세요.":err&&err.code==="not_granted"?"Claude 사용 허락이 없어 읽지 못했어요.":"읽지 못했어요. 직접 적거나 다시 올려 주세요.")}});
 chEl.addEventListener("click",e=>{
   const pa=e.target.closest("[data-padd],[data-pdel],[data-xdel],[data-xadd]");
@@ -2042,35 +2042,35 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matche
 const LCOL={warm:"#ffa94d",neutral:"#ffd43b",cool:"#74c0fc",cyan:"#22b8cf",magenta:"#e64980",sun:"#ff922b"};
 const LS={
  soft:{keys:[{a:0,size:"big",h:"top",col:"neutral",lab:"위 소프트박스 (머리 위)"}],rims:[{a:180,col:"warm",lab:"뒤 웜 림"}],
-  top:"위에서 넓은 소프트박스가 내려 비추고, 뒤에서 따뜻한 빛이 병 가장자리만 살짝 그립니다.",shadow:"그림자: 바로 아래에 짧고 흐리게 (바닥에 붙은 접지 그림자)",feel:"광원이 크고 가까울수록 빛이 감싸서 그림자 경계가 부드러워요. 반사가 적은 매트한 느낌."},
+  top:"위에서 넓은 소프트박스가 내려 비추고, 뒤에서 따뜻한 빛이 병 가장자리만 살짝 그려요.",shadow:"그림자: 바로 아래에 짧고 흐리게 (바닥에 붙은 접지 그림자)",feel:"광원이 크고 가까울수록 빛이 감싸서 그림자 경계가 부드러워요. 반사가 적은 매트한 느낌."},
  hard:{keys:[{a:-90,size:"small",h:"mid",col:"neutral",lab:"키 (옆 90°)"}],rims:[{a:150,col:"warm",lab:"백라이트"}],
   top:"왼쪽 90° 옆에서 작은 키 조명 하나, 뒤에서 백라이트 하나.",shadow:"그림자: 키 조명 반대쪽(오른쪽)으로 길고 선명하게",feel:"광원이 작고 옆에 있을수록 밝은 면과 어두운 면이 갈리고 그림자 경계가 날카로워요. 백라이트는 미스트·연기를 빛나게 해요."},
  butterfly:{keys:[{a:0,size:"big",h:"high",col:"neutral",lab:"뷰티 디쉬 (정면 위)"}],fill:true,
-  top:"카메라 바로 위·앞에서 둥근 뷰티 디쉬가 비추고, 아래에서 반사판이 살짝 받쳐 줍니다.",shadow:"그림자: 제품 바로 뒤 아래로 작고 부드럽게",feel:"정면에서 오는 빛이라 표면이 고르게 밝고 깨끗해요. 색조·스킨케어의 발색이 정확하게 보여요."},
+  top:"카메라 바로 위·앞에서 둥근 뷰티 디쉬가 비추고, 아래에서 반사판이 살짝 받쳐 줘요.",shadow:"그림자: 제품 바로 뒤 아래로 작고 부드럽게",feel:"정면에서 오는 빛이라 표면이 고르게 밝고 깨끗해요. 색조·스킨케어의 발색이 정확하게 보여요."},
  highkey:{keys:[{a:0,size:"big",h:"top",col:"neutral",lab:"큰 확산광 (위)"},{a:-90,size:"big",h:"mid",col:"neutral",lab:"왼쪽 확산"},{a:90,size:"big",h:"mid",col:"neutral",lab:"오른쪽 확산"}],noShadow:true,
-  top:"위와 양옆을 큰 확산광으로 감싸 공간 전체를 밝게 채웁니다.",shadow:"그림자: 거의 없음 (아주 옅은 접지 그림자만)",feel:"밝고 깨끗하고 신뢰감 있는 느낌. 건강기능식품·유아·스킨케어에 잘 맞아요."},
+  top:"위와 양옆을 큰 확산광으로 감싸 공간 전체를 밝게 채워요.",shadow:"그림자: 거의 없음 (아주 옅은 접지 그림자만)",feel:"밝고 깨끗하고 신뢰감 있는 느낌. 건강기능식품·유아·스킨케어에 잘 맞아요."},
  window:{keys:[{a:-70,size:"big",h:"mid",col:"neutral",lab:"창문"}],
-  top:"왼쪽 창문에서 들어오는 넓은 자연광 하나. 오른쪽은 자연스럽게 어두워집니다.",shadow:"그림자: 오른쪽 뒤로 중간 길이, 경계는 부드럽게",feel:"집·카페에서 찍은 듯한 자연스러운 생활감. 푸드·커피·리빙에 좋아요."},
+  top:"왼쪽 창문에서 들어오는 넓은 자연광 하나. 오른쪽은 자연스럽게 어두워져요.",shadow:"그림자: 오른쪽 뒤로 중간 길이, 경계는 부드럽게",feel:"집·카페에서 찍은 듯한 자연스러운 생활감. 푸드·커피·리빙에 좋아요."},
  golden:{keys:[{a:150,size:"small",h:"low",col:"sun",lab:"해 (뒤 · 낮게)"}],fill:true,
-  top:"뒤쪽 낮은 해가 제품을 역광으로 비추고, 앞은 반사판으로 살짝 채웁니다.",shadow:"그림자: 카메라 쪽(앞)으로 길게 뻗음",feel:"따뜻한 해질녘 테두리 빛과 렌즈 플레어. 패션·신발·스포츠·음료 야외 컷에 좋아요."},
+  top:"뒤쪽 낮은 해가 제품을 역광으로 비추고, 앞은 반사판으로 살짝 채워요.",shadow:"그림자: 카메라 쪽(앞)으로 길게 뻗음",feel:"따뜻한 해질녘 테두리 빛과 렌즈 플레어. 패션·신발·스포츠·음료 야외 컷에 좋아요."},
  lowkey:{keys:[{a:-25,size:"small",h:"high",col:"neutral",lab:"좁은 스포트 (위 앞)"}],dark:true,
-  top:"위 앞쪽의 좁은 스포트 하나만 제품을 비추고 나머지는 어둠에 둡니다.",shadow:"그림자: 뒤쪽 아래로 짧고 진하게, 주변은 어둠",feel:"대비가 강하고 드라마틱한 고급감. 향수·시계·주류·테크에 잘 맞아요."},
+  top:"위 앞쪽의 좁은 스포트 하나만 제품을 비추고 나머지는 어둠에 둬요.",shadow:"그림자: 뒤쪽 아래로 짧고 진하게, 주변은 어둠",feel:"대비가 강하고 드라마틱한 고급감. 향수·시계·주류·테크에 잘 맞아요."},
  sparkle:{keys:[{a:-40,size:"point",h:"high",col:"neutral",lab:"점광 1"},{a:40,size:"point",h:"high",col:"neutral",lab:"점광 2"},{a:0,size:"point",h:"mid",col:"neutral",lab:"점광 3"}],dark:true,sparkle:true,
-  top:"작은 점광 여러 개를 다른 각도에 두어 금속·보석에 반짝임을 여러 개 만듭니다.",shadow:"그림자: 여러 방향으로 옅게 겹침 (거의 안 보임)",feel:"보석의 반짝임과 금속의 선명한 반사. 주얼리·시계 전용."},
+  top:"작은 점광 여러 개를 다른 각도에 두어 금속·보석에 반짝임을 여러 개 만들어요.",shadow:"그림자: 여러 방향으로 옅게 겹침 (거의 안 보임)",feel:"보석의 반짝임과 금속의 선명한 반사. 주얼리·시계 전용."},
  backlit:{keys:[{a:180,size:"small",h:"mid",col:"warm",lab:"뒤 강한 조명"}],fill:true,dark:true,glow:true,
-  top:"제품 바로 뒤에서 강한 빛이 유리와 액체를 통과합니다. 앞은 아주 약한 보조광.",shadow:"그림자: 카메라 쪽(앞)으로 짧게",feel:"액체와 유리가 안에서 빛나 보여요. 음료·향수·앰플 컷에 좋아요."},
+  top:"제품 바로 뒤에서 강한 빛이 유리와 액체를 통과해요. 앞은 아주 약한 보조광.",shadow:"그림자: 카메라 쪽(앞)으로 짧게",feel:"액체와 유리가 안에서 빛나 보여요. 음료·향수·앰플 컷에 좋아요."},
  strip:{keys:[{a:-90,size:"strip",h:"mid",col:"neutral",lab:"스트립 (왼쪽)"},{a:90,size:"strip",h:"mid",col:"neutral",lab:"스트립 (오른쪽)"}],dark:true,lines:true,
-  top:"길쭉한 스트립 소프트박스 두 개를 양옆에 세웁니다.",shadow:"그림자: 양쪽으로 옅게 갈라져 거의 안 보임",feel:"광택 면에 길고 깨끗한 세로 반사선이 생겨 형태가 또렷해요. 테크·시계·향수·신발에 좋아요."},
+  top:"길쭉한 스트립 소프트박스 두 개를 양옆에 세워요.",shadow:"그림자: 양쪽으로 옅게 갈라져 거의 안 보임",feel:"광택 면에 길고 깨끗한 세로 반사선이 생겨 형태가 또렷해요. 테크·시계·향수·신발에 좋아요."},
  neon:{keys:[{a:-90,size:"strip",h:"mid",col:"cyan",lab:"청록 (왼쪽)"},{a:90,size:"strip",h:"mid",col:"magenta",lab:"마젠타 (오른쪽)"}],dark:true,
-  top:"왼쪽에 청록, 오른쪽에 마젠타 컬러 젤 조명을 둡니다.",shadow:"그림자: 양쪽으로 갈라지고 색이 섞임",feel:"밤거리·클럽 같은 감각적인 분위기. 테크·스포츠·음료·스트리트 패션에 좋아요."},
+  top:"왼쪽에 청록, 오른쪽에 마젠타 컬러 젤 조명을 둬요.",shadow:"그림자: 양쪽으로 갈라지고 색이 섞임",feel:"밤거리·클럽 같은 감각적인 분위기. 테크·스포츠·음료·스트리트 패션에 좋아요."},
  candle:{keys:[{a:-60,size:"point",h:"low",col:"warm",lab:"촛불 (낮게)"}],dark:true,
-  top:"제품 왼쪽 옆 낮은 곳의 촛불 하나가 비춥니다.",shadow:"그림자: 오른쪽 뒤로 길고 부드럽게",feel:"따뜻하고 아늑한 호박색. 캔들·디퓨저·리빙·저녁 음료에 좋아요."},
+  top:"제품 왼쪽 옆 낮은 곳의 촛불 하나가 비춰요.",shadow:"그림자: 오른쪽 뒤로 길고 부드럽게",feel:"따뜻하고 아늑한 호박색. 캔들·디퓨저·리빙·저녁 음료에 좋아요."},
  overcast:{keys:[{a:0,size:"big",h:"top",col:"cool",lab:"흐린 하늘 (전체 확산)"}],
-  top:"흐린 하늘 전체가 거대한 확산광이 되어 위에서 고르게 비춥니다.",shadow:"그림자: 바로 아래에 아주 옅게",feel:"색이 정확하고 부드러운 야외 빛. 아웃도어·패션·반려동물 야외 컷에 좋아요."},
+  top:"흐린 하늘 전체가 거대한 확산광이 되어 위에서 고르게 비춰요.",shadow:"그림자: 바로 아래에 아주 옅게",feel:"색이 정확하고 부드러운 야외 빛. 아웃도어·패션·반려동물 야외 컷에 좋아요."},
  flash:{keys:[{a:15,size:"small",h:"mid",col:"neutral",lab:"직광 플래시 (카메라 옆)"}],wall:true,
-  top:"카메라 바로 옆에서 작은 플래시를 정면으로 터뜨립니다.",shadow:"그림자: 뒤쪽 벽에 선명한 그래픽 그림자",feel:"강하고 펀치감 있는 에디토리얼 느낌. 패션·신발·가방·메이크업 화보에 좋아요."},
+  top:"카메라 바로 옆에서 작은 플래시를 정면으로 터뜨려요.",shadow:"그림자: 뒤쪽 벽에 선명한 그래픽 그림자",feel:"강하고 펀치감 있는 에디토리얼 느낌. 패션·신발·가방·메이크업 화보에 좋아요."},
  foodback:{keys:[{a:-140,size:"big",h:"high",col:"neutral",lab:"뒤 45° 소프트"}],fill:true,
-  top:"왼쪽 뒤 45°에서 큰 소프트 조명, 앞에서는 반사판으로 채웁니다.",shadow:"그림자: 오른쪽 앞(카메라 쪽)으로 부드럽게",feel:"재료 표면이 반짝이고 김·물기가 살아나 먹음직스러워요. 푸드·커피·음료 전용."}
+  top:"왼쪽 뒤 45°에서 큰 소프트 조명, 앞에서는 반사판으로 채워요.",shadow:"그림자: 오른쪽 앞(카메라 쪽)으로 부드럽게",feel:"재료 표면이 반짝이고 김·물기가 살아나 먹음직스러워요. 푸드·커피·음료 전용."}
 };
 const LT_BASE=["soft","hard"];
 const LT_REC={soft:"perfume skincare candle hairbody",hard:"perfume drink tech sports",butterfly:"makeup skincare hairbody kids",highkey:"skincare health kids hairbody",window:"food coffee living candle pet kids health",golden:"fashion shoes sports drink",lowkey:"perfume watch jewelry drink tech",sparkle:"jewelry watch",backlit:"drink perfume skincare",strip:"tech watch perfume shoes",neon:"tech sports drink fashion",candle:"candle living drink coffee",overcast:"sports fashion shoes bag pet",flash:"fashion shoes bag makeup",foodback:"food coffee drink"};
@@ -2079,11 +2079,11 @@ const recFits=(k,id)=>(REC[k][id]||"").split(" ").includes(P.genre);
 function recOpts(k){const L=OPT[k][1],rec=L.filter(o=>recFits(k,o[0])),base=L.filter(o=>RBASE[k].includes(o[0])&&!rec.includes(o)),rest=L.filter(o=>!rec.includes(o)&&!base.includes(o));
   const gl=P.genre==="custom"?"":(find(OPT.genre[1],P.genre)||[])[1]||"";
   return (rec.length?'<optgroup label="★ '+esc(gl)+'에 어울리는 '+RNAME[k]+'">'+opt(rec,P[k],o=>"★ "+o[1])+'</optgroup>':'')+'<optgroup label="'+(k==="bg"?"기본 스튜디오":"샘플 기본 조명")+'">'+opt(base,P[k])+'</optgroup>'+(rest.length?'<optgroup label="그 밖의 '+RNAME[k]+'">'+opt(rest,P[k])+'</optgroup>':'')}
-const recHint=k=>P[k]!=="custom"&&Object.values(REC[k]).some(v=>v.split(" ").includes(P.genre))&&!recFits(k,P[k])?'<p class="note bghint">★ 표시된 '+RNAME[k]+'이 고른 장르에 어울려요. 지금 '+RNAME[k]+'을 그대로 써도 됩니다.</p>':'';
+const recHint=k=>P[k]!=="custom"&&Object.values(REC[k]).some(v=>v.split(" ").includes(P.genre))&&!recFits(k,P[k])?'<p class="note bghint">★ 표시된 '+RNAME[k]+'이 고른 장르에 어울려요. 지금 '+RNAME[k]+'을 그대로 써도 돼요.</p>':'';
 
 function lightViz(){
   const k=P.light,o=VIZ.has("light")?" open":"";
-  if(k==="custom"||!LS[k])return '<details class="viz" data-viz="light"'+o+'><summary>조명 배치도 보기</summary><div class="vzb"><p class="note">직접 입력한 조명은 그림으로 그리지 않아요. 원리만 기억하세요.</p><ul class="vzl"><li>그림자는 <b>키 조명(가장 센 빛)의 반대쪽</b>에 생겨요.</li><li>광원이 <b>크고 가까울수록</b> 그림자가 부드럽고, <b>작고 멀수록</b> 선명해요.</li><li>광원이 <b>낮을수록</b> 그림자가 길어지고, 머리 위에 가까울수록 짧아져요.</li><li><b>뒤에서 오는 빛</b>(림·백라이트)은 가장자리만 밝혀 배경과 분리해요.</li></ul></div></details>';
+  if(k==="custom"||!LS[k])return '<details class="viz" data-viz="light"'+o+'><summary>조명 배치도 보기</summary><div class="vzb"><p class="note">직접 입력한 조명은 배치도를 그리지 않아요. 아래 원리를 참고하세요.</p><ul class="vzl"><li>그림자는 <b>키 조명(가장 센 빛)의 반대쪽</b>에 생겨요.</li><li>광원이 <b>크고 가까울수록</b> 그림자가 부드럽고, <b>작고 멀수록</b> 선명해요.</li><li>광원이 <b>낮을수록</b> 그림자가 길어지고, 머리 위에 가까울수록 짧아져요.</li><li><b>뒤에서 오는 빛</b>(림·백라이트)은 가장자리만 밝혀 배경과 분리해요.</li></ul></div></details>';
   const I=LS[k],R=v=>Math.round(v*10)/10,rad=a=>a*Math.PI/180,cx=110,cy=105,soft=x=>x.size==="big",K0=I.keys[0];
   const pos=(a,r)=>[cx+r*Math.sin(rad(a)),cy+r*Math.cos(rad(a))];
   const SL={top:0,high:26,mid:50,low:80};
@@ -2143,7 +2143,7 @@ const fovDeg=f=>2*Math.atan(36/(2*f))*180/Math.PI;
 function lensViz(s){
   const f=focal(s.lens),fov=fovDeg(f),d=f*1.25,cy=70+d,half=x=>x*Math.tan(fov*Math.PI/360),bw=half(d+50),key="l"+s.id,o=VIZ.has(key)?" open":"";
   const r=n=>Math.round(n*10)/10;
-  const fan='<svg viewBox="0 0 300 210" class="vzsvg wide" role="img" aria-label="'+f+'mm 화각 '+Math.round(fov)+'도. 같은 크기로 찍으려면 카메라가 '+(f<50?'가까이':'멀리')+' 가고 담기는 배경 폭이 '+(f<50?'넓어':'좁아')+'집니다.">'+
+  const fan='<svg viewBox="0 0 300 210" class="vzsvg wide" role="img" aria-label="'+f+'mm 화각 '+Math.round(fov)+'도. 같은 크기로 찍으려면 카메라가 '+(f<50?'가까이':'멀리')+' 가고 담기는 배경 폭이 '+(f<50?'넓어':'좁아')+'져요.">'+
    '<rect class="vz-floor" x="4" y="4" width="292" height="202" rx="10"/>'+
    '<line class="vz-bgl" x1="10" y1="20" x2="290" y2="20"/><text class="vz-t" x="16" y="14">배경</text>'+
    '<polygon class="vz-fan" points="150,'+r(cy)+' '+r(150-bw)+',20 '+r(150+bw)+',20"/>'+
@@ -2219,7 +2219,7 @@ async function hfImport(url){const p=await hfCall("media_import_url",{url,type:"
 async function hfSetProd(input){const m=$("hfProdMsg");m.textContent="Higgsfield에 올리는 중…";
   try{if(input instanceof Blob)PROD.hf=await hfUpload(input,input.name||"product.jpg");
       else{const v=String(input||"").trim();if(/^https:\/\//.test(v))PROD.hf=await hfImport(v);else if(UUIDRE.test(v))PROD.hf=v.match(UUIDRE)[0];else{m.textContent="https 이미지 주소나 Higgsfield 미디어 ID를 넣어 주세요.";return}}
-      dirty=true;drawHFProd();$("hfProdMsg").textContent="제품 사진이 Higgsfield에 연결됐어요. 씬 생성 때 참조 이미지로 들어갑니다."}
+      dirty=true;drawHFProd();$("hfProdMsg").textContent="제품 사진이 Higgsfield에 연결됐어요. 씬 생성 때 참조 이미지로 들어가요."}
   catch(e){m.textContent=e&&e.code==="upload_blocked"?"이 화면에서는 사진을 Higgsfield로 직접 보낼 수 없어요. Higgsfield에 올린 이미지의 주소(https)나 미디어 ID를 아래에 붙여 넣으세요.":hfErrText(e)}}
 function drawHFProd(){const w=$("hfProd");if(!w)return;w.hidden=!HFON();if(w.hidden)return;
   $("hfProdSt").textContent=PROD.hf?"Higgsfield 연결됨 · "+PROD.hf.slice(0,8):"아직 연결 안 됨"}
@@ -2246,7 +2246,7 @@ function hfParams(s,medias){const p={model:s.model,prompt:s.en,aspect_ratio:want
 async function hfGen(s){if(!HFON()||HFRUN.has(s.id))return;
   if(!s.en.trim()){note(s,"영문 프롬프트가 없어요. 먼저 '영문 생성'을 누르세요.");return}
   if(isVid(s)&&!byId(s.start)){note(s,"시작 프레임을 먼저 고르세요.");return}
-  if(!HFASKED){if(!(await ask("Higgsfield 계정의 크레딧으로 바로 생성합니다. 계속할까요?","생성하기")))return;HFASKED=true}
+  if(!HFASKED){if(!(await ask("Higgsfield 계정의 크레딧으로 바로 생성해요. 계속할까요?","생성하기")))return;HFASKED=true}
   HFRUN.add(s.id);updHF(s,"참조 이미지 준비 중…");
   try{const [med,miss]=await hfMedias(s);
     if(miss.length&&!(await ask("Higgsfield에 연결되지 않은 참조가 있어요: "+miss.join(", ")+". 참조 없이 만들면 제품·인물이 달라질 수 있어요. 그래도 만들까요?","참조 없이 생성"))){HFRUN.delete(s.id);updHF(s,"");note(s,miss.includes("제품 사진")?"2단계 제품에서 'Higgsfield에 제품 사진 연결'을 먼저 해 주세요.":"참조를 연결한 뒤 다시 눌러 주세요.");return}
@@ -2351,7 +2351,7 @@ try{applySrc(localStorage.getItem(SRCK)==="1")}catch(err){applySrc(false)}
 async function initAI(){
   if(WEB){initWebAI();ASSETS=null;initHF();return}
   try{const smp=window.claude&&window.claude.use?await window.claude.use("sample"):null;
-    if(smp){let im=false;try{const l=await smp.limits();im=!!(l&&l.images)}catch(e){}AI={fn:smp,images:im};$("aiState").textContent="Claude 연결됨 · 영문 생성 때마다 Claude 사용량이 쓰입니다"+(im?"":" · 이미지 읽기 불가")}
+    if(smp){let im=false;try{const l=await smp.limits();im=!!(l&&l.images)}catch(e){}AI={fn:smp,images:im};$("aiState").textContent="Claude 연결됨 · 영문 생성 때마다 Claude 사용량이 쓰여요"+(im?"":" · 이미지 읽기 불가")}
     else $("aiState").textContent="Claude 연결 없음 · 씬의 '요청문 복사'로 ChatGPT 등 다른 AI를 쓸 수 있어요";
   }catch(e){$("aiState").textContent="Claude 연결 없음 · 씬의 '요청문 복사'로 ChatGPT 등 다른 AI를 쓸 수 있어요"}
   try{ASSETS=window.claude&&window.claude.use?await window.claude.use("assets"):null}catch(e){ASSETS=null}
@@ -2391,9 +2391,9 @@ $("pj_save").addEventListener("click",async()=>{if(!STORE){msg("저장소 연결
   const name=$("pj_name").value.trim()||"이름 없는 프로젝트";$("pj_name").value=name;
   const id=cur||"p"+Date.now();const data={id,name,ver:VER,updated:Date.now(),state:JSON.stringify(state())};
   msg("저장 중…");try{await STORE.save(id,data);cur=id;dirty=false;if(STORE.kind==="이 브라우저")drawProjects();msg("저장됨 · "+stamp(data.updated)+" · "+STORE.kind+(S.some(s=>s.still&&s.still.local)||CH.list.some(c=>c.sheet&&c.sheet.local)?" · 이번 화면에서만 보이는 스틸은 빠짐":""))}catch(e){msg("저장하지 못했어요. 다시 시도해 주세요.")}});
-$("exLoad").addEventListener("click",async()=>{if((dirty||S.some(s=>s.ko||s.en)||PROD.desc)&&!(await ask("지금 화면의 내용이 예시(PURPLISH 향수)로 바뀌어요. 저장하지 않은 내용은 사라집니다. 계속할까요?","예시 불러오기")))return;cur=null;$("pj_name").value="예시 · PURPLISH";resetAll();sample();drawAll();dirty=false;drawProjects();msg("예시 프로젝트를 불러왔어요. 둘러본 뒤 \"초기화\"를 누르면 빈 프로젝트로 시작해요.")});
+$("exLoad").addEventListener("click",async()=>{if((dirty||S.some(s=>s.ko||s.en)||PROD.desc)&&!(await ask("지금 화면의 내용이 예시(PURPLISH 향수)로 바뀌어요. 저장하지 않은 내용은 사라져요. 계속할까요?","예시 불러오기")))return;cur=null;$("pj_name").value="예시 · PURPLISH";resetAll();sample();drawAll();dirty=false;drawProjects();msg("예시 프로젝트를 불러왔어요. 둘러본 뒤 \"초기화\"를 누르면 빈 프로젝트로 시작해요.")});
 $("pj_new").addEventListener("click",async()=>{if(dirty&&!(await ask("저장하지 않은 변경이 있어요. 모든 값을 초기화할까요?","초기화")))return;cur=null;$("pj_name").value="";resetAll();drawAll();dirty=false;drawProjects();msg("새 프로젝트: 모든 값을 처음 상태로 비웠어요.")});
-$("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 프로젝트를 먼저 고르세요.");return}const p=LIST.find(x=>x.id===cur);if(!(await ask((p?p.name:"이 프로젝트")+"를 삭제할까요? 되돌릴 수 없습니다.","삭제")))return;
+$("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 프로젝트를 먼저 고르세요.");return}const p=LIST.find(x=>x.id===cur);if(!(await ask((p?p.name:"이 프로젝트")+"를 삭제할까요? 되돌릴 수 없어요.","삭제")))return;
   try{await STORE.del(cur);cur=null;$("pj_name").value="";drawProjects();msg("삭제했어요.")}catch(e){msg("삭제하지 못했어요.")}});
 
 
