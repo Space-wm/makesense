@@ -23,5 +23,5 @@ for f in ['first_color.mp4','first_color.jpg','first_mono.mp4','first_mono.jpg',
 shutil.copytree(os.path.join(R,'first'),os.path.join(O,'first'))
 shutil.copytree(os.path.join(R,'web_assets','fonts'),os.path.join(O,'fonts'))
 open(os.path.join(O,'.nojekyll'),'w').close()
-open(os.path.join(O,'README.md'),'w',encoding='utf8').write("# Make sense\n\n제품 영상용 시네마틱 프롬프트 도구. 각자 가진 AI(OpenAI·Claude·Gemini·OpenRouter) 키로 쓰거나, 키 없이 'GPT용 복사'로 쓸 수 있어요.\n\nAPI 키는 사용자의 브라우저에만 저장되고, 브라우저가 해당 AI 회사로 직접 보냅니다.\n")
+shutil.copy(os.path.join(R,'web_assets','README.md'),os.path.join(O,'README.md'))
 print('site/ ready:',sorted(os.listdir(O)))
