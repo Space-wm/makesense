@@ -373,7 +373,7 @@ test('L1 이미지 크게 보기: 씬 스틸·보드 카드·레퍼런스 사진
   const chip=await p.$(sc(1,'.takes button img'));if(chip){await chip.click();await p.waitForTimeout(100);ok(!(await p.$eval('#lbDlg',d=>d.open)),'take chip opened preview')}
   ok(!p.errs.length,p.errs.join());await p.close()});
 test('N1 처음 화면: 다음 할 일 = 레퍼런스 보드 제품 사진 · 안내 순서 4단계 · 보드 소단계는 가나다라',async b=>{const p=await page(b);
-  ok(/⓪ 레퍼런스 보드에 제품 사진/.test(await p.$eval('#nextBar',e=>e.textContent)),'next step not reference first');
+  ok(/0단계 레퍼런스 보드에 제품 사진/.test(await p.$eval('#nextBar',e=>e.textContent)),'next step not reference first');
   await p.click('#nextBar [data-next="0"]');await p.waitForTimeout(200);ok(!(await p.$eval('#sR',e=>e.classList.contains('folded'))),'go did not open the board');
   ok(await p.$$eval('#quick ol li',x=>x.length)===4,'guide steps');ok(JSON.stringify(await p.$$eval('#sR .rn',x=>x.map(e=>e.textContent)))==='["가","나","다","라"]','sub-step marks');
   ok(!(await p.content()).includes('>Attach<'),'English Attach label left');ok(!p.errs.length,p.errs.join());await p.close()});

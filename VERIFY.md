@@ -244,3 +244,4 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 ## v9.8 tooltip + lead wording
 - "근거 보기" ? tooltip (hover/keyboard focus/tap; role=tooltip, aria-describedby). Lead: "모든 씬이 일관성 있게 이어지는 영문 프롬프트".
 - Found while checking: at 390px the brand row broke "제안서"/"근거 보기" mid-word. Fixed (nowrap, title on its own line). Tooltip measured inside screen: desktop 352–612/1280, phone 16–374/390.
+- Circled numbers (⓪①…⑥) in visible text rendered from a fallback font (thin, mis-sized, odd spacing). Replaced with "N단계" in all 19 visible places (meta search text left). Test R1 pattern updated. Mistake #31: check glyph coverage of the self-hosted font subset before using symbol characters.
