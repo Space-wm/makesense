@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mW6Ue6UaGK3orVdIvYi45FltupaY3ixnIrubNWE4Kew='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/hX/AZkSkWXwMXApkub/7vcr/6HDeQWPWPF4oobE2aA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
-<meta name="claude:search" content="Make sense v4는 제품 영상용 프롬프트 시스템이다. 맨 위 "Make sense · Prompt-making for your ideas"(접기·펼치기, 부제 "당신의 상상으로 펼쳐지는 프롬프트의 세계")는 도구의 취지와 첫 결과물 PURPLISH(첫 편집본 컬러/흑백, 스틸 8장, 시작부터 지금까지 6단계)를 보여 준다. Higgsfield 커넥터가 연결된 사람은 씬마다 "Higgsfield 생성"으로 내 계정에서 바로 이미지·영상을 만들고(제품 사진·기준 컷·시작 프레임이 참조로 연결됨), 연결이 없는 사람은 영문을 복사해 웹사이트에 붙여 넣는다. 처음에는 빈 프로젝트로 열리고, "처음이라면 이 순서로" 안내와 "예시로 둘러보기"(PURPLISH 향수 예시 불러오기)가 있다. 6단계(프로젝트 고정값, 제품, 캐릭터 시트, 씬, 보드, 편집). ① 촬영 장르(향수·스킨케어·푸드·메이크업·주얼리·시계·음료·패션·신발·가방·테크·리빙·건강기능식품·반려동물·키즈·스포츠 등 19가지)·배경(장르를 고르면 어울리는 배경이 ★ 묶음으로 위에 나온다. 대리석·실크·벨벳·원목·카페·바·도시 거리·콘크리트·데스크·거실·놀이방·아웃도어 등 39가지)·조명(장르별 ★ 추천. 뷰티 버터플라이·하이키·자연광 창가·골든아워·로우키·주얼리 스파클·백라이트 투과·스트립·네온·촛불·흐린 날·직광 플래시·푸드 백사이드 등 15가지, 고르면 조명 배치도가 함께 바뀐다)·조명·미학·영상 질감·톤을 드롭다운이나 직접 입력으로 정하면 그 문장이 모든 씬에 그대로 들어간다. 컬러는 원래 색이 기본이고 색조 지정과 모노 스위치가 따로 있다. ② 제품 사진으로 묘사와 보존 요소를 채운다. ③ 캐릭터 시트: 캐릭터를 쓸 때만 켜고, 캐릭터마다 시트 만들 엔진(Seedream 5.5, Higgsfield Soul 2.0·Soul Cinema·Soul Cast, GPT Image 2.6, Nano Banana 등)과 Soul ID, 외형·의상·보존 요소, 넣고 뺄 수 있는 시트 구성(정면, 3/4, 옆, 뒤, 얼굴, 표정, 손, 의상 디테일, 직접 추가), 시트 프롬프트, 시트 이미지를 둔다. 씬에서 캐릭터를 고르면 시트가 참조로 들어가고 고정 문장이 붙는다. ④ 씬마다 이미지 새 장면, 이전 스틸 수정, 영상 중 종류와 Higgsfield 모델을 고르고 한글로 장면을 쓰면 Claude가 모델에 맞는 영문 프롬프트를 쓰고 고정 문장을 검사해 복구한다. 스틸 업로드, 검수, 시작·끝 프레임 연결, 테이크 변형. ⑤ 보드: 스틸과 그 스틸로 만드는 영상을 화살표로 이어 보여 주고 표로도 볼 수 있다. ⑥ EDIT BIBLE 편집 프리셋, 사용 길이 타임라인. 씬을 뺀 각 단계는 "숨기기"로 한 줄 요약만 남기고 접을 수 있다. 출처 꼬리표는 "근거 보기"를 켤 때만 보인다. 씬의 보조 동작은 "더보기" 메뉴에 있다. 씬마다 요청문 복사와 결과 붙여넣고 검사 버튼이 있어 ChatGPT 같은 다른 AI로도 영문을 만들고 고정 문장을 검사할 수 있다. 캐릭터 카드는 접고 펼칠 수 있다. ① 조명 선택 아래 "조명 배치도 보기"는 빛의 위치와 그림자 방향을, ④ 씬의 "렌즈 화각 보기"는 24·35·50·65·85·100mm의 화각과 배경 압축을 그림으로 보여 준다. 맨 위 "다음 할 일" 줄이 지금 해야 할 작업 하나와 바로 가기 버튼을 보여 준다. 프로젝트 저장과 제안서 보기.">
+<meta name="claude:search" content="Make sense는 제품 영상용 시네마틱 프롬프트 스튜디오다. 한글로 장면을 쓰면 모든 씬이 일관성 있게 이어지는 영문 프롬프트를 만든다. 0단계 레퍼런스 보드(제품·공간·빛·무드 사진, 영상 레퍼런스, 기준 컷), 1단계 프로젝트 고정값(촬영 장르 19가지·배경 39가지·조명 15가지와 조명 배치도, 미학·영상 질감·톤, 카메라 패키지, 컬러·모노, 화면비), 2단계 제품(사진으로 묘사·보존 요소 채우기), 3단계 캐릭터 시트, 4단계 씬(이미지 새 장면·스틸 수정·영상, Higgsfield 모델, 렌즈·앵글·렌즈 화각 보기, 영문 생성과 고정 문장 검사·복구, 검수), 5단계 보드·연결표, 6단계 편집(EDIT BIBLE 프리셋, 컷 리듬 점검, 프리미어 XML·OTIO 내보내기). Claude 아티팩트에서는 Claude와 Higgsfield 커넥터로, 웹사이트에서는 각자의 OpenAI·Anthropic·Gemini·OpenRouter 키나 키 없이 GPT용 복사로 쓴다. Higgsfield CLI 복사, 내 폴더 저장(.zip), 근거 보기(출처 꼬리표), 다음 할 일 안내, 예시(PURPLISH 향수), 제안서 보기.">
 <link href="fonts/noto.css" rel="stylesheet">
 <style>
 /* VOICE everyday creative tool, compact and quiet
@@ -338,7 +338,7 @@ details.viz>summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:7
 .vzl{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.55}.vzl li{margin:2px 0}
 .vzh{margin:10px 0 6px;font-size:13px;font-weight:700}
 .vz-floor{fill:var(--card);stroke:var(--line)}.vz-wall{fill:light-dark(#d9d5dc,#2a272e)}.vz-ground{fill:light-dark(#c9c4cd,#232026)}
-.vz-t{font:600 11px var(--sans);fill:var(--mute)}.vz-t.lt{fill:light-dark(#9a6700,#ffd43b)}
+.vz-t{font:600 12px var(--sans);fill:var(--mute)}.vz-t.lt{fill:light-dark(#9a6700,#ffd43b)}
 .vz-bgl{stroke:var(--mute);stroke-width:2}.vz-bgw{stroke:var(--g2b);stroke-width:5;stroke-linecap:round}
 .vz-prod{fill:var(--ink)}.vz-cam{fill:var(--ink)}
 .vz-lt{fill:light-dark(#fff3bf,#5c4a12);stroke:light-dark(#d9a400,#ffd43b);stroke-width:1.5}
@@ -768,6 +768,11 @@ textarea{line-height:1.6}
 @media (max-width:640px){.brandrow{position:relative}.tipq{position:static}.tipb{left:0;right:0;top:100%;transform:none;width:auto;max-width:none}}
 .brandrow button,.srcsw{white-space:nowrap}
 @media (max-width:640px){.brandrow{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px}.brandrow h1{flex-basis:100%}.brandrow button{margin-left:0!important}}
+/* v10.0 quick guide step tags, phone menu */
+.quick ol.qsteps{list-style:none;padding-left:0}
+.quick ol.qsteps li::marker{content:none}
+.qn{font-style:normal;font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 6px;margin-right:8px;vertical-align:2px}
+@media (max-width:640px){details.mmenu .menu{left:auto;right:0}.row:has(>#addImg){display:grid;grid-template-columns:1fr 1fr;gap:8px}.row:has(>#addImg)>button{margin:0;width:100%}.row:has(>#addImg)>#estBtn{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -797,11 +802,11 @@ textarea{line-height:1.6}
 <li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.</li>
 <li><b>고정값은 모든 씬에 똑같이</b> 1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어져요.</li>
 <li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.</li></ul></div>
-  <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol>
-<li><b>레퍼런스 넣기</b><span>0단계 레퍼런스 보드에 제품 사진부터. 만들고 싶은 영상이 있으면 영상도 넣어요</span></li>
-<li><b>장면을 한글로 쓰기</b><span>4단계 씬에 원하는 장면을 적고 영문 생성을 눌러요</span></li>
-<li><b>만들고 검수하기</b><span>Higgsfield로 바로 만들거나, 영문을 복사해 만든 뒤 사진을 넣어 검수해요</span></li>
-<li><b>편집으로 넘기기</b><span>6단계 편집에서 리듬을 맞추고 프리미어로 보내요</span></li>
+  <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol class="qsteps">
+<li><b><i class="qn">0단계</i>레퍼런스 넣기</b><span>제품 사진부터 넣어요. 만들고 싶은 영상이 있으면 영상도 넣어요</span></li>
+<li><b><i class="qn">4단계</i>장면을 한글로 쓰기</b><span>씬에 원하는 장면을 적고 영문 생성을 눌러요</span></li>
+<li><b><i class="qn">4단계</i>만들고 검수하기</b><span>Higgsfield로 바로 만들거나, 영문을 복사해 만든 뒤 사진을 넣어 검수해요</span></li>
+<li><b><i class="qn">6단계</i>편집으로 넘기기</b><span>리듬을 맞추고 프리미어로 보내요</span></li>
 </ol><p class="note">막히면 맨 위 "다음 할 일"이 지금 할 일을 알려 줘요.</p><div class="row"><button type="button" class="ghost sm" id="exLoad">예시로 둘러보기</button></div></div>
   <div id="aiWrap"><p class="note" id="aiState">Claude 연결 확인 중…</p>
   <details class="aibox" id="aiBox" hidden><summary><span class="aidot" aria-hidden="true"></span><span>AI 연결</span> <small class="note" id="aiSum">키 없이 · 복사 모드</small></summary>
@@ -903,7 +908,7 @@ textarea{line-height:1.6}
 
 <div class="grp g2">제작 · 씬을 만들고 이어 보기</div>
 <section class="step g2" id="s3"><header><span class="no gb2">4</span><div><h2>씬</h2><p>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 눌러요.</p><p class="fsum" id="fs_s3"></p></div></header>
-  <div class="row" style="margin-bottom:10px"><button class="sm" id="addImg">+ 이미지 씬</button><button class="ghost sm" id="addVid">+ 영상 씬</button><button class="ghost sm" id="genAll">모두 생성</button><button class="ghost sm" id="toggleAll">모두 펼치기/접기</button><button class="sm estbtn" id="estBtn" hidden><span class="estc" aria-hidden="true"></span>예상 크레딧</button><span class="note" id="genMsg"></span></div>
+  <div class="row" style="margin-bottom:10px"><button class="sm" id="addImg">+ 이미지 씬</button><button class="ghost sm" id="addVid">+ 영상 씬</button><button class="ghost sm" id="genAll">모두 생성</button><button class="ghost sm" id="toggleAll">펼치기·접기</button><button class="sm estbtn" id="estBtn" hidden><span class="estc" aria-hidden="true"></span>예상 크레딧</button><span class="note" id="genMsg"></span></div>
   <p class="note est" id="estMsg" aria-live="polite"></p>
   <div id="scenes"></div>
   <div class="row" id="scUndo" hidden style="margin:6px 0"></div>
@@ -953,7 +958,7 @@ textarea{line-height:1.6}
   <div class="pwrap">
     <p class="note" id="pPack"></p>
     <h1 id="pTitle" style="font-size:clamp(30px,3.4vw,42px)"></h1>
-    <textarea id="pConcept" rows="2" placeholder="콘셉트 한 줄을 적어 주세요. 예: 숲에서 발견한 향"></textarea>
+    <textarea id="pConcept" rows="2" aria-label="제안서 콘셉트 한 줄" placeholder="콘셉트 한 줄을 적어 주세요. 예: 숲에서 발견한 향"></textarea>
     <dl class="pfacts" id="pFacts"></dl>
     <h2 style="margin-top:24px">흐름</h2>
     <div class="timeline" id="pTl"></div>
@@ -1226,7 +1231,7 @@ function aiApply(c){aiSave(c);AI=c.prov!=="none"&&c.key?{fn:webAI(c),images:true
   const box=$("aiBox");box.classList.toggle("key",!!AI);box.classList.toggle("on",!!AI&&AIOK===aiSig(c));$("aiSum").textContent=AI?AIP[c.prov].full+" · "+(c.model||AIP[c.prov].model)+(AIOK===aiSig(c)?" · 연결됨":" · 연결 확인 전"):c.prov==="none"?"키 없이 · 복사 모드":"키를 넣어 주세요";
   box.querySelectorAll(".aik").forEach(e=>e.hidden=c.prov==="none");$("aiNone").hidden=c.prov!=="none";
   if(AIP[c.prov]){$("ai_getkey").href=AIP[c.prov].key;$("ai_key").placeholder=AIP[c.prov].ph;$("ai_model").placeholder=AIP[c.prov].model}
-  $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · '영문 생성'은 한글 장면이 남은 초안을 만들어요. 6단계 'GPT용 복사'로 내 AI 대화창에서 영어로 완성하세요"}
+  $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · 복사 모드로 쓰는 중"}
 function readAiForm(){return {prov:$("ai_prov").value,model:$("ai_model").value.trim(),key:$("ai_key").value.trim(),remember:$("ai_remember").checked}}
 function initWebAI(){const c=aiCfg(),box=$("aiBox");box.hidden=false;
   $("ai_prov").value=c.prov;$("ai_model").value=c.model;$("ai_key").value=c.key;$("ai_remember").checked=c.remember;aiApply(c);if(!AI)box.open=true;
@@ -1402,7 +1407,7 @@ function drawEdit(){drawXport();drawRefKey();drawRhythm();drawVRef("e");
   $("rules").innerHTML=bible?["컷 길이 3–12프레임 (0.1–0.4초), 하드컷만 · 1-2항","전체 7–8초, 마지막 컷이 첫 컷으로 이어지는 루프 · 1-1항","BPM 120–128, 컷은 1/2·1/4비트 · 권장안 1-8항","펀치 100→115→135%, 스터터 4–5회 · 1-7항"].map(x=>'<li>'+x+'</li>').join(""):'<li>규칙 없이 사용 길이만 맞춰요.</li>';
   const tot=total();let t0=0;
   $("tl").innerHTML=S.map(s=>'<div class="'+(isVid(s)?"tv":"ti")+'" style="flex:'+Math.max(+s.use,.05)+'" title="'+num(s)+' '+s.use+'초">'+(s.use/Math.max(tot,.01)>.06?num(s):"")+'</div>').join("");
-  $("cuts").innerHTML=S.map(s=>{const a=t0;t0+=+s.use||0;const over=bible&&+s.use>0.4;return '<tr><td data-l="씬" class="n"><b>'+num(s)+'</b> '+(isVid(s)?"영상":"스틸")+'</td><td data-l="시작" class="n">'+a.toFixed(2)+'초</td><td data-l="사용 길이"><input type="number" step="0.1" min="0.1" data-use="'+s.id+'" value="'+s.use+'" style="width:90px"> '+(over?'<span class="warn">0.4초 초과</span>':'')+'</td></tr>'}).join("");
+  $("cuts").innerHTML=S.map(s=>{const a=t0;t0+=+s.use||0;const over=bible&&+s.use>0.4;return '<tr><td data-l="씬" class="n"><b>'+num(s)+'</b> '+(isVid(s)?"영상":"스틸")+'</td><td data-l="시작" class="n">'+a.toFixed(2)+'초</td><td data-l="사용 길이"><input type="number" step="0.1" min="0.1" aria-label="'+num(s)+' 사용 길이(초)" data-use="'+s.id+'" value="'+s.use+'" style="width:90px"> '+(over?'<span class="warn">0.4초 초과</span>':'')+'</td></tr>'}).join("");
   $("tlsum").textContent="합계 "+tot.toFixed(2)+"초"+(bible?" · 목표 7–8초 루프"+(tot<7?" (스터터·반복으로 채움)":tot>8?" (줄이기 필요)":""):"");
 }
 
@@ -2392,7 +2397,7 @@ $("pj_save").addEventListener("click",async()=>{if(!STORE){msg("저장소 연결
   const name=$("pj_name").value.trim()||"이름 없는 프로젝트";$("pj_name").value=name;
   const id=cur||"p"+Date.now();const data={id,name,ver:VER,updated:Date.now(),state:JSON.stringify(state())};
   msg("저장 중…");try{await STORE.save(id,data);cur=id;dirty=false;if(STORE.kind==="이 브라우저")drawProjects();msg("저장됨 · "+stamp(data.updated)+" · "+STORE.kind+(S.some(s=>s.still&&s.still.local)||CH.list.some(c=>c.sheet&&c.sheet.local)?" · 이번 화면에서만 보이는 스틸은 빠짐":""))}catch(e){msg("저장하지 못했어요. 다시 시도해 주세요.")}});
-$("exLoad").addEventListener("click",async()=>{if((dirty||S.some(s=>s.ko||s.en)||PROD.desc)&&!(await ask("지금 화면의 내용이 예시(PURPLISH 향수)로 바뀌어요. 저장하지 않은 내용은 사라져요. 계속할까요?","예시 불러오기")))return;cur=null;$("pj_name").value="예시 · PURPLISH";resetAll();sample();drawAll();dirty=false;drawProjects();msg("예시 프로젝트를 불러왔어요. 둘러본 뒤 \"초기화\"를 누르면 빈 프로젝트로 시작해요.")});
+$("exLoad").addEventListener("click",async()=>{if((dirty||S.some(s=>s.ko||s.en)||PROD.desc)&&!(await ask("지금 화면의 내용이 예시(PURPLISH 향수)로 바뀌어요. 저장하지 않은 내용은 사라져요. 계속할까요?","예시 불러오기")))return;cur=null;$("pj_name").value="예시 · PURPLISH";resetAll();sample();PROD.photo={url:"first/s1.jpg"};drawAll();dirty=false;drawProjects();msg("예시 프로젝트를 불러왔어요. 둘러본 뒤 \"초기화\"를 누르면 빈 프로젝트로 시작해요.")});
 $("pj_new").addEventListener("click",async()=>{if(dirty&&!(await ask("저장하지 않은 변경이 있어요. 모든 값을 초기화할까요?","초기화")))return;cur=null;$("pj_name").value="";resetAll();drawAll();dirty=false;drawProjects();msg("새 프로젝트: 모든 값을 처음 상태로 비웠어요.")});
 $("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 프로젝트를 먼저 고르세요.");return}const p=LIST.find(x=>x.id===cur);if(!(await ask((p?p.name:"이 프로젝트")+"를 삭제할까요? 되돌릴 수 없어요.","삭제")))return;
   try{await STORE.del(cur);cur=null;$("pj_name").value="";drawProjects();msg("삭제했어요.")}catch(e){msg("삭제하지 못했어요.")}});
