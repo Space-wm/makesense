@@ -734,6 +734,7 @@ button,label.up,summary,select,[data-radd]{touch-action:manipulation}
 .aibox>summary::after{content:"설정 열기";margin-left:auto;font-size:12px;font-weight:500;opacity:.7}
 .aibox[open]>summary::after{content:"접기"}
 .aibox .aidot{width:9px;height:9px;border-radius:50%;background:#b9b9b9;flex:none}
+.aibox.key .aidot{background:#e0a63a;box-shadow:0 0 0 3px color-mix(in oklab,#e0a63a 25%,transparent)}
 .aibox.on .aidot{background:#3fae6a;box-shadow:0 0 0 3px color-mix(in oklab,#3fae6a 25%,transparent)}
 .aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 10px;margin-top:10px}
 .aibox .row{margin-top:8px;flex-wrap:wrap;gap:6px}
@@ -1149,10 +1150,13 @@ function aiSave(c){try{localStorage.setItem(AIK,JSON.stringify(Object.assign({},
 const AIN=()=>AI&&AI.web?AIP[AI.web.prov].nm:WEB?"AI":"Claude";
 const NOVIS=()=>WEB?"AI 키를 연결하면 사진을 읽을 수 있어요 (맨 위 'AI 연결'). ":"Claude가 이미지를 볼 수 없는 환경이에요. ";
 function aiErr(code,detail){const e=new Error("ai "+code);e.code=code;e.web=true;e.detail=String(detail||"").slice(0,200);return e}
-const AIERR=e=>{if(!e||!e.web)return "";return {bad_key:"API 키가 맞지 않거나 권한이 없어요. 맨 위 'AI 연결'에서 키를 확인해 주세요.",no_model:"모델을 찾을 수 없어요. 'AI 연결'에서 '모델 불러오기'로 골라 주세요.",network:"AI 서버에 연결하지 못했어요. 인터넷 연결이나 광고 차단 확장을 확인해 주세요.",rate_limited:"요청이 많거나 사용 한도에 닿았어요. 잠시 뒤 다시 하거나 AI 계정의 결제·한도를 확인해 주세요.",bad_request:"AI가 요청을 거절했어요"+(e.detail?": "+e.detail:"."),empty:"AI 응답이 비었어요. 다시 눌러 주세요.",key_chars:"키에 한글·공백·특수 문자가 섞여 있어요. 키를 다시 복사해서 붙여 넣어 주세요.",oa_billing:"키는 맞아요. 그런데 OpenAI가 요청을 받지 않았어요. ChatGPT 구독과 API는 별개라서, platform.openai.com → Billing에서 크레딧을 충전(결제 등록)해야 API가 작동해요. 이미 충전했다면 '모델 불러오기'로 쓸 수 있는 모델을 골라 보세요."}[e.code]||"AI 오류"+(e.detail?": "+e.detail:"")};
+const AIERR=e=>{if(!e||!e.web)return "";return {bad_key:"API 키가 맞지 않거나 권한이 없어요. 맨 위 'AI 연결'에서 키를 확인해 주세요.",no_model:"모델을 찾을 수 없어요. 'AI 연결'에서 '모델 불러오기'로 골라 주세요.",network:"AI 서버에 연결하지 못했어요. 인터넷 연결이나 광고 차단 확장을 확인해 주세요.",rate_limited:"요청이 너무 잦거나 무료 사용량을 다 썼어요. 1분쯤 뒤 다시 눌러 보고, 계속 같으면 AI 계정의 결제·한도를 확인해 주세요"+(e.detail?" ("+e.detail.slice(0,120)+")":"")+".",no_credit:"키는 맞지만 API 크레딧(잔액)이 없어요. ChatGPT·Claude 구독과 API 결제는 별개라서, "+({openai:"platform.openai.com → Settings → Billing",anthropic:"console.anthropic.com → Billing",gemini:"aistudio.google.com → 결제 설정",openrouter:"openrouter.ai → Credits"}[$("ai_prov").value]||"AI 계정의 결제 페이지")+"에서 결제 수단을 등록하고 크레딧을 충전한 뒤 몇 분 뒤 다시 눌러 주세요.",bad_request:"AI가 요청을 거절했어요"+(e.detail?": "+e.detail:"."),empty:"AI 응답이 비었어요. 다시 눌러 주세요.",key_chars:"키에 한글·공백·특수 문자가 섞여 있어요. 키를 다시 복사해서 붙여 넣어 주세요.",oa_billing:"키는 맞아요. 그런데 OpenAI가 요청을 받지 않았어요. ChatGPT 구독과 API는 별개라서, platform.openai.com → Billing에서 크레딧을 충전(결제 등록)해야 API가 작동해요. 이미 충전했다면 '모델 불러오기'로 쓸 수 있는 모델을 골라 보세요."}[e.code]||"AI 오류"+(e.detail?": "+e.detail:"")};
 const stCode=st=>st===401||st===403?"bad_key":st===404?"no_model":st===429||st===402?"rate_limited":st>=400&&st<500?"bad_request":"failed";
 async function aiFetch(url,o){let r;try{r=await fetch(url,o)}catch(e){throw aiErr("network")}const t=await r.text();
-  if(!r.ok){let m=t;try{const j=JSON.parse(t);m=(j.error&&(j.error.message||(typeof j.error==="string"?j.error:"")))||j.message||t}catch(e){}throw aiErr(stCode(r.status),m)}
+  if(!r.ok){let m=t,k="";try{const j=JSON.parse(t),er=j.error||{};m=(er.message||(typeof er==="string"?er:""))||j.message||t;k=[er.code,er.type,er.status].filter(x=>typeof x==="string").join(" ")}catch(e){}
+    /* no money on the API account: OpenAI answers 429 insufficient_quota, Anthropic 400 "credit balance", OpenRouter 402 */
+    const noCredit=r.status===402||/insufficient_quota|billing|credit balance|exceeded your current quota|purchase credits|requires more credits/i.test(k+" "+m);
+    throw aiErr(noCredit?"no_credit":stCode(r.status),m)}
   try{return JSON.parse(t)}catch(e){throw aiErr("empty")}}
 async function b64img(b){try{const bm=await createImageBitmap(b),k=Math.min(1,1568/Math.max(bm.width,bm.height));
     if(k<1||b.size>3e6||!/^image\/(png|jpeg|webp)$/.test(b.type)){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext("2d").drawImage(bm,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,"image/jpeg",.88))}}catch(e){}
@@ -1169,7 +1173,7 @@ function webAI(c){const p=c.prov,model=(c.model||AIP[p].model).trim();
       const m=j.choices&&j.choices[0]&&j.choices[0].message;text=m?(typeof m.content==="string"?m.content:(m.content||[]).map(x=>x.text||"").join("")):""}
     if(!text.trim())throw aiErr("empty");
     return {text:text.trim().replace(/^```[a-z]*\s*\n/i,"").replace(/\n?```$/,"")}};
-  return fn}
+  return async(input,opts)=>{try{const r=await fn(input,opts);if(AIOK!==aiSig(c))aiMark(true);return r}catch(e){if(/bad_key|no_credit|no_model|key_chars/.test(e.code)&&AIOK)aiMark(false);throw e}}}
 /* OpenAI's chat endpoint sends error answers (bad key, no credit, no model access) without a CORS header,
    so the browser reports them as a network failure. Its model list does send the header: ask it what is wrong. */
 async function oaDiagnose(c,model){let r;try{r=await fetch("https://api.openai.com/v1/models/"+encodeURIComponent(model),{headers:{authorization:"Bearer "+c.key}})}catch(e){return aiErr("network")}
@@ -1186,8 +1190,10 @@ async function aiModels(c){const p=c.prov;let j;
   if(p==="openai")L=L.filter(id=>/^(gpt|o\d|chatgpt)/.test(id)&&!/(audio|realtime|tts|transcribe|search|image|embed|moderation)/.test(id));
   if(p==="openrouter")L=(j.data||[]).filter(m=>!m.architecture||!m.architecture.input_modalities||m.architecture.input_modalities.includes("image")).map(m=>m.id);
   return [...new Set(L)].sort()}
+let AIOK="";const aiSig=c=>c.prov+"|"+(c.model||"")+"|"+c.key.slice(-6);
+function aiMark(ok){if(!AI||!AI.web)return;AIOK=ok?aiSig(AI.web):"";aiApply(AI.web)}
 function aiApply(c){aiSave(c);AI=c.prov!=="none"&&c.key?{fn:webAI(c),images:true,web:c}:null;
-  const box=$("aiBox");box.classList.toggle("on",!!AI);$("aiSum").textContent=AI?AIP[c.prov].full+" · "+(c.model||AIP[c.prov].model):c.prov==="none"?"키 없이 · 복사 모드":"키를 넣어 주세요";
+  const box=$("aiBox");box.classList.toggle("key",!!AI);box.classList.toggle("on",!!AI&&AIOK===aiSig(c));$("aiSum").textContent=AI?AIP[c.prov].full+" · "+(c.model||AIP[c.prov].model)+(AIOK===aiSig(c)?" · 연결됨":" · 연결 확인 전"):c.prov==="none"?"키 없이 · 복사 모드":"키를 넣어 주세요";
   box.querySelectorAll(".aik").forEach(e=>e.hidden=c.prov==="none");$("aiNone").hidden=c.prov!=="none";
   if(AIP[c.prov]){$("ai_getkey").href=AIP[c.prov].key;$("ai_key").placeholder=AIP[c.prov].ph;$("ai_model").placeholder=AIP[c.prov].model}
   $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · 영문 생성은 한글을 남긴 틀로 만들고, 'GPT용 복사'로 내 AI 대화창에서 완성해요"}

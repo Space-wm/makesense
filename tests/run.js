@@ -141,10 +141,16 @@ test('W1 웹 버전(키 각자): AI 연결 상자 · 복사 모드 GPT용 복사
   const reqs=[];await p.route('https://api.openai.com/**',async r=>{reqs.push({h:r.request().headers(),b:r.request().postDataJSON()});await r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({choices:[{message:{content:'```\nExtreme macro shot of the bottle with dew drops.\n```'}}]})})});
   await p.selectOption('#ai_prov','openai');await p.fill('#ai_key','sk-test-123');await p.dispatchEvent('#ai_key','change');
   ok(await p.$eval('#aiState',e=>/OpenAI \(GPT\) 연결됨/.test(e.textContent)),'state not connected');
+  ok(await p.$eval('#aiBox',e=>e.classList.contains('key')&&!e.classList.contains('on')),'dot should be amber before a call works');
   const id=await p.$eval('details.sc',d=>d.dataset.id);const en=await gen(p,id);
   ok(reqs.length===1&&reqs[0].h.authorization==='Bearer sk-test-123'&&reqs[0].b.model==='gpt-5-mini','request '+JSON.stringify(reqs[0]&&reqs[0].b.model));
   ok(/^(image 1 is|Extreme macro)/.test(en)&&!/```/.test(en),'fences/text '+en.slice(0,60));
   const L=await p.evaluate(i=>lockedOf(i),id);ok(L.every(x=>en.includes(x)),'locked missing');
+  ok(await p.$eval('#aiBox',e=>e.classList.contains('on')),'dot not green after a working call');
+  /* no API credit: OpenAI 429 insufficient_quota → say "charge credits", not "too many requests"; dot back to amber */
+  await p.unroute('https://api.openai.com/**');await p.route('https://api.openai.com/**',r=>r.fulfill({status:429,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"error":{"message":"You exceeded your current quota, please check your plan and billing details.","type":"insufficient_quota","code":"insufficient_quota"}}'}));
+  await p.click('#ai_test');await p.waitForTimeout(300);{const m=await p.$eval('#ai_msg',e=>e.textContent);ok(/크레딧/.test(m)&&/Billing/.test(m),'no credit msg '+m)}
+  ok(await p.$eval('#aiBox',e=>!e.classList.contains('on')),'dot still green after no-credit');
   /* real OpenAI: chat errors come WITHOUT a CORS header (browser sees a network failure); the model list has one */
   const oa=async(models)=>{await p.unroute('https://api.openai.com/**');await p.route('https://api.openai.com/**',r=>/\/v1\/models/.test(r.request().url())?r.fulfill({status:models,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{}'}):r.abort('failed'));await p.click('#ai_test');await p.waitForTimeout(400);return p.$eval('#ai_msg',e=>e.textContent)};
   ok(/키가 맞지 않거나/.test(await oa(401)),'bad key msg');{const m=await oa(200);ok(/Billing/.test(m),'billing msg '+m)};ok(/모델을 찾을 수 없어요/.test(await oa(404)),'model msg');
