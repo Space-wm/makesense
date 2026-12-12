@@ -227,3 +227,8 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - CORS 실측: console.higgsfield.ai만 허용, space-wm.github.io·higgsfield.ai·localhost는 400 "Disallowed CORS origin" → 웹사이트 직접 연동 불가.
 - 공식 CLI(@higgsfield/cli)는 계정 OAuth(clerk)로 fnf-api-gw 사용 — 사이트가 흉내 내면 안 됨.
 - 대안: 아티팩트+Higgsfield 커넥터(이미 동작), CLI 명령 복사(제안), 중계 서버(비추천).
+
+## v9.6 Higgsfield CLI 복사
+- ⑥ "Higgsfield CLI 복사": 설치·로그인 안내 + 씬마다 higgsfield generate create <모델> --prompt ... --aspect_ratio --duration --wait. 이미지 넣는 자리는 주석으로 안내. 모델 이름 매핑(nano_banana_pro→nano_banana_2, soul_2→text2image_soul_v2), 나머지는 같은 이름(CLI 1.2.2 MODELS.md 기준).
+- 테스트 CLI: sh -n 문법 + 가짜 higgsfield 함수로 실제 셸이 받은 인자 = 영문 프롬프트 그대로(작은따옴표·$·백틱·역슬래시 포함). 돌연변이(따옴표 이스케이프 제거) 0/1 → 복구 · 44/44.
+- 미검증: 실제 CLI 실행(계정 필요), 최신 CLI의 모델 이름.

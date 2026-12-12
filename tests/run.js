@@ -182,6 +182,17 @@ test('LF 내 컴퓨터 저장: 폴더(크롬) · .zip(그 외) · 사진까지 �
   await q.click('#pj_new');await okDlg(q);await q.setInputFiles('#lfZip',zp);await q.waitForTimeout(800);await openScenes(q);
   ok(await q.$eval('details.sc textarea[data-f="ko"]',t=>t.value)===ko,'zip scene text');ok(await q.evaluate(()=>[...document.images].some(i=>i.src.startsWith('blob:')&&i.naturalWidth>0)),'zip still');
   ok(!p.errs.length&&!q.errs.length,p.errs.concat(q.errs).join());await p.close();await q.close()});
+test('CLI Higgsfield CLI 복사: 셸 문법 OK · 프롬프트가 한 글자도 안 바뀌고 전달(따옴표 포함) · 모델·비율·길이',async b=>{const p=await page(b,{cl:true});await p.click('#exLoad');await p.waitForTimeout(300);
+  await openScenes(p);const ids=await p.$$eval('details.sc',d=>d.map(x=>x.dataset.id));for(const id of ids.slice(0,3)){await p.click(sc(id,'[data-op="gen"]'));await p.waitForTimeout(150)}
+  const id0=ids[0];await p.fill(sc(id0,'textarea[data-f="en"]'),"It's a \"quiet\" shot; $HOME `x` \\ done");await p.dispatchEvent(sc(id0,'textarea[data-f="en"]'),'input');
+  const txt=await p.evaluate(()=>cliText());const ens=await p.$$eval('details.sc textarea[data-f="en"]',t=>t.map(x=>x.value));
+  const fs2=require('fs'),cp=require('child_process'),dir=path.resolve(__dirname,'out');fs2.writeFileSync(dir+'/cli.sh',txt);
+  cp.execSync('sh -n '+dir+'/cli.sh');
+  const out=cp.execSync('sh -c \'higgsfield(){ printf "%s\\036" "$@"; printf "\\035"; }; . '+dir+'/cli.sh\'').toString();
+  const calls=out.split('\x1d').filter(Boolean).map(c=>c.split('\x1e').filter(Boolean));
+  const made=ens.filter(Boolean);ok(calls.length===made.length,'calls '+calls.length+' vs '+made.length);
+  calls.forEach((c,i)=>{ok(c[0]==='generate'&&c[1]==='create','cmd');const pi=c.indexOf('--prompt');ok(c[pi+1]===made[i],'prompt changed at '+i+': '+c[pi+1].slice(0,60));ok(c.includes('--aspect_ratio')&&c.includes('--wait'),'flags')});
+  ok(!p.errs.length,p.errs.join());await p.close()});
 test('C1 첫 결과물 캡션: 영상 왼쪽 끝에서 시작 · 한 줄(1440·1100)',async b=>{for(const w of [1440,1100]){const p=await page(b,{w});await p.evaluate(()=>document.getElementById('msTitle').open=true);await p.waitForTimeout(200);
   const r=await p.evaluate(()=>{const c=document.querySelector('.mst-cap'),v=document.querySelector('.mst-v');return [Math.round(c.getBoundingClientRect().left-v.getBoundingClientRect().left),c.scrollWidth>c.clientWidth,c.getClientRects().length,parseFloat(getComputedStyle(c).lineHeight)*1.5>c.clientHeight]});
   ok(r[0]===0,w+' caption starts at video edge: '+r[0]);ok(!r[1],w+' not cut');ok(r[3],w+' one line');await p.close()}});
