@@ -232,3 +232,7 @@ Higgsfield 이미지 뒤에 바로 Attach하면 새 테이크가 아니라 그 �
 - ⑥ "Higgsfield CLI 복사": 설치·로그인 안내 + 씬마다 higgsfield generate create <모델> --prompt ... --aspect_ratio --duration --wait. 이미지 넣는 자리는 주석으로 안내. 모델 이름 매핑(nano_banana_pro→nano_banana_2, soul_2→text2image_soul_v2), 나머지는 같은 이름(CLI 1.2.2 MODELS.md 기준).
 - 테스트 CLI: sh -n 문법 + 가짜 higgsfield 함수로 실제 셸이 받은 인자 = 영문 프롬프트 그대로(작은따옴표·$·백틱·역슬래시 포함). 돌연변이(따옴표 이스케이프 제거) 0/1 → 복구 · 44/44.
 - 미검증: 실제 CLI 실행(계정 필요), 최신 CLI의 모델 이름.
+
+## dev README (English, contributor guide)
+- `dev:README.md` rewritten in English: branch roles, one-file/two-places, layout, requirements, 8-step release flow, test groups, security rules.
+- Self-check against the code: the draft said `node tests/run.js W1 CLI` runs chosen tests. `run.js` reads no arguments, so that line was removed (mistake #30: describe only what the code does — check by grep before documenting).
