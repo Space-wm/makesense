@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vXE4R+EjL7vxGzhu54FsFEY8Khvf6nHJiph132KCcOk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HX+Nods5IEBcfjXiv2v8+x/u2UZOGVwtpGaZoyq+GmA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -905,6 +905,18 @@ input,textarea,select{border-radius:8px}
 .step .row{align-items:center}
 .rstep h3{flex-wrap:wrap;row-gap:2px}.rstep h3 small{flex-basis:auto}
 @media(max-width:600px){.rboard{grid-template-columns:minmax(0,1fr)!important}.rstep h3 small{flex-basis:100%;padding-left:20px}}
+/* v11.2 text: calm next-task bar, balanced headings */
+.nextbar{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-left:4px solid var(--acc)!important;padding:10px 12px 10px 16px!important;gap:6px 12px!important}
+.nextbar *{color:inherit}
+.nextbar .nlab{font-size:12.5px!important;font-weight:600!important;color:var(--acc)!important;letter-spacing:0!important;text-transform:none!important}
+.nextbar .ntxt{font-size:14px!important;font-weight:500!important;color:var(--ink)!important}
+.nextbar .note{color:var(--mute)!important;font-size:12.5px}
+.nextbar button.cta{min-height:34px!important;padding:0 14px!important;font-size:13px!important;background:var(--ink)!important;color:var(--card)!important;border:0!important}
+.nextbar details summary{color:var(--mute)!important;font-size:12.5px}
+.nextbar .linkbtn{color:var(--ink)!important}
+.hello .lead .hero-h,.step>header h2{text-wrap:balance}
+.sidenav .rail small:empty{display:none!important}
+.step>header p.fsum:empty{display:none!important}
 .mtab{display:none}
 @media(max-width:1180px){.topbar .proj select,.topbar .proj input{width:150px}.tb-st .hfline{display:none}}
 @media(max-width:1000px){.app{grid-template-columns:210px minmax(0,1fr)!important}.tb-tools .tipq{display:none}main{padding:18px 18px 80px!important}}
@@ -1119,7 +1131,7 @@ input,textarea,select{border-radius:8px}
   <p class="note" id="xmsg" aria-live="polite"></p></div>
   <div class="row" style="margin-top:16px"><button data-pitch>제안서 보기 · 공유</button></div>
 </section>
-<p class="note" style="padding:18px 0">근거: 샘플 프롬프트 구조 (스틸 13장 · 클립 10개) · EDIT BIBLE v1 (편집 규칙). 처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
+<p class="note" style="padding:18px 0">처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
 </main>
 <nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true">◧</i>준비</a><a href="#s3"><i aria-hidden="true">▦</i>씬</a><a href="#s4"><i aria-hidden="true">⇢</i>보드</a><a href="#s5"><i aria-hidden="true">✂</i>편집</a></nav>
 <dialog id="camDlg" class="camdlg" aria-labelledby="camTtl"><div class="cdh"><b id="camTtl">카메라 스튜디오</b><span class="note" id="camSc"></span><button type="button" class="cdreset" id="camReset">Reset all</button><button type="button" class="cdx" id="camX" aria-label="닫기">×</button></div><div class="cdbody"><nav class="cdnav" aria-label="스튜디오 메뉴"><button type="button" data-tab="setup" class="on">Setup<small>카메라 · 렌즈 · 조리개 · 셔터</small></button><button type="button" data-tab="angle">Angle<small>카메라 각도</small></button><button type="button" data-tab="move">Movement<small>카메라 움직임</small></button></nav><div class="cdmain" id="camMain"></div></div><p class="cdfoot" id="camFoot"></p></dialog>
@@ -1554,7 +1566,7 @@ function update(){
   $("rC").textContent=CH.on?CH.list.length+"명 · 시트 "+CH.list.filter(c=>c.sheet).length+"장":"사용 안 함";
   $("r3").textContent="이미지 "+imgs().length+" (통과 "+ok+") · 영상 "+vids.length+" (통과 "+vok+")";
   $("r4").textContent=S.filter(s=>s.en).length+"/"+S.length+" 생성됨";
-  $("r5").textContent=total().toFixed(1)+"초 · "+(P.preset==="bible"?"EDIT BIBLE":"자유");
+  $("r5").textContent="";
 }
 const ST={ok:"통과",ng:"실패","":"대기"};
 function bcard(s,body,img){const w=warns(s);return '<button type="button" class="bcard'+(s.st==="ok"?" ok":s.st==="ng"?" ng":"")+(w.length?" warnd":"")+'" title="'+esc(num(s)+(w.length?" · "+w.join(", "):""))+'" data-goto="'+s.id+'"><div class="bimg">'+img+'</div><div class="bc"><div class="bh"><span class="kd kd-'+s.kind+'">'+(isVid(s)?"영상":s.kind==="edit"?"수정":"이미지")+'</span><b>'+num(s)+'</b>'+(isKey(s)?'<span class="tag key">★</span>':'')+'<span class="bst">'+ST[s.st||""]+'</span></div>'+body+'<div class="note">'+esc(s.ko?s.ko.slice(0,40)+(s.ko.length>40?"…":""):"내용 없음")+'</div>'+(w.length?'<span class="warn">'+esc(w[0])+(w.length>1?" 외 "+(w.length-1):"")+'</span>':'')+'</div></button>'}
