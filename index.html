@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/hX/AZkSkWXwMXApkub/7vcr/6HDeQWPWPF4oobE2aA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-onHh7MC1uH+wNw3YOLZ8v90NeI9yqkdwN5tPW4YyKS8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -757,6 +757,31 @@ textarea{line-height:1.6}
 .quick ol.qsteps li::marker{content:none}
 .qn{font-style:normal;font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 6px;margin-right:8px;vertical-align:2px}
 @media (max-width:640px){details.mmenu .menu{left:auto;right:0}.row:has(>#addImg){display:grid;grid-template-columns:1fr 1fr;gap:8px}.row:has(>#addImg)>button{margin:0;width:100%}.row:has(>#addImg)>#estBtn{grid-column:1/-1}}
+/* v10.2 hero: less text, one clear CTA */
+.side .lead .hero-h{font:700 clamp(19px,1.9vw,24px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:0 0 10px}
+.side .lead ul.hero-pts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.side .lead ul.hero-pts li{padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink);background:var(--inner,var(--soft))}
+.side .lead ul.hero-pts li::before{content:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:8px}
+button.cta{min-height:46px;padding:10px 22px;font:700 15px var(--sans);border-radius:10px;box-shadow:0 4px 14px rgb(0 0 0 / .14)}
+button.cta:hover{filter:brightness(1.15)}
+button.cta2{min-height:46px;padding:10px 18px;font:600 14px var(--sans);border-radius:10px}
+.side .lead{max-width:44em}
+.side .lead .hero-sub{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
+.quick ol.qsteps{gap:4px}
+.quick ol.qsteps a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}
+.quick ol.qsteps a:hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}
+details.pjmore{flex:none;position:relative}
+details.pjmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;padding:6px 13px;font-size:12.5px;border:1px solid color-mix(in oklab,var(--ink) 40%,transparent)}
+details.pjmore>summary::-webkit-details-marker{display:none}
+details.pjmore>summary::after{content:" ▾";white-space:pre}
+details.pjmore[open]>summary::after{content:" ▴"}
+details.pjmore[open]{flex-basis:100%}
+details.pjmore>.row{margin-top:8px;gap:6px}
+.nextbar{padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:12px;background:var(--card,var(--bg))}
+.nextbar .ntxt{font-size:16px}
+.nextbar button.cta{min-height:42px;padding:8px 18px;font-size:14px}
+@media(max-width:899px){.side .lead .hero-h{font-size:20px}.hero-cta>button{flex:1 1 160px}}
 </style>
 </head>
 <body>
@@ -781,17 +806,19 @@ textarea{line-height:1.6}
 </div>
 </details>
 <aside class="side">
-  <div class="brandrow"><h1>Make sense</h1><button class="sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
-  <div class="lead"><p>한글로 장면을 쓰면, 모든 씬이 일관성 있게 이어지는 영문 프롬프트로 바꿔 줘요.</p><ul>
-<li><b>장면은 한글로</b> 무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.</li>
-<li><b>고정값은 모든 씬에 똑같이</b> 1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가, 컷이 달라도 한 편의 영상처럼 이어져요.</li>
-<li><b>빠지면 자동 복구</b> 영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.</li></ul></div>
+  <div class="brandrow"><h1>Make sense</h1><button class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
+  <div class="lead"><p class="hero-h">한글로 쓰면, 모든 컷이 이어지는 영문 프롬프트로.</p><ul class="hero-pts" aria-label="핵심 기능">
+<li title="무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.">장면은 한글로</li>
+<li title="1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가요.">고정값은 모든 씬에 똑같이</li>
+<li title="영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.">빠지면 자동 복구</li></ul>
+<div class="hero-cta"><button type="button" class="cta" id="heroStart">지금 시작하기 →</button><button type="button" class="ghost cta2" id="exLoad">예시로 둘러보기</button></div>
+<p class="hero-sub">가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</p></div>
   <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol class="qsteps">
-<li><b><i class="qn">0단계</i>레퍼런스 넣기</b><span>제품 사진부터 넣어요. 만들고 싶은 영상이 있으면 영상도 넣어요</span></li>
-<li><b><i class="qn">4단계</i>장면을 한글로 쓰기</b><span>씬에 원하는 장면을 적고 영문 생성을 눌러요</span></li>
-<li><b><i class="qn">4단계</i>만들고 검수하기</b><span>Higgsfield로 바로 만들거나, 영문을 복사해 만든 뒤 사진을 넣어 검수해요</span></li>
-<li><b><i class="qn">6단계</i>편집으로 넘기기</b><span>리듬을 맞추고 프리미어로 보내요</span></li>
-</ol><p class="note">막히면 맨 위 "다음 할 일"이 지금 할 일을 알려 줘요.</p><div class="row"><button type="button" class="ghost sm" id="exLoad">예시로 둘러보기</button></div></div>
+<li><a href="#sR"><i class="qn">0단계</i>제품 사진 넣기</a></li>
+<li><a href="#s3"><i class="qn">4단계</i>장면을 한글로 쓰고 영문 생성</a></li>
+<li><a href="#s3"><i class="qn">4단계</i>이미지·영상 만들고 검수</a></li>
+<li><a href="#s5"><i class="qn">6단계</i>편집해서 프리미어로</a></li>
+</ol><p class="note">막히면 "다음 할 일"을 따라가세요.</p></div>
   <div id="aiWrap"><p class="note" id="aiState">Claude 연결 확인 중…</p>
   <details class="aibox" id="aiBox" hidden><summary><span class="aidot" aria-hidden="true"></span><span>AI 연결</span> <small class="note" id="aiSum">키 없이 · 복사 모드</small></summary>
    <div class="aigrid">
@@ -802,13 +829,13 @@ textarea{line-height:1.6}
    <div class="row aik"><label class="srcsw"><input type="checkbox" id="ai_remember"> 이 브라우저에 키 기억</label><button type="button" class="sm" id="ai_test">연결 확인</button><button type="button" class="ghost sm" id="ai_list">모델 불러오기</button><a class="xs" id="ai_getkey" target="_blank" rel="noopener noreferrer">키 받는 곳 ↗</a></div>
    <p class="note" id="ai_msg" role="status"></p>
    <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보내요. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
-   <p class="note warn" id="aiNone">키가 없어도 돼요. 씬을 만들고 아래 6단계의 'GPT용 복사'를 누른 뒤 ChatGPT·Gemini·Claude 대화창에 붙여 넣으면, 한글 장면만 영어로 바뀌고 고정 문장은 그대로 남아요. 구독(ChatGPT Plus 등)과 API 키는 별개예요.</p>
+   <p class="note warn" id="aiNone">키가 없어도 돼요. 6단계 'GPT용 복사'로 ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 구독과 API 키는 별개예요.</p>
   </details></div>
   <p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p>
   <div class="proj" id="proj">
     <label>프로젝트<select id="pj_sel"></select></label>
     <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div>
+    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div></details>
     <span class="note" id="pj_msg">저장소 연결 중…</span>
   </div>
 </aside>
@@ -1218,7 +1245,7 @@ function aiApply(c){aiSave(c);AI=c.prov!=="none"&&c.key?{fn:webAI(c),images:true
   $("aiState").textContent=AI?AIP[c.prov].full+" 연결됨 · 영문 생성과 사진 읽기에 내 AI 계정 사용량이 쓰여요":"AI 키 없음 · 복사 모드로 쓰는 중"}
 function readAiForm(){return {prov:$("ai_prov").value,model:$("ai_model").value.trim(),key:$("ai_key").value.trim(),remember:$("ai_remember").checked}}
 function initWebAI(){const c=aiCfg(),box=$("aiBox");box.hidden=false;
-  $("ai_prov").value=c.prov;$("ai_model").value=c.model;$("ai_key").value=c.key;$("ai_remember").checked=c.remember;aiApply(c);if(!AI)box.open=true;
+  $("ai_prov").value=c.prov;$("ai_model").value=c.model;$("ai_key").value=c.key;$("ai_remember").checked=c.remember;aiApply(c);
   $("ai_prov").addEventListener("change",()=>{$("ai_model").value="";$("ai_models").innerHTML="";$("ai_msg").textContent="";aiApply(readAiForm())});
   ["ai_model","ai_key"].forEach(id=>$(id).addEventListener("change",()=>aiApply(readAiForm())));
   $("ai_remember").addEventListener("change",()=>aiApply(readAiForm()));
@@ -2306,7 +2333,7 @@ function todo(){
 }
 let NEXT=[];
 function drawNext(){NEXT=todo();const a=NEXT[0];
-  $("nextBar").innerHTML='<span class="nlab">다음 할 일</span><span class="ntxt">'+esc(a.txt)+'</span>'+(NEXT.length>1?'<span class="note">외 '+(NEXT.length-1)+'개</span>':'')+'<button type="button" class="sm" data-next="0">'+(a.pitch?"제안서 보기":"바로 가기")+'</button>'+(NEXT.length>1?'<details class="nmore"><summary>전체 보기</summary><ol>'+NEXT.slice(0,12).map((x,i)=>'<li><button type="button" class="linkbtn" data-next="'+i+'">'+esc(x.txt)+'</button></li>').join("")+'</ol></details>':'');
+  $("nextBar").innerHTML='<span class="nlab">다음 할 일</span><span class="ntxt">'+esc(a.txt)+'</span>'+(NEXT.length>1?'<span class="note">외 '+(NEXT.length-1)+'개</span>':'')+'<button type="button" class="cta" data-next="0">'+(a.pitch?"제안서 보기 →":"바로 가기 →")+'</button>'+(NEXT.length>1?'<details class="nmore"><summary>전체 보기</summary><ol>'+NEXT.slice(0,12).map((x,i)=>'<li><button type="button" class="linkbtn" data-next="'+i+'">'+esc(x.txt)+'</button></li>').join("")+'</ol></details>':'');
 }
 function goNext(i){const a=NEXT[i];if(!a)return;
   if(a.pitch){openPitch();return}
@@ -2328,7 +2355,7 @@ function drawFold(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-fold]");if(b){const id=b.dataset.fold;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
   const hd=e.target.closest(".step>header");if(hd&&FOLDABLE.includes(hd.parentNode.id)&&!e.target.closest("button,a,input,select,textarea,label,summary")&&!String(getSelection()||"")){const id=hd.parentNode.id;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
-  const a=e.target.closest('.rail a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
+  const a=e.target.closest('.rail a[href^="#"],.qsteps a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
   if(!e.target.closest("details.mmenu"))document.querySelectorAll("details.mmenu[open]").forEach(d=>d.open=false);
 });
 /* sources: hidden unless "근거 보기" */
@@ -2381,6 +2408,7 @@ $("pj_save").addEventListener("click",async()=>{if(!STORE){msg("저장소 연결
   const name=$("pj_name").value.trim()||"이름 없는 프로젝트";$("pj_name").value=name;
   const id=cur||"p"+Date.now();const data={id,name,ver:VER,updated:Date.now(),state:JSON.stringify(state())};
   msg("저장 중…");try{await STORE.save(id,data);cur=id;dirty=false;if(STORE.kind==="이 브라우저")drawProjects();msg("저장됨 · "+stamp(data.updated)+" · "+STORE.kind+(S.some(s=>s.still&&s.still.local)||CH.list.some(c=>c.sheet&&c.sheet.local)?" · 이번 화면에서만 보이는 스틸은 빠짐":""))}catch(e){msg("저장하지 못했어요. 다시 시도해 주세요.")}});
+$("heroStart").addEventListener("click",()=>{drawNext();goNext(0)});
 $("exLoad").addEventListener("click",async()=>{if((dirty||S.some(s=>s.ko||s.en)||PROD.desc)&&!(await ask("지금 화면의 내용이 예시(PURPLISH 향수)로 바뀌어요. 저장하지 않은 내용은 사라져요. 계속할까요?","예시 불러오기")))return;cur=null;$("pj_name").value="예시 · PURPLISH";resetAll();sample();PROD.photo={url:"first/s1.jpg"};drawAll();dirty=false;drawProjects();msg("예시 프로젝트를 불러왔어요. 둘러본 뒤 \"초기화\"를 누르면 빈 프로젝트로 시작해요.")});
 $("pj_new").addEventListener("click",async()=>{if(dirty&&!(await ask("저장하지 않은 변경이 있어요. 모든 값을 초기화할까요?","초기화")))return;cur=null;$("pj_name").value="";resetAll();drawAll();dirty=false;drawProjects();msg("새 프로젝트: 모든 값을 처음 상태로 비웠어요.")});
 $("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 프로젝트를 먼저 고르세요.");return}const p=LIST.find(x=>x.id===cur);if(!(await ask((p?p.name:"이 프로젝트")+"를 삭제할까요? 되돌릴 수 없어요.","삭제")))return;
