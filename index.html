@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/pWfUvJMYmWKnukKGmBJPXAYBI7tadWDMDU98+lx5p0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pn+3EljrlI52zU2Heoecle/RPxd99STWcYnDeS6wcYk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -956,6 +956,17 @@ input,textarea,select{border-radius:8px}
 }
 .livefab{display:none}
 @media(min-width:900px) and (max-width:1359px){.mtab{display:none}.livefab{display:inline-flex;align-items:center;position:fixed;right:20px;bottom:20px;z-index:30;height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}body.liveopen .livefab{display:none}}
+/* v11.5 intro on top, glass icon buttons */
+#msTitle>summary{display:none!important}
+main .mstitle{margin-top:0!important}
+.gbtns{display:flex;flex-wrap:wrap;gap:18px;margin:24px 0 28px}
+.gbtn{display:grid!important;justify-items:center;gap:6px;background:none!important;border:0!important;padding:0!important;min-height:0!important;color:var(--ink)!important;font:600 12px var(--sans)!important;cursor:pointer;box-shadow:none!important}
+.gbtn i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#1c1530;background:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(60,30,120,.18),inset 0 1px 0 #fff,inset 0 -2px 6px rgba(60,30,120,.1);transition:transform .15s,box-shadow .15s}
+.gbtn.pri i{background:rgba(47,91,255,.8);border-color:rgba(255,255,255,.55);color:#fff}
+.gbtn:hover i{transform:translateY(-2px);box-shadow:0 12px 28px rgba(60,30,120,.24),inset 0 1px 0 #fff}
+.gbtn:focus-visible{outline:none!important}.gbtn:focus-visible i{outline:3px solid var(--acc);outline-offset:3px}
+.gbtn svg{width:22px;height:22px}
+@media(prefers-reduced-transparency:reduce){.gbtn i{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.gbtn.pri i{background:#2f5bff}}
 .mtab{display:none}
 @media(max-width:1180px){.topbar .proj select,.topbar .proj input{width:150px}.tb-st .hfline{display:none}}
 @media(max-width:1000px){.app{grid-template-columns:210px minmax(0,1fr)!important}.tb-tools .tipq{display:none}main{padding:18px 18px 80px!important}}
@@ -1032,28 +1043,14 @@ input,textarea,select{border-radius:8px}
 </nav>
 
 <main>
-<section class="hello" aria-label="소개">
-<div class="lead"><p class="hero-h">한글로 쓰면, 모든 컷이 이어지는 영문 프롬프트로.</p><ul class="hero-pts" aria-label="핵심 기능">
-<li title="무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.">장면은 한글로</li>
-<li title="2단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가요.">고정값은 모든 씬에 똑같이</li>
-<li title="영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.">빠지면 자동 복구</li></ul>
-<div class="hero-cta"><button type="button" class="cta" id="heroStart">지금 시작하기 →</button><button type="button" class="ghost cta2" id="exLoad">예시로 둘러보기</button></div>
-<p class="hero-sub">가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</p></div>
-<div class="hello-v" aria-hidden="true"><img src="first/s1.jpg" alt="" loading="lazy"><img src="first/s2.jpg" alt=""><img src="first/s6.jpg" alt="" loading="lazy"></div>
-<div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol class="qsteps">
-<li><a href="#sR"><i class="qn">1단계</i>제품 사진 넣기</a></li>
-<li><a href="#s3"><i class="qn">5단계</i>장면을 한글로 쓰고 영문 생성</a></li>
-<li><a href="#s3"><i class="qn">5단계</i>이미지·영상 만들고 검수</a></li>
-<li><a href="#s5"><i class="qn">7단계</i>편집해서 프리미어로</a></li>
-</ol><p class="note">막히면 "다음 할 일"을 따라가세요.</p></div>
-</section>
-<details class="mstitle" id="msTitle">
+<details class="mstitle" id="msTitle" open>
 <summary><span class="mst-k">Make sense <span class="mst-en">Prompt-making for your ideas</span></span><span class="mst-one">당신의 상상으로 펼쳐지는 프롬프트의 세계</span><span class="mst-tg"></span></summary>
 <div class="mst-body">
 <div class="mst-l">
 <div class="mst-kick">Cinematic prompt agent</div>
 <h2 class="mst-h">Make sense</h2>
 <p class="mst-why">Make sense는 규칙으로 프롬프트를 설계하는 <b>시네마틱 프롬프트 에이전트</b>입니다. 제품과 장면이 바뀌어도 같은 기준으로, 상상한 장면을 <b>말이 되는 한 컷</b>으로 바꿔 줍니다.</p>
+<div class="gbtns"><button type="button" class="gbtn pri" id="heroStart"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>지금 시작하기</button><button type="button" class="gbtn" id="exLoad"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i>예시로 둘러보기</button></div>
 <p class="mst-q">“우리 모두는 Make sense임과 동시에 Sense Maker.”</p>
 </div>
 <div class="mst-r">
@@ -2403,7 +2400,7 @@ function lensViz(s){
 
 /* ================= 타이틀 (Make sense · Prompt-making for your ideas) ================= */
 (()=>{const d=$("msTitle"),v=$("firstVid"),K="makesense_title";let st=null;try{st=localStorage.getItem(K)}catch(e){}
-  let skip=0;if(st==="open"){skip=1;d.open=true}
+  let skip=0;d.open=true;
   const play=()=>{if(d.open&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()};
   d.addEventListener("toggle",()=>{if(skip){skip=0;play();return}try{localStorage.setItem(K,d.open?"open":"closed")}catch(e){}play()});
   d.addEventListener("click",e=>{const b=e.target.closest("[data-fv]");if(!b)return;const m=b.dataset.fv;v.src="first_"+m+".mp4";v.poster="first_"+m+".jpg";
