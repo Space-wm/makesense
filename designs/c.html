@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 C · 한 단계씩 가이드형</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#17122b;--mut:#6d6880;--line:#e7e3f0;--lav:#dccfff;--lav2:#efe8ff;--deep:#3b2a86;--peach:#ff7a45;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;height:64px;padding:0 28px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.name{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:#f6f4fb;font-size:14px;color:var(--mut)}
+.name b{color:var(--ink);font-weight:600}
+.sp{flex:1}
+.btn{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.big{height:52px;padding:0 24px;font-size:16px;border-radius:14px}
+.ai{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);white-space:nowrap}
+.ai i{width:8px;height:8px;border-radius:50%;background:#f5a524}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--lav)}
+.intro .l{padding:56px 28px 56px max(28px,calc((100vw - 1240px)/2 + 28px))}
+.intro h1{margin:0 0 16px;font-size:clamp(34px,4.2vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:700}
+.intro p{margin:0 0 26px;font-size:17px;color:#3c3556;max-width:500px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn:not(.ink){background:transparent;border-color:#a998e6}
+.intro small{display:block;margin-top:14px;color:#57507a;font-size:13px}
+.intro .r{padding:40px 28px;display:flex;align-items:center}
+.demo{width:100%;max-width:560px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(59,42,134,.18);overflow:hidden}
+.demo .in{padding:18px 20px;border-bottom:1px solid var(--line)}
+.demo .lb{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between}
+.demo .in p{margin:0;font-size:16px;font-weight:500}
+.arrow{display:flex;align-items:center;gap:8px;padding:8px 20px;background:var(--lav2);font-size:12.5px;font-weight:600;color:var(--deep)}
+.demo .out{padding:18px 20px;font:13.5px/1.7 "IBM Plex Mono",monospace;color:#3a3550}
+.demo mark{background:var(--lav);color:var(--deep);padding:1px 3px;border-radius:4px}
+.demo .ft{display:flex;gap:16px;padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.demo .ft b{color:#14915a}
+.rail{max-width:1240px;margin:0 auto;padding:28px 28px 0}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.steps li{font-size:13px;color:var(--mut)}
+.steps li::before{content:"";display:block;height:6px;border-radius:9px;background:var(--line);margin-bottom:10px}
+.steps li.d::before{background:var(--deep)}
+.steps li.c::before{background:linear-gradient(90deg,var(--deep) 40%,var(--line) 40%)}
+.steps li.c{color:var(--ink);font-weight:700}
+.steps b{display:block;font-size:12px;font-weight:600}
+.wiz{max-width:1240px;margin:0 auto;padding:28px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px}
+.ex .num{font-size:15px;font-weight:700;color:var(--deep);margin-bottom:6px}
+.ex h2{margin:0 0 12px;font-size:40px;line-height:1.1;letter-spacing:-.03em}
+.ex p{color:#47415e;margin:0 0 20px}
+.todo{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.todo li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.todo li i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-style:normal;font-weight:700}
+.todo li.d i{background:var(--deep);border-color:var(--deep);color:#fff}
+.why{background:#f8f6fc;border-radius:14px;padding:14px 16px;font-size:14px;color:#4d4766}
+.why b{color:var(--ink)}
+.work{border:1px solid var(--line);border-radius:22px;padding:22px}
+.work h3{margin:0 0 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.work h3 small{font-size:13px;color:var(--mut);font-weight:500}
+.drop{border:2px dashed #cbbff0;border-radius:16px;background:var(--lav2);padding:22px;text-align:center;color:#57507a;font-size:14px}
+.drop b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.thumbs figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;background:rgba(255,255,255,.9);padding:2px 7px;border-radius:6px}
+.thumbs .add{display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut);font-size:24px;aspect-ratio:3/4}
+.sugg{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#fff7f2;border:1px solid #ffd9c7}
+.sugg p{margin:0;flex:1;font-size:14px}
+.sugg p b{display:block}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.nav span{font-size:13px;color:var(--mut)}
+.more{max-width:1240px;margin:0 auto 40px;padding:0 28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.more .btn{height:34px;font-size:13px;border-radius:10px}
+.mbar{display:none}
+@media(max-width:900px){
+ .intro{grid-template-columns:1fr}.intro .l{padding:36px 20px 8px}.intro .r{padding:20px}
+ .wiz{grid-template-columns:1fr;padding:20px}
+ .rail{padding:20px 20px 0}
+}
+@media(max-width:600px){
+ .top{padding:0 14px;gap:8px}.name,.hide-m{display:none}
+ .intro h1{font-size:32px}
+ .steps li{font-size:0}.steps li.c{font-size:13px;white-space:nowrap}
+ .steps b{display:none}
+ .ex h2{font-size:30px}
+ .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.thumbs .add{display:none}
+ .sugg{flex-wrap:wrap}
+ .nav{display:none}
+ .more{padding:0 20px 90px}
+ .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);z-index:9}
+ .mbar .btn{height:48px}.mbar .ink{flex:1}
+}
+</style></head><body>
+<header class="top">
+ <div class="logo">Make sense</div>
+ <div class="name">프로젝트 <b>이름 없는 작업</b> ✎</div>
+ <div class="sp"></div>
+ <span class="ai"><i></i>AI 복사 모드</span>
+ <button class="btn hide-m">예시로 둘러보기</button>
+ <button class="btn ink">저장</button>
+ <button class="btn">더보기</button>
+</header>
+<section class="intro">
+ <div class="l">
+  <h1>한글로 쓰면,<br>모든 컷이 이어지는<br>영문 프롬프트로.</h1>
+  <p>장면은 한글로 적고, 렌즈·조명·배경 같은 고정값은 한 번만 정하세요. 모든 씬에 같은 문장이 들어가고, 빠지면 되돌려 놓습니다.</p>
+  <div class="cta"><button class="btn ink big">지금 시작하기 →</button><button class="btn big">예시로 둘러보기</button><button class="btn big hide-m">제안서</button></div>
+  <small>가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</small>
+ </div>
+ <div class="r">
+  <div class="demo">
+   <div class="in"><div class="lb"><span>내가 쓴 장면</span><span>씬 #1 · Nano Banana Pro</span></div><p>이끼와 복숭아 사이에 놓인 향수병, 정면에서 약간 낮게</p></div>
+   <div class="arrow">↓ 영문 생성 · 고정 문장 4개 자동 삽입</div>
+   <div class="out">A perfume bottle between moss and peach halves, front view, slightly low angle. <mark>Shot on 85mm lens at f/2.8.</mark> <mark>Soft lavender seamless studio background.</mark> <mark>Large soft box key light from camera left.</mark> <mark>Pastel colour grade.</mark></div>
+   <div class="ft"><span>고정 문장 <b>4/4</b> 들어 있음</span><span>빠지면 자동 복구</span></div>
+  </div>
+ </div>
+</section>
+<div class="rail">
+ <ol class="steps">
+  <li class="c">0 레퍼런스<b>지금 여기</b></li><li>1 고정값</li><li>2 제품</li><li>3 캐릭터</li><li>4 씬</li><li>5 보드</li><li>6 편집</li>
+ </ol>
+</div>
+<section class="wiz">
+ <div class="ex">
+  <div class="num">단계 0 / 6</div>
+  <h2>레퍼런스 보드</h2>
+  <p>제품 사진과 원하는 분위기 이미지를 넣어 주세요. AI가 읽고 다음 단계의 고정값을 제안해 줍니다.</p>
+  <ul class="todo">
+   <li class="d"><i>✓</i>제품 사진 1장 이상 넣기</li>
+   <li><i>2</i>무드 이미지나 참고 영상 넣기 (선택)</li>
+   <li><i>3</i>AI 제안을 받거나 직접 다음 단계로</li>
+  </ul>
+  <div class="why"><b>왜 먼저 하나요?</b> 사진에서 색·조명·배경을 읽어 두면 이후 모든 씬이 같은 룩을 유지해요.</div>
+ </div>
+ <div class="work">
+  <h3>사진 넣기 <small>3장 · 이 브라우저에만 임시 저장</small></h3>
+  <div class="drop"><b>여기에 끌어다 놓거나 눌러서 고르기</b>JPG · PNG · MP4</div>
+  <div class="thumbs">
+   <figure><img src="img/hero.jpg" alt=""><figcaption>제품</figcaption></figure>
+   <figure><img src="img/s2.jpg" alt=""><figcaption>제품</figcaption></figure>
+   <figure><img src="img/s6.jpg" alt=""><figcaption>무드</figcaption></figure>
+   <div class="add">+</div>
+  </div>
+  <div class="sugg"><p><b>AI로 고정값 제안받기</b>AI 키가 없으면 복사해서 ChatGPT에 붙여 넣을 수 있어요.</p><button class="btn">제안받기</button></div>
+  <div class="nav"><button class="btn">이전</button><span>다음: 프로젝트 고정값</span><button class="btn ink big">다음 단계 →</button></div>
+ </div>
+</section>
+<div class="more"><span>예시 사진입니다.</span><div class="sp"></div><button class="btn">내 폴더에 저장</button><button class="btn">폴더에서 열기</button><button class="btn">AI 연결 설정</button><label><input type="checkbox"> 근거 보기</label></div>
+<div class="mbar" data-fixed><button class="btn">이전</button><button class="btn ink">다음: 고정값 →</button></div>
+</body></html>
