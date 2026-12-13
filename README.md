@@ -21,13 +21,13 @@ AI image and video models give very different results for the same idea. A singl
 
 | Step | What happens |
 |---|---|
-| ⓪ Reference board | Add product photos, mood images and reference videos. The AI can read them and suggest the fixed settings. |
-| ① Project settings | Choose a shooting genre (19 types), background (39), lighting (15 setups with a lighting diagram), colour or mono, and the video texture and tone. |
-| ② Product | Name, description and "must never change" details. These can be read from a photo. |
-| ③ Character sheet | Optional. Keeps a person's face, hair and outfit consistent across shots. |
-| ④ Scenes | Write each shot in your own language. Pick lens, angle, shutter and camera movement in the camera studio. Get the English prompt. |
-| ⑤ Board | See which stills feed which videos, as arrows or as a table. |
-| ⑥ Edit | Plan cut lengths and rhythm. Export to Premiere (XML / OTIO). Copy prompts for any AI or for the Higgsfield CLI. |
+| ① Reference board | Add product photos, mood images and reference videos. The AI can read them and suggest the fixed settings. |
+| ② Project settings | Choose a shooting genre (19 types), background (39), lighting (15 setups with a lighting diagram), colour or mono, and the video texture and tone. |
+| ③ Product | Name, description and "must never change" details. These can be read from a photo. |
+| ④ Character sheet | Optional. Keeps a person's face, hair and outfit consistent across shots. |
+| ⑤ Scenes | Write each shot in your own language. Pick lens, angle, shutter and camera movement in the camera studio. Get the English prompt. |
+| ⑥ Board | See which stills feed which videos, as arrows or as a table. |
+| ⑦ Edit | Plan cut lengths and rhythm. Export to Premiere (XML / OTIO). Copy prompts for any AI or for the Higgsfield CLI. |
 
 ---
 
@@ -53,7 +53,7 @@ Make sense does not ship with an AI of its own. You bring yours. Open **"AI 연�
 ### Option B: no key (copy mode)
 
 1. Build your scenes and press **"영문 생성" (Generate)**. Locked sentences are filled in, and your scene description is kept for translation.
-2. Press **"GPT용 복사" (Copy for GPT)** in step ⑥.
+2. Press **"GPT용 복사" (Copy for GPT)** in step ⑦.
 3. Paste it into ChatGPT, Gemini or Claude. The pasted request tells the AI to translate only the scene descriptions and keep every locked sentence exactly as it is.
 
 ---
