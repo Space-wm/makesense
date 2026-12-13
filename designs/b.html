@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 B · 시네마틱 쇼케이스</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b10;--pan:#16141c;--pan2:#1e1b27;--ink:#f3f0fa;--mut:#9a94ab;--line:#2a2635;--lav:#c4b2ff;--peach:#ffb48a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+nav.top{display:flex;align-items:center;gap:22px;height:68px}
+.logo{font:700 19px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.logo span{color:var(--lav)}
+.links{display:flex;gap:20px;font-size:14px;color:var(--mut)}
+.links a{color:inherit;text-decoration:none}.links a.on{color:var(--ink)}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;color:var(--mut);white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:#f5b041}
+.btn{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:700;white-space:nowrap}
+.btn.lav{background:var(--lav);color:#1a1230;border-color:var(--lav)}
+.btn.big{height:54px;padding:0 26px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 0 56px}
+.kick{color:var(--lav);font-size:14px;font-weight:700;margin-bottom:18px}
+h1{margin:0;font-size:clamp(40px,5.6vw,76px);line-height:1.06;letter-spacing:-.04em;font-weight:900}
+h1 em{font-style:normal;color:var(--mut)}
+.lead{margin:22px 0 30px;font-size:17px;color:#c9c3d8;max-width:520px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{margin-top:14px;font-size:13px;color:var(--mut)}
+.facts{display:flex;gap:28px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--ink)}
+.facts span{font-size:13px;color:var(--mut)}
+.stage{position:relative;height:560px}
+.stage figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);aspect-ratio:9/16}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.f1{height:92%;left:26%;top:2%;z-index:2}
+.f2{height:70%;left:0;top:18%;transform:rotate(-6deg);opacity:.85}
+.f3{height:70%;right:0;top:14%;transform:rotate(6deg);opacity:.85}
+.tag{position:absolute;z-index:3;background:rgba(12,11,16,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px}
+.tag small{display:block;color:var(--mut);font-size:11.5px}
+.tag b{color:var(--lav)}
+.t1{left:4%;bottom:12%}.t2{right:2%;top:6%}.t3{right:8%;bottom:4%}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:0 24px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip figure{flex:none;margin:0;width:160px;scroll-snap-align:start;position:relative}
+.strip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.strip figcaption{position:absolute;left:8px;bottom:8px;font:700 12px "Space Grotesk";background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px}
+.band{background:var(--pan);border-block:1px solid var(--line);padding:48px 0;margin-top:56px}
+h2{margin:0 0 8px;font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.sub{color:var(--mut);margin:0 0 28px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--line)}
+.flow::after{content:"";position:absolute;left:0;width:57%;top:21px;height:2px;background:var(--lav)}
+.fs{position:relative;z-index:1;padding-right:12px}
+.fs i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pan2);border:2px solid var(--line);font:700 16px "Space Grotesk";font-style:normal;margin-bottom:14px}
+.fs.d i{background:var(--lav);border-color:var(--lav);color:#1a1230}
+.fs.c i{border-color:var(--lav);color:var(--lav);box-shadow:0 0 0 6px rgba(196,178,255,.15)}
+.fs b{display:block;font-size:15px}
+.fs span{font-size:12.5px;color:var(--mut)}
+.ws{padding:56px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px}
+.bar select,.bar input{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);padding:0 12px;font-size:14px}
+.bar input{flex:1;max-width:280px}
+.ai{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:0 6px}
+.ai i{width:8px;height:8px;border-radius:50%;background:#f5b041}
+.ai a{color:var(--lav);font-weight:700;text-decoration:none}
+.next{display:flex;align-items:center;gap:16px;margin:16px 0 26px;padding:18px 20px;border-radius:16px;background:linear-gradient(90deg,#2b2142,#1b1726);border:1px solid #3a2f55}
+.next em{font-style:normal;color:var(--peach);font-weight:700;font-size:13px;white-space:nowrap}
+.next b{flex:1;font-size:17px}
+.next span{color:var(--mut);font-size:13px;white-space:nowrap}
+.sh{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sh h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.sh small{color:var(--mut)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sc{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sc .im{position:relative;aspect-ratio:4/5}
+.sc img{width:100%;height:100%;object-fit:cover;display:block}
+.sc .im b{position:absolute;left:10px;top:10px;font:700 13px "Space Grotesk";background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.sc .im .k{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--lav);color:#1a1230}
+.sc .im .k.v{background:var(--peach)}
+.sc .bd{padding:12px 14px 14px}
+.sc .bd p{margin:0 0 8px;font-size:13.5px;line-height:1.45}
+.sc .bd small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.ok{color:#7ee2a8}.wn{color:var(--peach)}
+.add{display:grid;place-items:center;align-content:center;gap:10px;border:1.5px dashed #3a3448;border-radius:16px;color:var(--mut);font-size:14px;min-height:260px;background:transparent}
+.add .btn{width:150px}
+.samp{margin-top:12px;font-size:12.5px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:13px}
+footer .w{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:900px){
+ .links{display:none}
+ .hero{grid-template-columns:1fr;padding-top:10px;gap:28px}
+ .stage{height:420px;order:-1}
+ .facts{gap:18px}.facts b{font-size:22px}
+ .flow{grid-template-columns:1fr;gap:14px}
+ .flow::before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto}
+ .flow::after{left:21px;top:0;height:57%;width:2px}
+ .fs{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}.fs i{margin:0;grid-row:span 2}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .next{flex-wrap:wrap}.next b{flex-basis:100%}
+}
+@media(max-width:560px){
+ .w{padding:0 16px}
+ nav.top .chip{display:none}
+ .hide-m{display:none}
+ h1{font-size:40px}
+ .stage{height:360px}
+ .tag.t2{display:none}
+ .strip{padding:0 16px 8px}.strip figure{width:118px}
+ .bar input{max-width:none;flex-basis:100%}
+ .bar select{flex:1}
+ .add{min-height:180px}
+}
+</style></head><body>
+<header class="w"><nav class="top">
+ <div class="logo">Make<span>.</span>sense</div>
+ <div class="links"><a class="on" href="#">작업공간</a><a href="#">예시</a><a href="#">제안서</a><a href="#">사용법</a></div>
+ <div class="sp"></div>
+ <span class="chip"><i></i>AI 키 없음 · 복사 모드</span>
+ <button class="btn">더보기</button>
+</nav></header>
+<main>
+<section class="w hero">
+ <div>
+  <div class="kick">제품 필름을 위한 프롬프트 스튜디오</div>
+  <h1>한글로 쓰면,<br>모든 컷이<br><em>이어진다.</em></h1>
+  <p class="lead">장면은 한글로 적으세요. 렌즈·조명·배경·색은 모든 씬에 같은 영문 문장으로 들어가고, 빠지면 자동으로 되돌려 놓습니다.</p>
+  <div class="cta"><button class="btn lav big">지금 시작하기 →</button><button class="btn big">예시로 둘러보기</button></div>
+  <div class="note">가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</div>
+  <div class="facts"><div><b>19</b><span>촬영 장르</span></div><div><b>39</b><span>배경</span></div><div><b>15</b><span>조명 세팅</span></div></div>
+ </div>
+ <div class="stage">
+  <figure class="f2"><img src="img/s1.jpg" alt=""></figure>
+  <figure class="f3"><img src="img/s6.jpg" alt=""></figure>
+  <figure class="f1"><img src="img/hero.jpg" alt="향수병 기준 컷"></figure>
+  <div class="tag t1"><small>고정 · 렌즈</small><b>85mm · f/2.8</b></div>
+  <div class="tag t2"><small>고정 · 조명</small><b>소프트박스 키 라이트</b></div>
+  <div class="tag t3"><small>고정 · 배경</small><b>라벤더 심리스</b></div>
+ </div>
+</section>
+<div class="strip">
+ <figure><img src="img/hero.jpg" alt=""><figcaption>#1</figcaption></figure>
+ <figure><img src="img/s1.jpg" alt=""><figcaption>#2</figcaption></figure>
+ <figure><img src="img/s2.jpg" alt=""><figcaption>#3</figcaption></figure>
+ <figure><img src="img/s3.jpg" alt=""><figcaption>#4</figcaption></figure>
+ <figure><img src="img/s4.jpg" alt=""><figcaption>#5</figcaption></figure>
+ <figure><img src="img/s5.jpg" alt=""><figcaption>#6</figcaption></figure>
+ <figure><img src="img/s6.jpg" alt=""><figcaption>#7</figcaption></figure>
+ <figure><img src="img/s7.jpg" alt=""><figcaption>#8</figcaption></figure>
+ <figure><img src="img/s8.jpg" alt=""><figcaption>#9</figcaption></figure>
+</div>
+<section class="band"><div class="w">
+ <h2>일곱 단계, 하나의 룩</h2>
+ <p class="sub">준비는 한 번만. 그다음부터는 씬만 쌓으면 됩니다.</p>
+ <div class="flow">
+  <div class="fs d"><i>0</i><b>레퍼런스 보드</b><span>사진 3장</span></div>
+  <div class="fs d"><i>1</i><b>프로젝트 고정값</b><span>뷰티 · 9:16</span></div>
+  <div class="fs d"><i>2</i><b>제품</b><span>퍼플리시 EDP</span></div>
+  <div class="fs d"><i>3</i><b>캐릭터 시트</b><span>사용 안 함</span></div>
+  <div class="fs c"><i>4</i><b>씬</b><span>이미지 3 · 영상 2</span></div>
+  <div class="fs"><i>5</i><b>보드 · 연결표</b><span>3/5 생성됨</span></div>
+  <div class="fs"><i>6</i><b>편집</b><span>프리미어로 내보내기</span></div>
+ </div>
+</div></section>
+<section class="w ws">
+ <div class="bar">
+  <select aria-label="프로젝트"><option>저장 안 된 작업</option></select>
+  <input placeholder="이름: 신제품 런칭 1차" aria-label="이름">
+  <button class="btn lav">저장</button>
+  <button class="btn hide-m">내 폴더에 저장</button>
+  <div class="sp"></div>
+  <div class="ai"><i></i>AI 연결 · 복사 모드 <a href="#">설정 열기</a></div>
+ </div>
+ <div class="next"><em>다음 할 일</em><b>영상 씬 #4의 시작·끝 프레임을 고르세요</b><span>외 4개</span><button class="btn lav">바로 가기 →</button></div>
+ <div class="sh"><h3>4 · 씬 스토리보드</h3><small>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성</small><div class="sp"></div><button class="btn">모두 생성</button><button class="btn hide-m">펼치기·접기</button></div>
+ <div class="board">
+  <div class="sc"><div class="im"><img src="img/hero.jpg" alt=""><b>#1 ★</b><span class="k">이미지</span></div><div class="bd"><p>이끼와 복숭아 위에 놓인 향수병, 정면</p><small><span>Nano Banana Pro</span><span class="ok">통과</span></small></div></div>
+  <div class="sc"><div class="im"><img src="img/s2.jpg" alt=""><b>#2</b><span class="k">이미지</span></div><div class="bd"><p>병 클로즈업, 라벨이 또렷하게</p><small><span>Seedream 4</span><span class="ok">통과</span></small></div></div>
+  <div class="sc"><div class="im"><img src="img/s5.jpg" alt=""><b>#3</b><span class="k v">영상</span></div><div class="bd"><p>병이 천천히 회전하며 떠오름</p><small><span>Kling 2.5</span><span class="wn">검수 필요</span></small></div></div>
+  <div class="sc"><div class="im"><img src="img/s6.jpg" alt=""><b>#4</b><span class="k v">영상</span></div><div class="bd"><p>복숭아 단면에서 과즙이 떨어짐</p><small><span>Veo 3</span><span>프레임 미선택</span></small></div></div>
+  <div class="add"><span>새 컷 추가</span><button class="btn lav">+ 이미지 씬</button><button class="btn">+ 영상 씬</button></div>
+ </div>
+ <div class="samp">예시 데이터입니다. 실제로는 빈 프로젝트로 시작해요.</div>
+</section>
+</main>
+<footer><div class="w"><span>Make sense</span><a style="color:inherit" href="#">제안서</a><label><input type="checkbox"> 근거 보기</label><span>근거: 샘플 프롬프트 구조 · EDIT BIBLE v1</span></div></footer>
+</body></html>
