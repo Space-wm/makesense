@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-onHh7MC1uH+wNw3YOLZ8v90NeI9yqkdwN5tPW4YyKS8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uoogMsg48SNQcve+5T1xUSLTNJUs05Q+eqlkbNShAXU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -782,10 +782,198 @@ details.pjmore>.row{margin-top:8px;gap:6px}
 .nextbar .ntxt{font-size:16px}
 .nextbar button.cta{min-height:42px;padding:8px 18px;font-size:14px}
 @media(max-width:899px){.side .lead .hero-h{font-size:20px}.hero-cta>button{flex:1 1 160px}}
+
+/* v11 · A안 스튜디오 앱형: 상단 바 + 왼쪽 단계 메뉴 + 가운데 작업 */
+:root{--page:light-dark(#f3f3f1,#111113);--card:light-dark(#ffffff,#19191c);--inner:light-dark(#f7f7f5,#212125);--soft:light-dark(#f3f3f1,#212125);--line:light-dark(#e4e4e0,#2e2e33);--mute:light-dark(#66666b,#a4a4ab);--ink:light-dark(#151515,#f2f2f2);--bg:var(--card);--acc:light-dark(#2f5bff,#7d97ff);--accs:light-dark(#e8edff,#1f2747);--r:8px;--tbh:60px}
+html{scroll-padding-top:calc(var(--tbh) + 16px)}
+body{background:var(--page)}
+.app{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;grid-template-areas:"top top" "nav main"!important;max-width:none!important;margin:0!important;padding:0!important;min-height:100vh}
+/* top bar */
+.topbar{grid-area:top;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;min-height:var(--tbh);padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.tb-brand{display:flex;align-items:center;gap:9px;flex:none}
+.tb-brand h1{font:700 16px var(--sans);letter-spacing:-.01em;margin:0;white-space:nowrap}
+.tb-logo{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--card);display:grid;place-items:center;font:700 13px var(--sans)}
+.tb-sp{flex:1}
+.topbar .proj{display:flex!important;flex-wrap:nowrap;align-items:center;gap:6px;margin:0!important;padding:0 0 0 14px!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
+.topbar .proj label{display:flex;flex:0 1 auto;font-size:0;gap:0}
+.topbar .proj select{width:190px}.topbar .proj input{width:190px}
+.topbar .proj select,.topbar .proj input{height:36px;font-size:13px;border-radius:8px;background:var(--inner);border-color:var(--line)}
+.topbar .proj .row{flex:none;margin:0}
+.topbar #pj_msg{display:none}
+.topbar details.pjmore{flex:none}
+.topbar details.pjmore[open]{flex-basis:auto}
+.topbar details.pjmore>.row{position:absolute;right:0;top:calc(100% + 6px);z-index:30;flex-direction:column;align-items:stretch;width:200px;margin:0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.topbar details.pjmore>.row.lfrow{top:calc(100% + 132px)}
+.topbar details.pjmore>.row button{justify-content:flex-start;text-align:left;width:100%}
+.topbar button,.topbar details.pjmore>summary{min-height:36px;border-radius:8px;font-weight:600}
+.tb-st{display:flex;align-items:center;gap:8px;flex:none;position:relative}
+.tb-st #aiWrap{position:relative}
+#aiWrap:has(#aiBox:not([hidden])) #aiState{display:none}
+.tb-st #aiState{margin:0;font-size:12.5px;white-space:nowrap}
+.tb-st .aibox{margin:0;padding:0;border:0;background:transparent}
+.tb-st .aibox>summary{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--inner);font-size:12.5px;gap:7px;flex-wrap:nowrap;white-space:nowrap}
+.tb-st .aibox>summary::after{display:none}
+.tb-st .aibox>summary small{font-size:12px}
+.tb-st .aibox[open]>.aigrid,.tb-st .aibox[open]>.row,.tb-st .aibox[open]>p{background:var(--card)}
+.tb-st .aibox[open]{position:static}
+.tb-st .aibox[open]>summary{border-color:var(--acc);color:var(--acc)}
+.tb-st .aibox[open]::details-content{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(440px,92vw);padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.tb-st .hfline{margin:0;font-size:12px;max-width:220px;line-height:1.35}
+.tb-tools{display:flex;align-items:center;gap:8px;flex:none}
+.tb-tools .srcsw{font-size:12.5px;color:var(--mute)}
+/* left step menu */
+.sidenav{grid-area:nav;position:sticky;top:var(--tbh);align-self:start;height:calc(100vh - var(--tbh));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 12px 24px}
+.sidenav .rail{position:static!important;display:grid!important;gap:2px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;backdrop-filter:none!important;overflow:visible}
+.sidenav .rail li{min-width:0;flex:none}
+.sidenav .rail li.lbl{font-size:12px;font-weight:600;color:var(--mute);padding:14px 8px 6px}
+.sidenav .rail li.lbl:first-child{padding-top:0}
+.sidenav .rail a{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;gap:0 10px!important;padding:8px!important;border-radius:10px!important;border:0!important;background:transparent!important}
+.sidenav .rail a:hover{background:var(--inner)!important}
+.sidenav .rail a.on,.sidenav .rail a[aria-current]{background:var(--accs)!important}
+.sidenav .rail .no{width:30px!important;height:30px!important;border-radius:8px!important;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--mute)!important;font:700 12.5px var(--sans)!important;padding:0!important}
+.sidenav .rail .no::after{content:none!important}
+.sidenav .rail b{display:block!important;font-size:13.5px;font-weight:600!important}
+.sidenav .rail small{display:block!important;font-size:12px}
+/* main */
+main{grid-area:main;max-width:1120px!important;width:100%;padding:22px 28px 80px!important;margin:0}
+.hello{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.hello .lead{grid-area:auto!important;margin:0!important;padding:26px 28px!important;max-width:none!important;font:400 14px/1.55 var(--sans)!important;color:var(--mute)!important}
+.hello .lead .hero-h{font:800 clamp(24px,2.3vw,30px)/1.22 var(--sans)!important;letter-spacing:-.025em!important;color:var(--ink)!important;margin:0 0 14px!important}
+.hello .lead ul.hero-pts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 20px;padding:0;list-style:none}
+.hello .lead ul.hero-pts li{padding:0;border:0;background:none;font-size:13.5px;font-weight:600;color:var(--ink);position:static}
+.hello .lead ul.hero-pts li::before{content:"✓"!important;position:static;display:inline;width:auto;height:auto;background:none;color:var(--acc);font-weight:800;margin-right:6px}
+.hello .hero-cta{display:flex;flex-wrap:wrap;gap:8px}
+.hello .hero-cta button{min-height:44px;padding:0 20px;font-size:14.5px;font-weight:700;border-radius:10px}
+.hello #heroStart{background:var(--acc);color:#fff;border:0}
+.hello .hero-sub{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
+.hello-v{display:flex;gap:10px;align-items:center;justify-content:center;padding:20px;background:light-dark(#e9e3f7,#241f33)}
+.hello-v img{width:28%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 10px 26px rgba(40,20,90,.2)}
+.hello-v img:nth-child(2){width:34%}
+.hello .quick{grid-column:1/-1;margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;aspect-ratio:auto!important}
+.hello .quick h2,.hello .quick>.note{display:none}
+.hello .quick ol.qsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0}
+.hello .quick ol.qsteps li{border-right:1px solid var(--line)}
+.hello .quick ol.qsteps li:last-child{border-right:0}
+.hello .quick ol.qsteps a{display:block;margin:0;padding:12px 18px;border-radius:0;font-size:12.5px;font-weight:500;color:var(--mute)}
+.hello .quick ol.qsteps a:hover{background:var(--inner)}
+.hello .quick .qn{display:block;font-style:normal;font-weight:700;color:var(--ink);font-size:13px;border:0;padding:0;background:none}
+main .mstitle{margin:0 0 16px!important;border-radius:14px}
+.nextbar{display:flex;align-items:center;gap:8px 14px;margin:0 0 20px!important;padding:12px 14px 12px 18px!important;border:0!important;border-radius:14px!important;background:light-dark(#151515,#26262b)!important;color:#fff}
+.nextbar *{color:inherit}
+.nextbar .note{color:#b8b8c0!important}
+.nextbar button{background:#fff!important;color:#151515!important;border:0!important;border-radius:10px}
+.nextbar button.ghost{background:transparent!important;color:#fff!important;border:1px solid #555!important}
+.nextbar details summary{color:#cfcfd6}
+.grp{font:600 12.5px var(--sans)!important;color:var(--mute)!important;text-transform:none!important;letter-spacing:0!important;margin:26px 2px 10px!important}
+.grp:first-of-type{margin-top:6px!important}
+.step{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;padding:20px 22px 24px!important;margin:0 0 12px!important}
+.step.folded{padding:14px 22px!important}
+.step>header .no{background:var(--acc)!important;color:#fff!important;border-radius:9px}
+.step>header h2{font-weight:700}
+.hidebtn,.hidebtn.ghost.sm{background:var(--inner)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button{border-radius:8px}
+button:not(.ghost):not(.cta2):not(.cdx):not(.lbx):not(.lbp):not(.lbn){font-weight:600}
+input,textarea,select{border-radius:8px}
+.step>header .no{width:auto!important;padding:0 9px!important;height:28px!important}
+.tb-tools .tipq{position:relative}.tb-tools .tipb{left:auto!important;right:0!important;transform:none!important;top:calc(100% + 8px)!important}
+.step>header .no{background:var(--accs)!important;color:var(--acc)!important}
+.app{background:linear-gradient(90deg,var(--card) 247px,var(--line) 247px,var(--line) 248px,transparent 248px)}
+.sidenav .rail .no{display:grid!important;place-items:center!important}
+.sidenav .rail a.on .no{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+@media(max-width:1280px){.tb-st .hfline{display:none}}
+@media(max-width:1000px){.app{background:linear-gradient(90deg,var(--card) 209px,var(--line) 209px,var(--line) 210px,transparent 210px)}}
+@media(max-width:899px){.app{background:none}}
+.mtab{display:none}
+@media(max-width:1180px){.topbar .proj select,.topbar .proj input{width:150px}.tb-st .hfline{display:none}}
+@media(max-width:1000px){.app{grid-template-columns:210px minmax(0,1fr)!important}.tb-tools .tipq{display:none}main{padding:18px 18px 80px!important}}
+@media(max-width:899px){
+ :root{--tbh:0px}
+ .app{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"top" "nav" "main"!important}
+ .topbar{position:relative;flex-wrap:wrap;padding:10px 14px;gap:8px}
+ .topbar .proj{order:5;flex-basis:100%;padding:0!important;border:0!important}
+ .topbar .proj label:first-of-type{flex:1}.topbar .proj select{width:100%}
+ .topbar .proj label:nth-of-type(2){display:none}
+ .tb-sp{display:none}.tb-st{margin-left:auto}
+ .tb-tools [data-pitch]{display:none}
+ .sidenav{position:sticky;top:0;z-index:15;height:auto;overflow:visible;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+ .sidenav .rail{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none}
+ .sidenav .rail li.lbl{display:none}
+ .sidenav .rail a{display:flex!important;align-items:center;gap:6px!important;padding:4px 10px 4px 4px!important;border:1px solid var(--line)!important;white-space:nowrap}
+ .sidenav .rail .no{width:24px!important;height:24px!important}
+ .sidenav .rail small{display:none!important}
+ .sidenav .rail b{font-size:12.5px}
+ main{padding:14px 14px 90px!important}
+ .hello{grid-template-columns:1fr}
+ .hello-v{order:-1;height:200px;padding:14px}.hello-v img{height:100%;width:auto!important}
+ .hello .lead{padding:18px!important}
+ .hello .quick ol.qsteps{grid-template-columns:1fr 1fr}
+ .hello .quick ol.qsteps li:nth-child(2){border-right:0}
+ .hello .quick ol.qsteps li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .nextbar{flex-wrap:wrap}
+ .mtab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .mtab a{display:grid;justify-items:center;gap:1px;padding:8px 0 10px;font-size:11.5px;font-weight:600;color:var(--mute);text-decoration:none;min-height:48px}
+ .mtab a i{font-style:normal;font-size:16px;line-height:1.2}
+}
+@media(max-width:560px){.tb-st .aibox>summary small{display:none}.tb-brand h1{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="app">
+<header class="topbar">
+<div class="tb-brand"><span class="tb-logo" aria-hidden="true">M</span><h1>Make sense</h1></div>
+<div class="proj" id="proj">
+    <label>프로젝트<select id="pj_sel"></select></label>
+    <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
+    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div></details>
+    <span class="note" id="pj_msg">저장소 연결 중…</span>
+  </div>
+<div class="tb-sp"></div>
+<div class="tb-st"><div id="aiWrap"><p class="note" id="aiState">Claude 연결 확인 중…</p>
+  <details class="aibox" id="aiBox" hidden><summary><span class="aidot" aria-hidden="true"></span><span>AI 연결</span> <small class="note" id="aiSum">키 없이 · 복사 모드</small></summary>
+   <div class="aigrid">
+    <label>쓰는 AI<select id="ai_prov"><option value="none">키 없이 · 복사 모드</option><option value="openai">OpenAI (GPT)</option><option value="anthropic">Anthropic (Claude)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (여러 모델)</option></select></label>
+    <label class="aik">모델<input id="ai_model" list="ai_models" autocomplete="off" spellcheck="false"><datalist id="ai_models"></datalist></label>
+    <label class="aik">API 키<input id="ai_key" type="password" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <div class="row aik"><label class="srcsw"><input type="checkbox" id="ai_remember"> 이 브라우저에 키 기억</label><button type="button" class="sm" id="ai_test">연결 확인</button><button type="button" class="ghost sm" id="ai_list">모델 불러오기</button><a class="xs" id="ai_getkey" target="_blank" rel="noopener noreferrer">키 받는 곳 ↗</a></div>
+   <p class="note" id="ai_msg" role="status"></p>
+   <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보내요. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
+   <p class="note warn" id="aiNone">키가 없어도 돼요. 6단계 'GPT용 복사'로 ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 구독과 API 키는 별개예요.</p>
+  </details></div>
+<p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p></div>
+<div class="tb-tools"><button class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
+</header>
+<nav class="sidenav" aria-label="단계">
+<ol class="rail" aria-label="7단계">
+    <li class="lbl" aria-hidden="true">준비 · 한 번 정해 두면 되는 것</li>
+    <li><a href="#sR"><span class="no gb1" data-n="레퍼런스">0</span><b>레퍼런스 보드</b><small id="rR"></small></a></li>
+    <li><a href="#s1"><span class="no gb1" data-n="고정값">1</span><b>프로젝트 고정값</b><small id="r1"></small></a></li>
+    <li><a href="#s2"><span class="no gb1" data-n="제품">2</span><b>제품</b><small id="r2"></small></a></li>
+    <li><a href="#sC"><span class="no gb1" data-n="캐릭터">3</span><b>캐릭터 시트</b><small id="rC"></small></a></li>
+    <li class="lbl" aria-hidden="true">제작 · 씬을 만들고 이어 보기</li>
+    <li><a href="#s3"><span class="no gb2" data-n="씬">4</span><b>씬</b><small id="r3"></small></a></li>
+    <li><a href="#s4"><span class="no gb2" data-n="보드">5</span><b>보드 · 연결표</b><small id="r4"></small></a></li>
+    <li class="lbl" aria-hidden="true">마무리</li>
+    <li><a href="#s5"><span class="no gb3" data-n="편집">6</span><b>편집</b><small id="r5"></small></a></li>
+  </ol>
+</nav>
+
+<main>
+<section class="hello" aria-label="소개">
+<div class="lead"><p class="hero-h">한글로 쓰면, 모든 컷이 이어지는 영문 프롬프트로.</p><ul class="hero-pts" aria-label="핵심 기능">
+<li title="무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.">장면은 한글로</li>
+<li title="1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가요.">고정값은 모든 씬에 똑같이</li>
+<li title="영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.">빠지면 자동 복구</li></ul>
+<div class="hero-cta"><button type="button" class="cta" id="heroStart">지금 시작하기 →</button><button type="button" class="ghost cta2" id="exLoad">예시로 둘러보기</button></div>
+<p class="hero-sub">가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</p></div>
+<div class="hello-v" aria-hidden="true"><img src="first/s1.jpg" alt="" loading="lazy"><img src="first/s2.jpg" alt=""><img src="first/s6.jpg" alt="" loading="lazy"></div>
+<div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol class="qsteps">
+<li><a href="#sR"><i class="qn">0단계</i>제품 사진 넣기</a></li>
+<li><a href="#s3"><i class="qn">4단계</i>장면을 한글로 쓰고 영문 생성</a></li>
+<li><a href="#s3"><i class="qn">4단계</i>이미지·영상 만들고 검수</a></li>
+<li><a href="#s5"><i class="qn">6단계</i>편집해서 프리미어로</a></li>
+</ol><p class="note">막히면 "다음 할 일"을 따라가세요.</p></div>
+</section>
 <details class="mstitle" id="msTitle">
 <summary><span class="mst-k">Make sense <span class="mst-en">Prompt-making for your ideas</span></span><span class="mst-one">당신의 상상으로 펼쳐지는 프롬프트의 세계</span><span class="mst-tg"></span></summary>
 <div class="mst-body">
@@ -805,53 +993,6 @@ details.pjmore>.row{margin-top:8px;gap:6px}
 </div>
 </div>
 </details>
-<aside class="side">
-  <div class="brandrow"><h1>Make sense</h1><button class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
-  <div class="lead"><p class="hero-h">한글로 쓰면, 모든 컷이 이어지는 영문 프롬프트로.</p><ul class="hero-pts" aria-label="핵심 기능">
-<li title="무엇을 어떻게 보여 줄지 평소 말로 적으면, 카메라·렌즈·움직임까지 모델 형식에 맞춘 영어 문장이 돼요.">장면은 한글로</li>
-<li title="1단계에서 정한 조명·배경·컬러·질감 문장이 씬마다 글자 그대로 들어가요.">고정값은 모든 씬에 똑같이</li>
-<li title="영문에서 고정 문장이 빠지거나 바뀌면 검사해서 다시 넣어요.">빠지면 자동 복구</li></ul>
-<div class="hero-cta"><button type="button" class="cta" id="heroStart">지금 시작하기 →</button><button type="button" class="ghost cta2" id="exLoad">예시로 둘러보기</button></div>
-<p class="hero-sub">가입·설치 없이 브라우저에서 바로 · AI 키 없어도 돼요</p></div>
-  <div class="thumb quick" id="quick"><h2>처음이라면 이 순서로</h2><ol class="qsteps">
-<li><a href="#sR"><i class="qn">0단계</i>제품 사진 넣기</a></li>
-<li><a href="#s3"><i class="qn">4단계</i>장면을 한글로 쓰고 영문 생성</a></li>
-<li><a href="#s3"><i class="qn">4단계</i>이미지·영상 만들고 검수</a></li>
-<li><a href="#s5"><i class="qn">6단계</i>편집해서 프리미어로</a></li>
-</ol><p class="note">막히면 "다음 할 일"을 따라가세요.</p></div>
-  <div id="aiWrap"><p class="note" id="aiState">Claude 연결 확인 중…</p>
-  <details class="aibox" id="aiBox" hidden><summary><span class="aidot" aria-hidden="true"></span><span>AI 연결</span> <small class="note" id="aiSum">키 없이 · 복사 모드</small></summary>
-   <div class="aigrid">
-    <label>쓰는 AI<select id="ai_prov"><option value="none">키 없이 · 복사 모드</option><option value="openai">OpenAI (GPT)</option><option value="anthropic">Anthropic (Claude)</option><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter (여러 모델)</option></select></label>
-    <label class="aik">모델<input id="ai_model" list="ai_models" autocomplete="off" spellcheck="false"><datalist id="ai_models"></datalist></label>
-    <label class="aik">API 키<input id="ai_key" type="password" autocomplete="off" spellcheck="false"></label>
-   </div>
-   <div class="row aik"><label class="srcsw"><input type="checkbox" id="ai_remember"> 이 브라우저에 키 기억</label><button type="button" class="sm" id="ai_test">연결 확인</button><button type="button" class="ghost sm" id="ai_list">모델 불러오기</button><a class="xs" id="ai_getkey" target="_blank" rel="noopener noreferrer">키 받는 곳 ↗</a></div>
-   <p class="note" id="ai_msg" role="status"></p>
-   <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보내요. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
-   <p class="note warn" id="aiNone">키가 없어도 돼요. 6단계 'GPT용 복사'로 ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 구독과 API 키는 별개예요.</p>
-  </details></div>
-  <p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p>
-  <div class="proj" id="proj">
-    <label>프로젝트<select id="pj_sel"></select></label>
-    <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div></details>
-    <span class="note" id="pj_msg">저장소 연결 중…</span>
-  </div>
-</aside>
-<ol class="rail" aria-label="7단계">
-    <li><a href="#sR"><span class="no gb1" data-n="레퍼런스">0</span><b>레퍼런스 보드</b><small id="rR"></small></a></li>
-    <li><a href="#s1"><span class="no gb1" data-n="고정값">1</span><b>프로젝트 고정값</b><small id="r1"></small></a></li>
-    <li><a href="#s2"><span class="no gb1" data-n="제품">2</span><b>제품</b><small id="r2"></small></a></li>
-    <li><a href="#sC"><span class="no gb1" data-n="캐릭터">3</span><b>캐릭터 시트</b><small id="rC"></small></a></li>
-    <li class="gap"></li>
-    <li><a href="#s3"><span class="no gb2" data-n="씬">4</span><b>씬</b><small id="r3"></small></a></li>
-    <li><a href="#s4"><span class="no gb2" data-n="보드">5</span><b>보드 · 연결표</b><small id="r4"></small></a></li>
-    <li class="gap"></li>
-    <li><a href="#s5"><span class="no gb3" data-n="편집">6</span><b>편집</b><small id="r5"></small></a></li>
-  </ol>
-
-<main>
 <div class="nextbar" id="nextBar" aria-live="polite"></div>
 <div class="grp g1">준비 · 한 번 정해 두면 되는 것</div>
 <section class="step g1" id="sR"><header><span class="no gb1">0</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
@@ -958,6 +1099,7 @@ details.pjmore>.row{margin-top:8px;gap:6px}
 </section>
 <p class="note" style="padding:18px 0">근거: 샘플 프롬프트 구조 (스틸 13장 · 클립 10개) · EDIT BIBLE v1 (편집 규칙). 처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
 </main>
+<nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true">◧</i>준비</a><a href="#s3"><i aria-hidden="true">▦</i>씬</a><a href="#s4"><i aria-hidden="true">⇢</i>보드</a><a href="#s5"><i aria-hidden="true">✂</i>편집</a></nav>
 <dialog id="camDlg" class="camdlg" aria-labelledby="camTtl"><div class="cdh"><b id="camTtl">카메라 스튜디오</b><span class="note" id="camSc"></span><button type="button" class="cdreset" id="camReset">Reset all</button><button type="button" class="cdx" id="camX" aria-label="닫기">×</button></div><div class="cdbody"><nav class="cdnav" aria-label="스튜디오 메뉴"><button type="button" data-tab="setup" class="on">Setup<small>카메라 · 렌즈 · 조리개 · 셔터</small></button><button type="button" data-tab="angle">Angle<small>카메라 각도</small></button><button type="button" data-tab="move">Movement<small>카메라 움직임</small></button></nav><div class="cdmain" id="camMain"></div></div><p class="cdfoot" id="camFoot"></p></dialog>
 <dialog id="archDlg" class="archdlg" aria-labelledby="archTtl"><div class="adh"><b id="archTtl">아카이브</b><select id="archFilter" aria-label="보기"><option value="all">모든 테이크</option><option value="ok">통과만</option><option value="pick">채택만</option></select><button type="button" class="ghost sm" id="archMd">트리 복사 (Markdown)</button><button type="button" class="ghost sm" id="archJson">JSON 복사</button><button type="button" class="cdx" id="archX" aria-label="닫기">×</button></div><div class="adbody"><nav class="atree" id="archTree" aria-label="아카이브 폴더"></nav><section class="adet" id="archDet" aria-live="polite"></section></div></dialog>
 <dialog id="lbDlg" class="lb" aria-label="이미지 크게 보기"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbx" id="lbX" aria-label="닫기">✕</button><button type="button" class="lbp" id="lbP" aria-label="이전 이미지">‹</button><button type="button" class="lbn" id="lbN" aria-label="다음 이미지">›</button></dialog>
@@ -2355,7 +2497,7 @@ function drawFold(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-fold]");if(b){const id=b.dataset.fold;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
   const hd=e.target.closest(".step>header");if(hd&&FOLDABLE.includes(hd.parentNode.id)&&!e.target.closest("button,a,input,select,textarea,label,summary")&&!String(getSelection()||"")){const id=hd.parentNode.id;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
-  const a=e.target.closest('.rail a[href^="#"],.qsteps a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
+  const a=e.target.closest('.rail a[href^="#"],.qsteps a[href^="#"],.mtab a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
   if(!e.target.closest("details.mmenu"))document.querySelectorAll("details.mmenu[open]").forEach(d=>d.open=false);
 });
 /* sources: hidden unless "근거 보기" */
@@ -2482,6 +2624,12 @@ window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.
 const start=d=>{const keep=d&&d.ver===VER&&d.S&&d._dirty;if(keep)restore(d);else resetAll();drawAll();dirty=!!keep;if(!booted){booted=true;initStore();initAI()}};
 window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 }
+
+/* v11 left menu: mark the step in view */
+(()=>{const links=[...document.querySelectorAll('.sidenav .rail a[href^="#"]')];if(!("IntersectionObserver" in window)||!links.length)return;
+const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{a.classList.remove("on");a.removeAttribute("aria-current")});const a=map.get(e.target.id);if(a){a.classList.add("on");a.setAttribute("aria-current","step")}}})},{rootMargin:"-30% 0px -60% 0px"});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)spy.observe(el)})})();
 </script>
 </body>
 </html>
