@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HX+Nods5IEBcfjXiv2v8+x/u2UZOGVwtpGaZoyq+GmA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/pWfUvJMYmWKnukKGmBJPXAYBI7tadWDMDU98+lx5p0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -917,6 +917,45 @@ input,textarea,select{border-radius:8px}
 .hello .lead .hero-h,.step>header h2{text-wrap:balance}
 .sidenav .rail small:empty{display:none!important}
 .step>header p.fsum:empty{display:none!important}
+/* v11.3 live storyboard column */
+.live{display:none}
+@media(min-width:1360px){
+ .app{grid-template-columns:248px minmax(0,1fr) 300px!important;grid-template-areas:"top top top" "nav main live"!important}
+ main{max-width:none!important}
+ .live{grid-area:live;display:flex;flex-direction:column;gap:10px;position:sticky;top:var(--tbh);align-self:start;height:calc(100vh - var(--tbh));overflow:auto;padding:16px 16px 24px;background:var(--card);border-left:1px solid var(--line)}
+ .lvx{display:none}
+}
+.lvh{display:flex;align-items:baseline;gap:8px}
+.lvh b{font-size:15px;font-weight:700}
+.lvh .note{font-size:12.5px;margin-left:auto}
+.lvx{color:var(--mute);text-decoration:none;font-size:18px;line-height:1;padding:4px 6px}
+.lvbar{height:4px;border-radius:9px;background:var(--inner);overflow:hidden}
+.lvbar span{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.lvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:lc}
+.lc{display:grid;gap:6px;padding:0;background:transparent!important;color:var(--ink)!important;border:0!important;text-align:left;min-height:0!important;font-weight:400!important}
+.lci{position:relative;display:grid;place-items:center;aspect-ratio:var(--ar,9/16);border-radius:10px;border:1.5px dashed color-mix(in oklab,var(--ink) 22%,var(--line));background:var(--inner);overflow:hidden}
+.lci i{font-style:normal;font-size:12px;color:var(--mute);text-align:center;padding:6px}
+.lc.on .lci{border:1px solid var(--line);background:var(--card)}
+.lc.ok .lci{border-color:color-mix(in oklab,#16a34a 60%,var(--line))}
+.lc.ng .lci{border-color:#f59e0b}
+.lci img{width:100%;height:100%;object-fit:cover;display:block}
+.lcv{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;background:rgba(0,0,0,.6);color:#fff}
+.lct{font-size:12px;line-height:1.3;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.lct b{font-weight:700}
+.lct small{flex-basis:100%;font-size:11.5px;color:var(--mute)}
+.lc:hover .lci{box-shadow:0 0 0 2px var(--acc)}
+.lc.add .lci{border-style:dashed;background:transparent}
+.lc.add i{color:var(--acc);font-weight:600}
+.lc.fresh .lci{animation:lcin .5s ease-out both;animation-delay:calc(var(--d,0) * 120ms)}
+@keyframes lcin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lc.fresh .lci{animation:none}.lvbar span{transition:none}}
+.lvn{font-size:12px;margin:4px 0 0}
+@media(max-width:1359px){
+ body.liveopen .live{display:flex;flex-direction:column;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:78vh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.18)}
+ body.liveopen .lvg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+.livefab{display:none}
+@media(min-width:900px) and (max-width:1359px){.mtab{display:none}.livefab{display:inline-flex;align-items:center;position:fixed;right:20px;bottom:20px;z-index:30;height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}body.liveopen .livefab{display:none}}
 .mtab{display:none}
 @media(max-width:1180px){.topbar .proj select,.topbar .proj input{width:150px}.tb-st .hfline{display:none}}
 @media(max-width:1000px){.app{grid-template-columns:210px minmax(0,1fr)!important}.tb-tools .tipq{display:none}main{padding:18px 18px 80px!important}}
@@ -1133,7 +1172,14 @@ input,textarea,select{border-radius:8px}
 </section>
 <p class="note" style="padding:18px 0">처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
 </main>
-<nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true">◧</i>준비</a><a href="#s3"><i aria-hidden="true">▦</i>씬</a><a href="#s4"><i aria-hidden="true">⇢</i>보드</a><a href="#s5"><i aria-hidden="true">✂</i>편집</a></nav>
+<a class="livefab" href="#live">스토리보드</a>
+<aside class="live" id="live" aria-label="라이브 스토리보드">
+<div class="lvh"><b>스토리보드</b><span class="note" id="liveSum"></span><a class="lvx" href="#" aria-label="닫기">✕</a></div>
+<div class="lvbar" aria-hidden="true"><span id="liveBar"></span></div>
+<div class="lvg" id="liveGrid"></div>
+<p class="note lvn">씬을 만들고 이미지를 넣을 때마다 여기에 차례로 붙어요. 카드를 누르면 그 씬으로 가요.</p>
+</aside>
+<nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true">◧</i>준비</a><a href="#s3"><i aria-hidden="true">▦</i>씬</a><a href="#live"><i aria-hidden="true">⇢</i>보드</a><a href="#s5"><i aria-hidden="true">✂</i>편집</a></nav>
 <dialog id="camDlg" class="camdlg" aria-labelledby="camTtl"><div class="cdh"><b id="camTtl">카메라 스튜디오</b><span class="note" id="camSc"></span><button type="button" class="cdreset" id="camReset">Reset all</button><button type="button" class="cdx" id="camX" aria-label="닫기">×</button></div><div class="cdbody"><nav class="cdnav" aria-label="스튜디오 메뉴"><button type="button" data-tab="setup" class="on">Setup<small>카메라 · 렌즈 · 조리개 · 셔터</small></button><button type="button" data-tab="angle">Angle<small>카메라 각도</small></button><button type="button" data-tab="move">Movement<small>카메라 움직임</small></button></nav><div class="cdmain" id="camMain"></div></div><p class="cdfoot" id="camFoot"></p></dialog>
 <dialog id="archDlg" class="archdlg" aria-labelledby="archTtl"><div class="adh"><b id="archTtl">아카이브</b><select id="archFilter" aria-label="보기"><option value="all">모든 테이크</option><option value="ok">통과만</option><option value="pick">채택만</option></select><button type="button" class="ghost sm" id="archMd">트리 복사 (Markdown)</button><button type="button" class="ghost sm" id="archJson">JSON 복사</button><button type="button" class="cdx" id="archX" aria-label="닫기">×</button></div><div class="adbody"><nav class="atree" id="archTree" aria-label="아카이브 폴더"></nav><section class="adet" id="archDet" aria-live="polite"></section></div></dialog>
 <dialog id="lbDlg" class="lb" aria-label="이미지 크게 보기"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbx" id="lbX" aria-label="닫기">✕</button><button type="button" class="lbp" id="lbP" aria-label="이전 이미지">‹</button><button type="button" class="lbn" id="lbN" aria-label="다음 이미지">›</button></dialog>
@@ -1155,6 +1201,7 @@ input,textarea,select{border-radius:8px}
 </section>
 
 <script>
+var LIVESEEN=new Set(),LIVEBOOT=false;
 {
 /* ================= structure taken from the sample breakdown + EDIT BIBLE ================= */
 /* each option: [id, label, english text, source] — "custom" means the person writes it */
@@ -1584,7 +1631,7 @@ function drawBoard(){
   $("bFold").textContent=P.boardFold?"보드 펼치기":"보드 접기";$("bFold").setAttribute("aria-expanded",String(!P.boardFold));
   $("board").innerHTML=(lanes||'<p class="note">이미지 씬이 없어요.</p>')+(orphan.length?'<div class="lane"><div class="lsrc"><div class="bph big">시작 프레임 없음</div></div><div class="larr" aria-hidden="true"></div><div class="lvids">'+orphan.map(v=>bcard(v,'<div class="note">'+esc(ve(v.model)[1])+'</div>','<span class="bph">?</span>')).join("")+'</div></div>':'');
 }
-function drawLinks(){drawBoard();
+function drawLinks(){drawBoard();drawLive();
   $("links").innerHTML=S.map(s=>{const R=refs(s),e=isVid(s)?ve(s.model):ie(s.model);
     return '<tr><td data-l="씬" class="n"><b>'+num(s)+'</b>'+(isKey(s)?' ★':'')+'</td><td data-l="종류 · 모델">'+KIND[s.kind]+'<br><span class="note">'+esc(e[1])+'</span></td><td data-l="넣을 이미지">'+(R.length?R.map((x,i)=>(isVid(s)?(i?"끝: ":"시작: "):(ie(s.model)[4]==="at"?"@image_"+(i+1):"image "+(i+1))+" = ")+esc(x[0])).join("<br>"):"—")+'</td><td data-l="상태">'+(s.en?"생성됨":"미생성")+" · "+(s.st==="ok"?"통과":s.st==="ng"?"실패":"대기")+(warns(s).length?'<br><span class="warn">'+esc(warns(s)[0])+'</span>':'')+'</td><td data-l="스틸">'+(s.still?'<img class="lthumb" src="'+esc(s.still.url)+'" alt="">':isVid(s)&&byId(s.start)&&byId(s.start).still?'<img class="lthumb" src="'+esc(byId(s.start).still.url)+'" alt="">':'—')+'</td></tr>'}).join("");
 }
@@ -2656,6 +2703,21 @@ $("pConcept").addEventListener("input",e=>{P.concept=e.target.value;update()});
 
 window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>Object.assign(state(),{_dirty:dirty}));
 const start=d=>{const keep=d&&d.ver===VER&&d.S&&d._dirty;if(keep)restore(d);else resetAll();drawAll();dirty=!!keep;if(!booted){booted=true;initStore();initAI()}};
+/* v11.3 live storyboard: right column fills card by card */
+function drawLive(){const g=$("liveGrid");if(!g)return;
+  g.style.setProperty("--ar",want().replace(":","/"));
+  const done=S.filter(s=>thumbOf(s)).length;let k=0;
+  $("liveSum").textContent=S.length?done+" / "+S.length+"컷":"아직 씬이 없어요";
+  $("liveBar").style.width=(S.length?Math.round(done/S.length*100):0)+"%";
+  g.innerHTML=S.map(s=>{const u=thumbOf(s),f=u&&LIVEBOOT&&!LIVESEEN.has(s.id+"|"+u);
+    return '<button type="button" class="lc'+(u?" on":"")+(f?" fresh":"")+(s.st==="ok"?" ok":s.st==="ng"?" ng":"")+'"'+(f?' style="--d:'+(k++)+'"':'')+' data-goto="'+esc(String(s.id))+'" title="'+esc(num(s)+" · "+KIND[s.kind])+'"><span class="lci">'+(u?'<img src="'+esc(u)+'" alt="">':'<i>'+(s.en?"이미지 대기":"영문 생성 전")+'</i>')+(isVid(s)?'<em class="lcv" aria-hidden="true">▶</em>':'')+'</span><span class="lct"><b>'+num(s)+(isKey(s)?" ★":"")+'</b> '+(isVid(s)?"영상":"이미지")+'<small>'+(s.st==="ok"?"통과":s.st==="ng"?"다시":u?"검수 대기":"빈 컷")+'</small></span></button>'}).join("")+'<button type="button" class="lc add" data-live-add><span class="lci"><i>+ 다음 컷</i></span></button>';
+  S.forEach(s=>{const u=thumbOf(s);if(u)LIVESEEN.add(s.id+"|"+u)});LIVEBOOT=true}
+$("live").addEventListener("click",e=>{const x=e.target.closest(".lvx");const a=e.target.closest("[data-live-add]"),b=e.target.closest("[data-goto]");
+  if(x||a||b){if(location.hash==="#live"){e.preventDefault();history.replaceState(null,"",location.pathname+location.search);document.body.classList.remove("liveopen")}}
+  if(a){$("addImg").click();return}
+  if(!b)return;const d=document.querySelector('details.sc[data-id="'+b.dataset.goto+'"]');if(d){d.open=true;d.scrollIntoView({block:"start"})}});
+addEventListener("hashchange",()=>document.body.classList.toggle("liveopen",location.hash==="#live"));
+document.body.classList.toggle("liveopen",location.hash==="#live");
 window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 }
 
