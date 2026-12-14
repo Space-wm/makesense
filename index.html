@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pn+3EljrlI52zU2Heoecle/RPxd99STWcYnDeS6wcYk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yCD7n2B+Tv7J0ZaTEi969QVmorlI5bI1pGqO2boEX90='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -999,6 +999,28 @@ main .mstitle{margin-top:0!important}
  .mtab a i{font-style:normal;font-size:16px;line-height:1.2}
 }
 @media(max-width:560px){.tb-st .aibox>summary small{display:none}.tb-brand h1{font-size:15px}}
+.topbar details.pjmore>.pjpanel{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:6px;width:210px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.topbar details.pjmore .pjpanel>.row{position:static!important;display:flex;flex-direction:column;align-items:stretch;gap:6px;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.topbar details.pjmore .pjpanel>.row+.row{border-top:1px solid var(--line)!important;padding-top:6px!important}
+.topbar details.pjmore .pjpanel button{justify-content:flex-start;text-align:left;width:100%}
+.topbar .proj .tbmore{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
+.topbar .proj .tbmore [data-pitch]{flex-basis:100%}
+.topbar .proj .tbmore label.srcsw{font-size:12.5px;gap:6px;align-items:center;flex:0 1 auto;padding:4px 2px}
+.topbar .proj .tbmore label.srcsw input{width:auto;height:auto}
+/* v11.8 less text, one clear next action */
+.mst-q,.mst-cap,.mst-st{display:none!important}
+.hfline:has(#hfModeWrap[hidden]){display:none!important}
+.pjmore .tbmore .tipb{left:auto!important;right:0!important;transform:none!important}
+.step.isnext{border-color:var(--acc)!important;box-shadow:0 0 0 1px var(--acc),0 8px 24px rgba(47,91,255,.10)!important}
+.step.isnext>header h2::after{content:"지금 할 일";display:inline-block;margin-left:10px;padding:2px 8px;border-radius:99px;background:var(--acc);color:#fff;font:600 11.5px/1.6 var(--sans);vertical-align:middle;letter-spacing:0}
+.rail a.isnext{border-color:var(--acc)!important;background:var(--accs)!important}
+.rail a.isnext b{color:var(--acc)!important}
+@media (max-width:700px){
+.mst-r{display:none!important}
+.mstitle .mst-body{padding-bottom:18px}
+.step.isnext>header h2::after{display:none}
+}
+@media (max-width:899px){html{scroll-padding-top:64px}}
 /* v11.7 next-step list: compact numbered rows; beats ".nextbar button{background:#fff!important}" which put a white box behind each item */
 .nextbar .nmore>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer}.nextbar .nmore>summary::-webkit-details-marker{display:none}
 .nextbar .nmore>summary::before{content:"";width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}.nextbar .nmore[open]>summary::before{transform:rotate(90deg)}
@@ -1070,7 +1092,7 @@ main .mstitle{margin-top:0!important}
 <div class="proj" id="proj">
     <label>프로젝트<select id="pj_sel"></select></label>
     <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div></details>
+    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="pjpanel"><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div><div class="row tbmore"><button type="button" class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div></div></details>
     <span class="note" id="pj_msg">저장소 연결 중…</span>
   </div>
 <div class="tb-sp"></div>
@@ -1087,7 +1109,6 @@ main .mstitle{margin-top:0!important}
    <p class="note warn" id="aiNone">키가 없어도 돼요. 7단계 'GPT용 복사'로 ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 구독과 API 키는 별개예요.</p>
   </details></div>
 <p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p></div>
-<div class="tb-tools"><button class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div>
 </header>
 <nav class="sidenav" aria-label="단계">
 <ol class="rail" aria-label="7단계">
@@ -1111,7 +1132,7 @@ main .mstitle{margin-top:0!important}
 <div class="mst-l">
 <div class="mst-kick">Cinematic prompt agent</div>
 <h2 class="mst-h">Make sense</h2>
-<p class="mst-why">Make sense는 규칙으로 프롬프트를 설계하는 <b>시네마틱 프롬프트 에이전트</b>입니다. 제품과 장면이 바뀌어도 같은 기준으로, 상상한 장면을 <b>말이 되는 한 컷</b>으로 바꿔 줍니다.</p>
+<p class="mst-why">한글로 장면을 쓰면, 모든 컷이 <b>같은 룩</b>으로 이어지는 영문 프롬프트로 바꿔 줘요.</p>
 <div class="gbtns"><button type="button" class="gbtn pri" id="heroStart"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>지금 시작하기</button><button type="button" class="gbtn" id="exLoad"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none"/></svg></i>예시로 둘러보기</button></div>
 <p class="mst-q">“우리 모두는 Make sense임과 동시에 Sense Maker.”</p>
 </div>
@@ -1229,7 +1250,7 @@ main .mstitle{margin-top:0!important}
   <p class="note" id="xmsg" aria-live="polite"></p></div>
   <div class="row" style="margin-top:16px"><button data-pitch>제안서 보기 · 공유</button></div>
 </section>
-<p class="note" style="padding:18px 0">처음에는 빈 프로젝트로 열려요. 위의 "예시로 둘러보기"로 완성된 예시를 볼 수 있어요.</p>
+
 </main>
 <a class="livefab" href="#live">스토리보드</a>
 <aside class="live" id="live" aria-label="라이브 스토리보드">
@@ -2615,7 +2636,10 @@ function todo(){
 }
 let NEXT=[];
 function drawNext(){NEXT=todo();const a=NEXT[0];
-  $("nextBar").innerHTML='<span class="nlab">다음 할 일</span><span class="ntxt">'+esc(a.txt)+'</span>'+(NEXT.length>1?'<span class="note">외 '+(NEXT.length-1)+'개</span>':'')+'<button type="button" class="cta" data-next="0">'+(a.pitch?"제안서 보기 →":"바로 가기 →")+'</button>'+(NEXT.length>1?'<details class="nmore"><summary>전체 보기</summary><ol>'+NEXT.slice(0,12).map((x,i)=>'<li><button type="button" class="linkbtn" data-next="'+i+'">'+esc(x.txt)+'</button></li>').join("")+'</ol></details>':'');
+  $("nextBar").innerHTML='<span class="nlab">다음 할 일</span><span class="ntxt">'+esc(a.txt)+'</span>'+'<button type="button" class="cta" data-next="0">'+(a.pitch?"제안서 보기 →":"바로 가기 →")+'</button>'+(NEXT.length>1?'<details class="nmore"><summary>남은 할 일 '+(NEXT.length-1)+'개</summary><ol>'+NEXT.slice(0,12).map((x,i)=>'<li><button type="button" class="linkbtn" data-next="'+i+'">'+esc(x.txt)+'</button></li>').join("")+'</ol></details>':'');
+  const sc=a.go&&document.querySelector('details.sc[data-id="'+a.go+'"]'),sid=a.pitch?"":(a.sec||(sc&&sc.closest(".step")||{}).id||"");
+  document.querySelectorAll(".isnext").forEach(x=>x.classList.remove("isnext"));
+  if(sid){const st=$(sid);if(st)st.classList.add("isnext");document.querySelectorAll('.rail a[href="#'+sid+'"]').forEach(x=>x.classList.add("isnext"))}
 }
 function goNext(i){const a=NEXT[i];if(!a)return;
   if(a.pitch){openPitch();return}
