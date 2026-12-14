@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yCD7n2B+Tv7J0ZaTEi969QVmorlI5bI1pGqO2boEX90='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vgnnNN83aieUKG1H43VKU3ghjqzsLszVq7Fo3ArFr1A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1083,6 +1083,42 @@ main .mstitle{margin-top:0!important}
 :root[data-theme=dark]{--page:#121214;--card:#121214;--inner:#1c1c1f;--soft:#1c1c1f;--line:#2c2c30;--mute:#a1a1a6;--ink:#f2f2f2}
 :root[data-theme=dark]{--page:#111113;--card:#19191c;--inner:#212125;--soft:#212125;--line:#2e2e33;--mute:#a4a4ab;--ink:#f2f2f2;--acc:#7d97ff;--accs:#1f2747}
 }
+
+/* v11.9 unslop pass (polish mode). Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   Quiet chrome, one accent, the PURPLISH stills carry the colour. */
+/* type: no uppercase tracked labels, 700 at most, no italic, no tight tracking on small text */
+.mst-kick,.quick h2,.nlab,.grp,.rlbl{text-transform:none!important;letter-spacing:0!important}
+.mst-kick{font:600 13px var(--sans)!important;color:var(--mute)!important}
+.vstage .ic,.rn,.hello .lead ul.hero-pts li::before{font-weight:700!important}
+.hello .lead .hero-h{font-weight:700!important;letter-spacing:-.02em!important}
+.pchip.cust{font-style:normal;color:var(--mute)}
+body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
+.mtab a i{display:grid;place-items:center;height:20px}
+/* hero: plain surface instead of a blurred photo wash, real buttons instead of glass discs */
+.mst-body{background:var(--card);border:1px solid var(--line)}
+.mst-body::before,.mst-body::after{display:none!important}
+.mst-why b{color:var(--acc)}
+.gbtns{gap:8px!important;margin:24px 0 8px!important;align-items:center}
+.gbtn{display:inline-flex!important;align-items:center;gap:8px!important;min-height:44px!important;padding:0 18px 0 14px!important;border-radius:10px!important;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;font:600 14px var(--sans)!important;transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .12s cubic-bezier(.22,1,.36,1)}
+.gbtn.pri{background:var(--ink)!important;color:var(--card)!important;border-color:transparent!important}
+.gbtn:not(.pri){border-color:transparent!important;background:transparent!important;padding:0 14px 0 12px!important}
+.gbtn:not(.pri):hover{background:var(--soft)!important}
+.gbtn:active{transform:scale(.98)}
+.gbtn:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+.gbtn i,.gbtn:hover i,.gbtn.pri i{width:auto;height:auto;border:0;border-radius:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:inherit!important;transform:none!important}
+.gbtn svg{width:18px;height:18px}
+/* step label: the cut number from the side menu, not a tinted STEP pill */
+.step header .no::before{content:none!important}
+.step>header .no{width:28px!important;min-width:28px;height:28px!important;padding:0!important;justify-content:center;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--card)!important;color:var(--mute)!important;font:500 13px var(--mono)!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+.step.isnext>header .no{background:var(--ink)!important;color:var(--card)!important;border-color:transparent!important}
+.step.isnext{box-shadow:0 0 0 1px var(--acc),0 8px 24px rgba(0,0,0,.06)!important}
+.step.isnext>header h2::after{background:transparent;color:var(--acc);border:1px solid currentColor;font-weight:500}
+/* glass fold buttons, gold gradient credit chip and glossy coin become flat */
+.hidebtn,.hidebtn.ghost.sm{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.estbtn,.estbtn.sm{background:color-mix(in oklab,#e0a52a 22%,var(--card))!important;box-shadow:none!important}
+.estc{background:#e0a52a!important;box-shadow:none!important}
+.aibox{background:var(--card)}
+.tb-st .aibox{background:transparent}
 </style>
 </head>
 <body>
@@ -1092,7 +1128,7 @@ main .mstitle{margin-top:0!important}
 <div class="proj" id="proj">
     <label>프로젝트<select id="pj_sel"></select></label>
     <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="pjpanel"><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">💾 내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">📂 폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div><div class="row tbmore"><button type="button" class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div></div></details>
+    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="pjpanel"><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div><div class="row tbmore"><button type="button" class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div></div></details>
     <span class="note" id="pj_msg">저장소 연결 중…</span>
   </div>
 <div class="tb-sp"></div>
@@ -1259,7 +1295,7 @@ main .mstitle{margin-top:0!important}
 <div class="lvg" id="liveGrid"></div>
 <p class="note lvn">씬을 만들고 이미지를 넣을 때마다 여기에 차례로 붙어요. 카드를 누르면 그 씬으로 가요.</p>
 </aside>
-<nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true">◧</i>준비</a><a href="#s3"><i aria-hidden="true">▦</i>씬</a><a href="#live"><i aria-hidden="true">⇢</i>보드</a><a href="#s5"><i aria-hidden="true">✂</i>편집</a></nav>
+<nav class="mtab" aria-label="바로 가기"><a href="#sR"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></i>준비</a><a href="#s3"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5l-2 4M14 5l-2 4M20 5l-2 4"/></svg></i>씬</a><a href="#live"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i>보드</a><a href="#s5"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></i>편집</a></nav>
 <dialog id="camDlg" class="camdlg" aria-labelledby="camTtl"><div class="cdh"><b id="camTtl">카메라 스튜디오</b><span class="note" id="camSc"></span><button type="button" class="cdreset" id="camReset">Reset all</button><button type="button" class="cdx" id="camX" aria-label="닫기">×</button></div><div class="cdbody"><nav class="cdnav" aria-label="스튜디오 메뉴"><button type="button" data-tab="setup" class="on">Setup<small>카메라 · 렌즈 · 조리개 · 셔터</small></button><button type="button" data-tab="angle">Angle<small>카메라 각도</small></button><button type="button" data-tab="move">Movement<small>카메라 움직임</small></button></nav><div class="cdmain" id="camMain"></div></div><p class="cdfoot" id="camFoot"></p></dialog>
 <dialog id="archDlg" class="archdlg" aria-labelledby="archTtl"><div class="adh"><b id="archTtl">아카이브</b><select id="archFilter" aria-label="보기"><option value="all">모든 테이크</option><option value="ok">통과만</option><option value="pick">채택만</option></select><button type="button" class="ghost sm" id="archMd">트리 복사 (Markdown)</button><button type="button" class="ghost sm" id="archJson">JSON 복사</button><button type="button" class="cdx" id="archX" aria-label="닫기">×</button></div><div class="adbody"><nav class="atree" id="archTree" aria-label="아카이브 폴더"></nav><section class="adet" id="archDet" aria-live="polite"></section></div></dialog>
 <dialog id="lbDlg" class="lb" aria-label="이미지 크게 보기"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lbx" id="lbX" aria-label="닫기">✕</button><button type="button" class="lbp" id="lbP" aria-label="이전 이미지">‹</button><button type="button" class="lbn" id="lbN" aria-label="다음 이미지">›</button></dialog>
@@ -2139,7 +2175,7 @@ function pickTake(s,id){const t=(s.takes||[]).find(x=>x.id===id);if(!t)return;s.
 const takeName=t=>"take-"+pad2(t.n);
 const stLabel=st=>st==="ok"?"통과":st==="ng"?"실패":"대기";
 function takeStrip(s){const L=s.takes||[];if(!L.length)return "";
-  return '<div class="takes"><span class="note">테이크 '+L.length+'개</span>'+L.map(t=>'<button type="button" class="tchip'+(t.id===s.pick?' on':'')+(t.st==="ok"?' ok':t.st==="ng"?' ng':'')+'" data-op="pick" data-t="'+t.id+'" aria-pressed="'+(t.id===s.pick)+'" title="'+esc(takeName(t)+" · "+(t.src==="hf"?"Higgsfield":"직접 올림")+" · "+stLabel(t.st))+'">'+(t.still?'<img src="'+esc(t.still.url)+'" alt="">':'<span aria-hidden="true">'+(t.kind==="video"?"🎞":"◻")+'</span>')+'<small>'+pad2(t.n)+(t.id===s.pick?' ★':'')+'</small></button>').join("")+'<button type="button" class="ghost sm" data-op="arch">아카이브에서 보기</button></div>'}
+  return '<div class="takes"><span class="note">테이크 '+L.length+'개</span>'+L.map(t=>'<button type="button" class="tchip'+(t.id===s.pick?' on':'')+(t.st==="ok"?' ok':t.st==="ng"?' ng':'')+'" data-op="pick" data-t="'+t.id+'" aria-pressed="'+(t.id===s.pick)+'" title="'+esc(takeName(t)+" · "+(t.src==="hf"?"Higgsfield":"직접 올림")+" · "+stLabel(t.st))+'">'+(t.still?'<img src="'+esc(t.still.url)+'" alt="">':'<span aria-hidden="true">'+(t.kind==="video"?"▷":"◻")+'</span>')+'<small>'+pad2(t.n)+(t.id===s.pick?' ★':'')+'</small></button>').join("")+'<button type="button" class="ghost sm" data-op="arch">아카이브에서 보기</button></div>'}
 /* every project the viewer can see: the open one (live) and saved ones (read-only) */
 function archProjects(){const L=[{key:"cur",name:($("pj_name").value||"").trim()||(cur?"(이름 없음)":"저장 안 된 작업"),live:true,S,P}];
   LIST.filter(p=>p.id!==cur&&p.ver===VER).sort((a,b)=>b.updated-a.updated).forEach(p=>{try{const d=JSON.parse(p.state);L.push({key:p.id,name:p.name,live:false,S:d.S||[],P:d.P||{},updated:p.updated})}catch(e){}});return L}
@@ -2147,9 +2183,9 @@ let ARSEL=null;
 const archKeep=t=>{const f=$("archFilter").value;return f==="all"||(f==="ok"&&t.st==="ok")};
 function drawArch(){const PJ=archProjects(),f=$("archFilter").value;
   $("archTree").innerHTML=PJ.map(pj=>{const sc=pj.S.map((s,i)=>{let T=(s.takes||[]).filter(t=>f==="pick"?t.id===s.pick:archKeep(t));
-      return '<details class="anode"'+(pj.live?' open':'')+'><summary>📁 #'+(i+1)+' '+(s.kind==="vid"?"영상":s.kind==="edit"?"수정":"이미지")+' <span class="note">'+esc((s.ko||"").slice(0,16))+'</span> <span class="acount">'+T.length+'</span></summary>'+
-       (T.length?T.map(t=>{const k=pj.key+"|"+s.id+"|"+t.id,on=ARSEL===k;return '<button type="button" class="aleaf'+(on?' on':'')+'" data-ak="'+k+'">'+(t.kind==="video"?"🎞 ":"🖼 ")+takeName(t)+(t.id===s.pick?" ★":"")+' <span class="note">'+stLabel(t.st)+'</span></button>'}).join(""):'<p class="note aempty">테이크 없음</p>')+'</details>'}).join("");
-    return '<details class="anode aproj"'+(pj.live?' open':'')+'><summary>📁 <b>'+esc(pj.name)+'</b>'+(pj.live?' <span class="tag">열린 작업</span>':pj.updated?' <span class="note">'+stamp(pj.updated)+'</span>':'')+'</summary>'+sc+'</details>'}).join("");
+      return '<details class="anode"'+(pj.live?' open':'')+'><summary>#'+(i+1)+' '+(s.kind==="vid"?"영상":s.kind==="edit"?"수정":"이미지")+' <span class="note">'+esc((s.ko||"").slice(0,16))+'</span> <span class="acount">'+T.length+'</span></summary>'+
+       (T.length?T.map(t=>{const k=pj.key+"|"+s.id+"|"+t.id,on=ARSEL===k;return '<button type="button" class="aleaf'+(on?' on':'')+'" data-ak="'+k+'">'+(t.kind==="video"?"영상 · ":"이미지 · ")+takeName(t)+(t.id===s.pick?" ★":"")+' <span class="note">'+stLabel(t.st)+'</span></button>'}).join(""):'<p class="note aempty">테이크 없음</p>')+'</details>'}).join("");
+    return '<details class="anode aproj"'+(pj.live?' open':'')+'><summary><b>'+esc(pj.name)+'</b>'+(pj.live?' <span class="tag">열린 작업</span>':pj.updated?' <span class="note">'+stamp(pj.updated)+'</span>':'')+'</summary>'+sc+'</details>'}).join("");
   drawArchDet(PJ)}
 function archFind(PJ,k){if(!k)return null;const [pk,sid,tid]=k.split("|");const pj=PJ.find(p=>p.key===pk);if(!pj)return null;const i=pj.S.findIndex(s=>String(s.id)===sid);if(i<0)return null;const s=pj.S[i];const t=(s.takes||[]).find(x=>String(x.id)===tid);return t?{pj,s,i,t}:null}
 function drawArchDet(PJ){const el=$("archDet"),r=archFind(PJ||archProjects(),ARSEL);
@@ -2157,13 +2193,13 @@ function drawArchDet(PJ){const el=$("archDet"),r=archFind(PJ||archProjects(),ARS
   const {pj,s,i,t}=r,c=t.cfg||{},nm=(L,v)=>v?find(L,v)[1]:"—";
   const rows=[["프로젝트",pj.name],["씬","#"+(i+1)+" "+(s.ko||"").slice(0,40)],["만든 시각",stamp(t.t)],["출처",t.src==="hf"?"Higgsfield 생성":"Attach (직접 올림)"],["모델",t.model||"—"],["검수",stLabel(t.st)+(t.id===s.pick?" · ★채택":"")],
     ["샷 · 렌즈",nm(SHOT,c.shot)+" · "+nm(LENS,c.lens)],["카메라 · 조리개",nm(BODY,c.body||"auto")+" · "+nm(APER,c.ap||"auto")],[t.kind==="video"?"움직임":"앵글",t.kind==="video"?nm(VCAM,c.cam):nm(ANGLE,c.angle)],["화면비",RAT[c.ratio]||"—"]];
-  el.innerHTML='<div class="apic">'+(t.still?'<img src="'+esc(t.still.url)+'" alt="'+takeName(t)+'">':'<span>'+(t.kind==="video"?"🎞 영상":"이미지 미리보기 없음")+'</span>')+'</div>'+
+  el.innerHTML='<div class="apic">'+(t.still?'<img src="'+esc(t.still.url)+'" alt="'+takeName(t)+'">':'<span>'+(t.kind==="video"?"영상 · 미리보기 없음":"이미지 미리보기 없음")+'</span>')+'</div>'+
    '<h4>'+takeName(t)+'</h4><dl class="adl">'+rows.map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(String(x[1]))+'</dd>').join("")+'</dl>'+
    '<p class="note">이 테이크를 만들 때의 영문 프롬프트</p><pre class="apre">'+esc(t.en||"(영문 없음)")+'</pre>'+
    '<div class="row">'+(pj.live?'<button type="button" class="sm" data-aop="pick">채택</button><button type="button" class="ghost sm" data-aop="restore">이 설정으로 되돌리기</button>':'')+'<button type="button" class="ghost sm" data-aop="copy">프롬프트 복사</button>'+(t.url?'<a class="ghost sm abtn" href="'+esc(t.url)+'" target="_blank" rel="noopener">원본 열기</a>':'')+(pj.live?'<button type="button" class="ghost sm adel" data-aop="del">삭제</button>':'')+'</div>'+
    (pj.live?'':'<p class="note">저장된 다른 프로젝트는 읽기 전용이에요. 채택·되돌리기는 그 프로젝트를 연 뒤에 할 수 있어요.</p>')}
 function archMarkdown(){const PJ=archProjects(),f=$("archFilter").value;let o="# Make sense 아카이브 · "+stamp(Date.now())+"\n";
-  PJ.forEach(pj=>{o+="\n## 📁 "+pj.name+"\n";pj.S.forEach((s,i)=>{const T=(s.takes||[]).filter(t=>f==="pick"?t.id===s.pick:archKeep(t));o+="\n### 📁 #"+(i+1)+" "+(s.kind==="vid"?"영상":s.kind==="edit"?"수정":"이미지")+" · "+(s.ko||"").replace(/\s+/g," ").slice(0,60)+"\n";
+  PJ.forEach(pj=>{o+="\n## "+pj.name+"\n";pj.S.forEach((s,i)=>{const T=(s.takes||[]).filter(t=>f==="pick"?t.id===s.pick:archKeep(t));o+="\n### #"+(i+1)+" "+(s.kind==="vid"?"영상":s.kind==="edit"?"수정":"이미지")+" · "+(s.ko||"").replace(/\s+/g," ").slice(0,60)+"\n";
     if(!T.length)o+="- (테이크 없음)\n";T.forEach(t=>{const c=t.cfg||{};o+="- **"+takeName(t)+"**"+(t.id===s.pick?" ★채택":"")+" · "+stamp(t.t)+" · "+(t.src==="hf"?"Higgsfield":"직접 올림")+" · "+(t.model||"")+" · "+stLabel(t.st)+(t.url?" · "+t.url:"")+"\n  - 설정: "+[c.shot,c.lens,c.body,c.ap,t.kind==="video"?c.cam:c.angle,RAT[c.ratio]].filter(Boolean).join(" / ")+"\n  - 프롬프트: "+(t.en||"").replace(/\s+/g," ")+"\n"})})});return o}
 $("archOpen").addEventListener("click",()=>{drawArch();$("archDlg").showModal()});
 $("archFilter").addEventListener("change",drawArch);
@@ -2723,7 +2759,7 @@ $("pj_del").addEventListener("click",async()=>{if(!cur){msg("삭제할 저장 �
 
 /* ================= save to the person's own computer: a folder (Chrome, Edge) or a .zip (everywhere else) ================= */
 const LF_DIR=!!window.showDirectoryPicker&&window.self===window.top;let LFH=null;
-if(!LF_DIR){$("lfSave").textContent="💾 .zip으로 저장";$("lfOpen").textContent="📂 .zip 열기"}
+if(!LF_DIR){$("lfSave").textContent=".zip으로 저장";$("lfOpen").textContent=".zip 열기"}
 const lfName=()=>($("pj_name").value.trim()||"이름 없는 프로젝트").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60);
 /* full state with every picture, pictures written as files */
 async function lfPack(){const st=JSON.parse(JSON.stringify({ver:VER,name:$("pj_name").value.trim(),P,PROD,CH:{on:CH.on,list:CH.list},cuid,S,uid}));const files=[];let n=0;
