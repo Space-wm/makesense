@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안 A · 스튜디오 앱형</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f1;--pan:#fff;--ink:#151515;--mut:#6b6b6b;--line:#e4e4e0;--acc:#2f5bff;--accs:#e8edff;--ok:#16a34a;--warn:#f59e0b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--pan);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.proj{display:flex;align-items:center;gap:6px;padding-left:12px;border-left:1px solid var(--line)}
+.proj select,.proj input{height:34px;border:1px solid var(--line);border-radius:8px;background:#fafafa;padding:0 10px;font-size:13px}
+.proj input{width:180px}
+.btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);font-size:13px;font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:99px;background:#f6f6f4;border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.dot.off{background:#c4c4c4}
+.icon{width:34px;padding:0}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr) 360px;min-height:calc(100vh - 56px)}
+aside{background:var(--pan);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.grp{font-size:12px;color:var(--mut);margin:14px 8px 6px;font-weight:600}
+.grp:first-child{margin-top:0}
+.st{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}
+.st:hover{background:#f5f5f3}
+.st b{display:block;font-size:13.5px;font-weight:600}
+.st small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut)}
+.st.done .n{background:#e9f8ee;border-color:#bfe9cd;color:var(--ok)}
+.st.on{background:var(--accs)}
+.st.on .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 0;display:grid;gap:8px;font-size:12.5px;color:var(--mut)}
+.side-foot label{display:flex;gap:8px;align-items:center}
+.side-foot .row{display:flex;gap:6px}
+.side-foot .btn{flex:1;height:32px;font-size:12px}
+main{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px}
+.hello{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden}
+.hello .txt{padding:24px 26px}
+.hello h1{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.hello p{margin:0 0 16px;color:var(--mut);font-size:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 18px;padding:0;list-style:none;font-size:13px;font-weight:500}
+.ticks li::before{content:"✓";color:var(--acc);font-weight:800;margin-right:6px}
+.cta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cta .btn{height:42px;padding:0 18px;font-size:14px}
+.cta small{color:var(--mut);font-size:12px;margin-left:4px}
+.hello .vis{position:relative;background:#e9e3f7;display:flex;gap:8px;padding:18px;align-items:center;justify-content:center}
+.hello .vis img{width:28%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 8px 24px rgba(40,20,90,.18)}
+.hello .vis img:nth-child(2){width:33%}
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.guide div{padding:12px 16px;border-right:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.guide div:last-child{border:0}
+.guide b{display:block;color:var(--ink);font-size:13px}
+.next{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;background:#111;color:#fff;border-radius:14px}
+.next em{font-style:normal;font-size:12px;color:#a5b4ff;font-weight:700;white-space:nowrap}
+.next b{font-size:14.5px;flex:1}
+.next .btn{background:#fff;color:#111;border:0}
+.next span{font-size:12px;color:#aaa;white-space:nowrap}
+.ph{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.ph .tag{font-size:12px;color:var(--mut)}
+.scenes{width:100%;border-collapse:collapse}
+.scenes td,.scenes th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+.scenes th{font-size:12px;color:var(--mut);font-weight:600;background:#fafaf9}
+.scenes tr.sel td{background:#f5f7ff}
+.scenes img{width:36px;height:56px;object-fit:cover;border-radius:6px;display:block}
+.k{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:#f0f0ee}
+.k.v{background:#fff1e6;color:#b45309}
+.k.i{background:var(--accs);color:var(--acc)}
+.s{font-size:12px;font-weight:600;white-space:nowrap}
+.s.ok{color:var(--ok)} .s.w{color:#b45309} .s.n{color:var(--mut)}
+.desc{color:#333;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot-note{font-size:12px;color:var(--mut);padding:10px 18px}
+.ins{background:var(--pan);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.ins h3{margin:0;font-size:15px}
+.ins .lab{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.ins textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;resize:vertical;background:#fafafa}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;background:#fff}
+.chip.on{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+.prompt{border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,monospace;background:#fbfbfa;color:#333}
+.prompt mark{background:#e6ecff;color:#1d3fd1;border-radius:3px;padding:0 2px}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.leg i{width:10px;height:10px;border-radius:3px;background:#e6ecff;border:1px solid #b9c7ff}
+.check{display:grid;gap:6px;font-size:12.5px}
+.check span::before{content:"●";margin-right:6px;font-size:9px;vertical-align:2px;color:var(--ok)}
+.check span.x::before{color:#d4d4d4}
+.mob-nav{display:none}
+@media(max-width:1180px){.app{grid-template-columns:220px minmax(0,1fr)}.ins{grid-column:2;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:760px){
+ .top{height:auto;flex-wrap:wrap;padding:10px 14px;gap:8px}
+ .proj{order:3;width:100%;border:0;padding:0}.proj select{flex:1}.proj input{display:none}
+ .hide-m{display:none}
+ .app{display:block;padding-bottom:70px}
+ aside{flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px;scroll-snap-type:x mandatory}
+ .grp,.side-foot{display:none}
+ .st{flex:none;grid-template-columns:24px auto;padding:6px 10px 6px 6px;border:1px solid var(--line);scroll-snap-align:start}
+ .st small{display:none}.n{width:24px;height:24px}
+ main{padding:14px}
+ .hello{grid-template-columns:1fr}.hello .vis{order:-1;padding:14px;height:200px}.hello .vis img{height:100%;width:auto}
+ .hello .txt{padding:18px}.hello h1{font-size:23px}
+ .guide{grid-template-columns:1fr 1fr}.guide div:nth-child(2){border-right:0}.guide div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .next{flex-wrap:wrap}.next b{flex-basis:100%;order:2}.next .btn{order:3}.next span{order:1;margin-left:auto}
+ .scenes th:nth-child(4),.scenes td:nth-child(4),.scenes th:nth-child(6),.scenes td:nth-child(6){display:none}
+ .ins{border:0;padding:14px}
+ .mob-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9}
+ .mob-nav a{display:grid;place-items:center;gap:2px;padding:8px 0 10px;font-size:11px;color:var(--mut);text-decoration:none;font-weight:600}
+ .mob-nav a b{font-size:17px;line-height:1}
+ .mob-nav a.on{color:var(--acc)}
+}
+</style></head><body>
+<header class="top">
+ <div class="logo"><i>M</i>Make sense</div>
+ <div class="proj">
+  <select aria-label="프로젝트"><option>저장 안 된 작업</option><option>퍼플리시 런칭 1차</option></select>
+  <input placeholder="이름: 신제품 런칭 1차" aria-label="이름">
+  <button class="btn pri">저장</button>
+ </div>
+ <div class="sp"></div>
+ <span class="pill"><span class="dot"></span>AI 복사 모드</span>
+ <span class="pill hide-m"><span class="dot off"></span>Higgsfield 미연결</span>
+ <button class="btn hide-m">예시로 둘러보기</button>
+ <button class="btn hide-m">제안서</button>
+ <button class="btn icon" aria-label="도움말">?</button>
+ <button class="btn">더보기 ▾</button>
+</header>
+<div class="app">
+ <aside>
+  <div class="grp">준비 · 한 번 정해 두면 되는 것</div>
+  <div class="st done"><span class="n">0</span><div><b>레퍼런스 보드</b><small>사진 3장</small></div></div>
+  <div class="st done"><span class="n">1</span><div><b>프로젝트 고정값</b><small>뷰티 · 라벤더 스튜디오 · 9:16</small></div></div>
+  <div class="st done"><span class="n">2</span><div><b>제품</b><small>퍼플리시 오 드 퍼퓸</small></div></div>
+  <div class="st"><span class="n">3</span><div><b>캐릭터 시트</b><small>사용 안 함</small></div></div>
+  <div class="grp">제작 · 씬을 만들고 이어 보기</div>
+  <div class="st on"><span class="n">4</span><div><b>씬</b><small>이미지 3 · 영상 2</small></div></div>
+  <div class="st"><span class="n">5</span><div><b>보드 · 연결표</b><small>3/5 생성됨</small></div></div>
+  <div class="grp">마무리</div>
+  <div class="st"><span class="n">6</span><div><b>편집</b><small>12.4초 · EDIT BIBLE</small></div></div>
+  <div class="side-foot">
+   <label><input type="checkbox"> 근거 보기</label>
+   <div class="row"><button class="btn">내 폴더에 저장</button><button class="btn">폴더에서 열기</button></div>
+  </div>
+ </aside>
+ <main>
+  <section class="card hello">
+   <div class="txt">
+    <h1>한글로 쓰면, 모든 컷이 이어지는 영문 프롬프트로.</h1>
+    <p>장면만 한글로 적으세요. 렌즈·조명·배경·색 같은 고정값은 모든 씬에 똑같이 들어가고, 빠지면 자동으로 되돌려 놓습니다.</p>
+    <ul class="ticks"><li>장면은 한글로</li><li>고정값은 모든 씬에 똑같이</li><li>빠지면 자동 복구</li></ul>
+    <div class="cta"><button class="btn acc">지금 시작하기 →</button><button class="btn">예시로 둘러보기</button><small>가입·설치 없이 · AI 키 없어도 돼요</small></div>
+   </div>
+   <div class="vis"><img src="img/s1.jpg" alt=""><img src="img/hero.jpg" alt=""><img src="img/s6.jpg" alt=""></div>
+   <div class="guide" style="grid-column:1/-1">
+    <div><b>0단계</b>제품 사진 넣기</div><div><b>4단계</b>장면을 한글로 쓰고 영문 생성</div><div><b>4단계</b>이미지·영상 만들고 검수</div><div><b>6단계</b>편집해서 프리미어로</div>
+   </div>
+  </section>
+  <div class="next"><em>다음 할 일</em><b>4단계 · 영상 씬 #4의 시작·끝 프레임을 고르세요</b><span>외 4개</span><button class="btn">바로 가기 →</button></div>
+  <section class="card">
+   <div class="ph"><h2>4 · 씬</h2><span class="tag">종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 눌러요</span><div class="sp"></div>
+    <button class="btn pri">+ 이미지 씬</button><button class="btn">+ 영상 씬</button><button class="btn">모두 생성</button></div>
+   <table class="scenes">
+    <thead><tr><th></th><th>#</th><th>종류</th><th>모델</th><th>상태</th><th>장면</th></tr></thead>
+    <tbody>
+     <tr class="sel"><td><img src="img/s1.jpg" alt=""></td><td><b>1</b> ★</td><td><span class="k i">이미지</span></td><td>Nano Banana Pro</td><td><span class="s ok">통과</span></td><td class="desc">이끼와 복숭아 위에 놓인 향수병, 정면</td></tr>
+     <tr><td><img src="img/s2.jpg" alt=""></td><td><b>2</b></td><td><span class="k i">이미지</span></td><td>Seedream 4</td><td><span class="s ok">통과</span></td><td class="desc">병 클로즈업, 라벨이 또렷하게</td></tr>
+     <tr><td><img src="img/s5.jpg" alt=""></td><td><b>3</b></td><td><span class="k v">영상</span></td><td>Kling 2.5</td><td><span class="s w">검수 필요</span></td><td class="desc">병이 천천히 회전하며 떠오름</td></tr>
+     <tr><td><img src="img/s6.jpg" alt=""></td><td><b>4</b></td><td><span class="k v">영상</span></td><td>Veo 3</td><td><span class="s n">프레임 미선택</span></td><td class="desc">복숭아 단면에서 과즙이 떨어짐</td></tr>
+    </tbody>
+   </table>
+   <div class="foot-note">예시 데이터입니다. 실제로는 빈 프로젝트로 시작해요.</div>
+  </section>
+ </main>
+ <section class="ins">
+  <div style="display:flex;align-items:center;gap:8px"><h3>씬 #1 · 기준 컷</h3><div class="sp"></div><span class="k i">img1</span></div>
+  <div><div class="lab">장면 (한글)</div><textarea>이끼와 복숭아, 라벤더 사이에 놓인 향수병. 정면, 약간 낮은 시점.</textarea></div>
+  <div><div class="lab">카메라</div><div class="chips"><span class="chip on">85mm</span><span class="chip on">f/2.8</span><span class="chip">로우 앵글</span><span class="chip on">정면</span><span class="chip">+ 카메라 스튜디오</span></div></div>
+  <div><div class="lab">영문 프롬프트</div>
+   <div class="prompt">A perfume bottle resting on moss, peach halves and lavender, front view, slightly low angle. <mark>Shot on 85mm lens at f/2.8.</mark> <mark>Soft lavender seamless studio background.</mark> <mark>Large soft box key light from camera left.</mark> <mark>Pastel colour grade, no harsh contrast.</mark></div>
+  </div>
+  <div class="leg"><i></i>고정 문장 4개 · 모두 들어 있음</div>
+  <div style="display:flex;gap:6px"><button class="btn pri" style="flex:1">영문 생성</button><button class="btn">복사</button><button class="btn">Higgsfield</button></div>
+  <div><div class="lab">검수 체크리스트</div><div class="check"><span>라벨 글자가 정확함</span><span>병 모양이 기준 컷과 같음</span><span class="x">배경색이 고정값과 같음</span></div></div>
+ </section>
+</div>
+<nav class="mob-nav" data-fixed><a href="#"><b>◧</b>단계</a><a class="on" href="#"><b>▦</b>씬</a><a href="#"><b>✎</b>프롬프트</a><a href="#"><b>⤓</b>저장</a></nav>
+</body></html>
