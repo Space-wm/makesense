@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vgnnNN83aieUKG1H43VKU3ghjqzsLszVq7Fo3ArFr1A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0l1WX7+ruLX9ZAHPg0Od4y0kG9+/6AKtj9ipkhoSQV0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1119,6 +1119,29 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
 .estc{background:#e0a52a!important;box-shadow:none!important}
 .aibox{background:var(--card)}
 .tb-st .aibox{background:transparent}
+
+/* v12.0 simple view (essentials only) + genre presets */
+.viewsw{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.viewsw .note{margin:0}
+.advbtn,.fxsum{display:none}
+html.simple .advbtn{display:inline-flex;margin-top:12px}
+html.simple .fxsum{display:block}
+html.simple .step.showadv .fxsum{display:none}
+html.simple .step:not(.showadv) .adv{display:none!important}
+html.simple .step:not(.showadv) details.sc .sel,html.simple .step:not(.showadv) details.sc details.viz{display:none!important}
+.pset{margin:4px 0 16px}
+.pset-h{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.pset-l{display:flex;flex-wrap:wrap;gap:8px}
+.pset .pchip{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:500 13.5px var(--sans);color:var(--ink);font-style:normal;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
+.pset .pchip:hover{background:var(--soft)}
+.pset .pchip.on{background:var(--ink);color:var(--card);border-color:transparent}
+.fxsum dl{display:grid;gap:8px;margin:0}
+.fxsum dl>div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}
+.fxsum dt{font-size:13px;color:var(--mute)}
+.fxsum dd{margin:0;font-size:14.5px;color:var(--ink)}
+.fxsum dd.emp{color:var(--mute)}
+.fxsum .note{margin:10px 0 0}
+@media (max-width:700px){.pset .pchip{min-height:32px;padding:0 12px;font-size:13px}.pset-l{gap:6px}.fxsum dl>div{grid-template-columns:64px 1fr}}
 </style>
 </head>
 <body>
@@ -1183,18 +1206,22 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
 </div>
 </details>
 <div class="nextbar" id="nextBar" aria-live="polite"></div>
+<div class="viewsw"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-view="simple" aria-pressed="true">간단히</button><button type="button" data-view="full" aria-pressed="false">자세히</button></div><span class="note" id="viewNote">꼭 필요한 칸만 보여요</span></div>
 <div class="grp g1">준비 · 한 번 정해 두면 되는 것</div>
 <section class="step g1" id="sR"><header><span class="no gb1">1</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
   <div class="rstep"><h3><span class="rn">가</span> 사진 넣기</h3><div class="rboard" id="rBoard"></div>
     <p class="note">남의 사진·브랜드 이미지를 생성 참조로 그대로 쓰면 저작권 문제가 생길 수 있어요.</p></div>
-  <div class="rstep"><h3><span class="rn">나</span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
+  <div class="rstep adv"><h3><span class="rn">나</span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
   <div class="rstep"><h3><span class="rn">다</span> Claude가 읽기 <small class="note">사진 → 고정값 문장</small></h3>
     <div class="row"><button type="button" class="sm" id="rRead">레퍼런스 읽기</button><span class="note" id="rReadMsg" aria-live="polite"></span></div><div id="rProp"></div></div>
-  <div class="rstep"><h3><span class="rn">라</span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
-</section>
+  <div class="rstep adv"><h3><span class="rn">라</span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
+<button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 <section class="step g1" id="s1"><header><span class="no gb1">2</span><div><h2>프로젝트 고정값</h2><p>여기서 고른 문장이 모든 씬에 그대로 들어가요.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
+  <div class="pset" id="pset"></div>
   <div class="grid2">
     <div>
+      <div class="fxsum" id="fxSum"></div><button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button>
+      <div class="adv">
       <div class="fixgrid" id="fixed"></div>
       <div class="sub">카메라 패키지</div><div id="pkgBox"></div>
       <div class="sub">컬러</div>
@@ -1204,13 +1231,14 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
         <label id="castCustomWrap" class="full">색조 직접 입력 (영문)<input id="f_castCustom" placeholder="e.g. soft dusty rose"></label>
       </div>
       <label class="mono"><input type="checkbox" id="f_mono"> <span><b>모노 (흑백)</b> 켜면 컬러 설정보다 우선해요 <span class="src">EDIT BIBLE 1-5항</span></span></label>
+      </div>
       <div class="form" style="margin-top:12px">
         <label>화면비<select id="f_ratio"></select></label>
       </div>
       <p class="note" id="ratioNote"></p>
     </div>
     <div>
-      <details class="more pv"><summary>고정 문장 미리보기</summary><div>
+      <details class="more pv adv"><summary>고정 문장 미리보기</summary><div>
       <div class="sub" style="margin-top:6px">이미지 · 모든 이미지 씬</div><div class="prompt" id="p_fixImg"></div>
       <div class="sub">영상 · 모든 영상 씬</div><div class="prompt" id="p_fixVid"></div></div></details>
     </div>
@@ -1220,23 +1248,23 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
 <section class="step g1" id="s2"><header><span class="no gb1">3</span><div><h2>제품</h2><p>사진을 올리면 묘사와 보존 요소가 채워져요.</p><p class="fsum" id="fs_s2"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s2" aria-expanded="true">숨기기</button></header>
   <div class="grid2">
     <div class="form" id="prodf">
-      <div class="full prodpick"><label class="up">제품 사진 넣기<input type="file" id="f_photo" accept="image/*"></label><span class="note">1단계 레퍼런스 보드의 제품 사진과 같은 칸이에요. 넣으면 묘사·보존 요소가 채워져요.</span></div>
+      <div class="full prodpick"><label class="up">제품 사진 넣기<input type="file" id="f_photo" accept="image/*"></label><span class="note adv">1단계 레퍼런스 보드의 제품 사진과 같은 칸이에요. 넣으면 묘사·보존 요소가 채워져요.</span></div>
       <label>제품 이름<input id="f_pname" placeholder="예: 브랜드 · 제품명"></label>
       <label class="full">제품 묘사 (영문, 라벨 글자 그대로)<textarea id="f_pdesc" placeholder="예: a tall frosted glass serum bottle with a gold dropper cap and the white label LUMEN"></textarea></label>
       <label class="full">보존 요소 (영문, 쉼표로 구분)<input id="f_keep" placeholder="예: label text LUMEN, bottle shape, gold cap"></label>
       <p class="note full" id="photoMsg"></p>
-      <div class="hfprod full" id="hfProd" hidden><p class="hfh">Higgsfield에 제품 사진 연결 <span class="note" id="hfProdSt"></span></p>
+      <div class="hfprod full adv" id="hfProd" hidden><p class="hfh">Higgsfield에 제품 사진 연결 <span class="note" id="hfProdSt"></span></p>
         <p class="note">씬을 Higgsfield로 바로 만들 때 이 사진이 참조 이미지(image 1)로 들어가요. 위에서 제품 사진을 올리면 자동으로 함께 연결을 시도해요.</p>
         <div class="row"><label class="up ghost">사진 직접 연결<input type="file" accept="image/*" id="hfProdFile"></label><input id="hfProdId" placeholder="또는 이미지 주소(https)나 Higgsfield 미디어 ID" aria-label="이미지 주소 또는 Higgsfield 미디어 ID"><button type="button" class="ghost sm" id="hfProdGo">연결</button><button type="button" class="ghost sm" id="hfProdClear">지우기</button></div>
         <p class="note" id="hfProdMsg" aria-live="polite"></p></div>
     </div>
     <div>
-      <details class="more pv"><summary>자동으로 붙는 문장 미리보기</summary><div>
+      <details class="more pv adv"><summary>자동으로 붙는 문장 미리보기</summary><div>
       <div class="sub" style="margin-top:6px">영상 보존 제약</div><div class="prompt" id="p_keep"></div>
       <div class="sub">네거티브 프롬프트 <span class="src">샘플 클립 02</span></div><div class="prompt" id="p_neg"></div></div></details>
     </div>
   </div>
-</section>
+<button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
 <section class="step g1" id="sC"><header><span class="no gb1">4</span><div><h2>캐릭터 시트</h2><p>사람이나 마스코트가 나올 때만 켜세요.</p><p class="fsum" id="fs_sC"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sC" aria-expanded="true">숨기기</button></header>
   <label class="mono" style="margin-top:0"><input type="checkbox" id="ch_on"> <span><b>이 프로젝트에 캐릭터 사용</b> 끄면 씬에서 캐릭터 선택지가 사라지고 프롬프트에도 들어가지 않아요</span></label>
@@ -1253,15 +1281,15 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
   <p class="note est" id="estMsg" aria-live="polite"></p>
   <div id="scenes"></div>
   <div class="row" id="scUndo" hidden style="margin:6px 0"></div>
-  <details class="more"><summary>검수 체크리스트</summary><div class="grid2"><div><div class="sub" style="margin-top:0">이미지</div><ul class="check" id="chkImg"></ul></div><div><div class="sub" style="margin-top:0">영상</div><ul class="check" id="chkVid"></ul></div></div></details>
-</section>
+  <details class="more adv"><summary>검수 체크리스트</summary><div class="grid2"><div><div class="sub" style="margin-top:0">이미지</div><ul class="check" id="chkImg"></ul></div><div><div class="sub" style="margin-top:0">영상</div><ul class="check" id="chkVid"></ul></div></div></details>
+<button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
 <section class="step g2" id="s4"><header><span class="no gb2">6</span><div><h2>보드 · 연결표</h2><p>스틸과 그 스틸로 만드는 영상을 이어 봐요.</p><p class="fsum" id="fs_s4"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s4" aria-expanded="true">숨기기</button></header>
-  <div class="bbar"><span class="note">카드 크기</span><div class="seg" role="group" aria-label="보드 카드 크기"><button type="button" data-bsize="s">작게</button><button type="button" data-bsize="m">보통</button><button type="button" data-bsize="l">크게</button></div><button type="button" class="ghost sm" id="bFold" aria-controls="board" hidden></button></div>
+  <div class="bbar adv"><span class="note">카드 크기</span><div class="seg" role="group" aria-label="보드 카드 크기"><button type="button" data-bsize="s">작게</button><button type="button" data-bsize="m">보통</button><button type="button" data-bsize="l">크게</button></div><button type="button" class="ghost sm" id="bFold" aria-controls="board" hidden></button></div>
   <div class="board" id="board"></div>
-  <details class="more" style="margin-top:12px"><summary>표로 보기 · 참조 번호</summary><p class="note">참조 번호는 프롬프트 안의 image 1, image 2와 같아요.</p><div class="scroll"><table class="stack"><thead><tr><th>씬</th><th>종류 · 모델</th><th>넣을 이미지</th><th>상태</th><th>스틸</th></tr></thead><tbody id="links"></tbody></table></div></details>
-  <div class="row" style="margin-top:12px"><button class="ghost sm" id="copyAll">전체 프롬프트 복사</button><button class="ghost sm" id="copyGpt" title="ChatGPT·Gemini·Claude 대화창에 붙여 넣는 요청문 + 모든 씬">GPT용 복사</button><button class="ghost sm" id="copyCli" title="Higgsfield 공식 CLI로 모든 씬을 생성하는 명령 (터미널에 붙여 넣기)">Higgsfield CLI 복사</button></div>
-</section>
+  <details class="more adv" style="margin-top:12px"><summary>표로 보기 · 참조 번호</summary><p class="note">참조 번호는 프롬프트 안의 image 1, image 2와 같아요.</p><div class="scroll"><table class="stack"><thead><tr><th>씬</th><th>종류 · 모델</th><th>넣을 이미지</th><th>상태</th><th>스틸</th></tr></thead><tbody id="links"></tbody></table></div></details>
+  <div class="row" style="margin-top:12px"><button class="ghost sm" id="copyAll">전체 프롬프트 복사</button><button class="ghost sm" id="copyGpt" title="ChatGPT·Gemini·Claude 대화창에 붙여 넣는 요청문 + 모든 씬">GPT용 복사</button><button class="ghost sm adv" id="copyCli" title="Higgsfield 공식 CLI로 모든 씬을 생성하는 명령 (터미널에 붙여 넣기)">Higgsfield CLI 복사</button></div>
+<button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
 <div class="grp g3">마무리</div>
 <section class="step g3" id="s5"><header><span class="no gb3">7</span><div><h2>편집</h2><p>사용 길이로 타임라인을 점검해요.</p><p class="fsum" id="fs_s5"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s5" aria-expanded="true">숨기기</button></header>
@@ -1269,15 +1297,15 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
   <ul class="check" id="rules" style="margin-top:10px"></ul>
   <div class="timeline" id="tl"></div>
   <p class="note" id="tlsum"></p>
-  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>씬</th><th>시작</th><th>사용 길이 (초)</th></tr></thead><tbody id="cuts"></tbody></table></div>
-  <div class="eref"><h3>편집 스타일 레퍼런스</h3><p class="note">따라 하고 싶은 편집의 영상을 넣으면 컷 길이·음악 비트를 재고, Claude가 전환·자막·색·속도 스타일을 읽어 프리미어 작업 순서로 정리해요. 결과는 아래 리듬 점검과 편집 계획 내보내기에 함께 들어가요.</p><div class="vref" id="vrefE"></div></div>
+  <div class="scroll adv" style="margin-top:10px"><table class="stack"><thead><tr><th>씬</th><th>시작</th><th>사용 길이 (초)</th></tr></thead><tbody id="cuts"></tbody></table></div>
+  <div class="eref adv"><h3>편집 스타일 레퍼런스</h3><p class="note">따라 하고 싶은 편집의 영상을 넣으면 컷 길이·음악 비트를 재고, Claude가 전환·자막·색·속도 스타일을 읽어 프리미어 작업 순서로 정리해요. 결과는 아래 리듬 점검과 편집 계획 내보내기에 함께 들어가요.</p><div class="vref" id="vrefE"></div></div>
   <div class="rhythm" id="rhythm"><h3>컷 리듬 점검</h3><p class="rlbl" id="rRefLbl" hidden></p><div class="rbars ref" id="rRef" hidden aria-hidden="true"></div><p class="rlbl" id="rMineLbl" hidden>내 영상</p><div class="rbars" id="rBars" aria-hidden="true"></div><p class="note rlegend">막대 길이 = 사용 길이 · 높이 = 샷 크기 (낮을수록 가까움) · <span class="lg i"></span>스틸 <span class="lg v"></span>영상</p><ul class="rlist" id="rList"></ul></div>
   <div class="xport" id="xport"><h3>편집 계획 내보내기 · 프리미어</h3>
-  <p class="note">각 씬에서 ★채택한 테이크가 타임라인에 들어가요. 길이는 위의 '사용 길이'를 프레임으로 바꿔 써요. <span class="xs url">원본 링크</span>는 Claude가 프리미어로 바로 불러올 수 있어요.</p>
-  <div class="form"><label>프레임 레이트<select id="f_fps"><option value="24">24 fps (영화)</option><option value="25">25 fps</option><option value="30">30 fps (SNS)</option><option value="60">60 fps</option></select></label><label>시퀀스 이름<input id="f_seq" placeholder="프로젝트 이름"></label><p class="note" id="xfmt"></p></div>
-  <div class="scroll"><table class="stack xtab"><thead><tr><th>씬</th><th>들어갈 미디어</th><th>파일 이름</th><th>시작 · 길이</th></tr></thead><tbody id="xrows"></tbody></table></div>
+  <p class="note adv">각 씬에서 ★채택한 테이크가 타임라인에 들어가요. 길이는 위의 '사용 길이'를 프레임으로 바꿔 써요. <span class="xs url">원본 링크</span>는 Claude가 프리미어로 바로 불러올 수 있어요.</p>
+  <div class="form adv"><label>프레임 레이트<select id="f_fps"><option value="24">24 fps (영화)</option><option value="25">25 fps</option><option value="30">30 fps (SNS)</option><option value="60">60 fps</option></select></label><label>시퀀스 이름<input id="f_seq" placeholder="프로젝트 이름"></label><p class="note" id="xfmt"></p></div>
+  <div class="scroll adv"><table class="stack xtab"><thead><tr><th>씬</th><th>들어갈 미디어</th><th>파일 이름</th><th>시작 · 길이</th></tr></thead><tbody id="xrows"></tbody></table></div>
   <ul class="xwarn" id="xwarn"></ul>
-  <div class="row xbtns"><button type="button" class="sm" id="xSend">Claude로 보내기 (프리미어 직접 조립)</button><button type="button" class="ghost sm" id="xZip" hidden>파일로 저장 (.zip)</button><button type="button" class="ghost sm" id="xXml">Premiere XML 복사</button><button type="button" class="ghost sm" id="xOtio">OTIO 복사</button><button type="button" class="ghost sm" id="xNames">파일 이름 목록 복사</button></div>
+  <div class="row xbtns"><button type="button" class="sm" id="xSend">Claude로 보내기 (프리미어 직접 조립)</button><button type="button" class="ghost sm" id="xZip" hidden>파일로 저장 (.zip)</button><button type="button" class="ghost sm" id="xXml">Premiere XML 복사</button><button type="button" class="ghost sm adv" id="xOtio">OTIO 복사</button><button type="button" class="ghost sm adv" id="xNames">파일 이름 목록 복사</button></div>
   <details class="xhow"><summary>어떻게 쓰나요?</summary><ol>
    <li id="xSendHow"><b>Claude로 보내기</b> → 이 대화에서 "편집 계획을 프리미어로 보내줘"라고 말하세요. 프리미어에서 Higgsfield 패널의 Connect를 눌러 두면 Claude가 원본을 불러와 시퀀스를 한 번에 조립해요.</li>
    <li><b>파일로 저장</b> → XML·OTIO·파일 목록이 든 zip을 받아 압축을 풀고 <code>편집계획.xml</code>을 프리미어에서 가져오세요.</li>
@@ -1285,7 +1313,7 @@ body,.mst-vt button.sm,.mst-vt button.ghost.sm{letter-spacing:0}
    <li><b>OTIO</b> → <code>편집계획.otio</code>로 저장. DaVinci Resolve 등 OpenTimelineIO를 읽는 프로그램에서 가져와요.</li></ol></details>
   <p class="note" id="xmsg" aria-live="polite"></p></div>
   <div class="row" style="margin-top:16px"><button data-pitch>제안서 보기 · 공유</button></div>
-</section>
+<button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
 </main>
 <a class="livefab" href="#live">스토리보드</a>
@@ -2837,6 +2865,36 @@ $("live").addEventListener("click",e=>{const x=e.target.closest(".lvx");const a=
   if(!b)return;const d=document.querySelector('details.sc[data-id="'+b.dataset.goto+'"]');if(d){d.open=true;d.scrollIntoView({block:"start"})}});
 addEventListener("hashchange",()=>document.body.classList.toggle("liveopen",location.hash==="#live"));
 document.body.classList.toggle("liveopen",location.hash==="#live");
+/* ================= v12.0 simple view + genre presets ================= */
+const GPRE=[
+["perfume","향수 · 뷰티 럭셔리",{genre:"perfume",bg:"cyc",light:"soft"},"PURPLISH 예시와 같은 룩"],
+["skincare","스킨케어 클린",{genre:"skincare",bg:"marble",light:"highkey"}],
+["makeup","메이크업 컬러",{genre:"makeup",bg:"colorpaper",light:"butterfly"}],
+["drink","음료 청량",{genre:"drink",bg:"ice",light:"backlit"}],
+["coffee","카페 · 디저트",{genre:"coffee",bg:"wood",light:"window"}],
+["shoes","패션 · 스니커즈",{genre:"shoes",bg:"street",light:"golden"}],
+["tech","테크 · 가전",{genre:"tech",bg:"black",light:"strip"}],
+["jewelry","주얼리 · 시계",{genre:"jewelry",bg:"velvet",light:"sparkle"}]];
+const GBASE={aes:"min",pace:"smooth",tone:"lux"};
+const gpreOn=g=>Object.entries(Object.assign({},GBASE,g[2])).every(([k,v])=>P[k]===v);
+function drawPresets(){const el=$("pset");if(!el)return;
+  el.innerHTML='<p class="pset-h">장르를 고르면 아래 고정값이 한 번에 채워져요</p><div class="pset-l">'+GPRE.map(g=>'<button type="button" class="pchip'+(gpreOn(g)?' on':'')+'" data-gpre="'+g[0]+'" aria-pressed="'+gpreOn(g)+'"'+(g[3]?' title="'+esc(g[3])+'"':'')+'>'+esc(g[1])+'</button>').join("")+'</div>';
+  const sm=$("fxSum");if(!sm)return;
+  const empty=FIXK.filter(k=>P[k]==="custom"&&!(P.custom[k]||"").trim());
+  const val=k=>P[k]==="custom"?((P.custom[k]||"").trim()?"직접 입력":"비어 있음"):find(OPT[k][1],P[k])[1];
+  sm.innerHTML='<dl>'+["genre","bg","light"].map(k=>'<div><dt>'+esc(OPT[k][0])+'</dt><dd'+(val(k)==="비어 있음"?' class="emp"':'')+'>'+esc(val(k))+'</dd></div>').join("")+'</dl>'+(empty.length?'<p class="note">비어 있는 칸 '+empty.length+'개. 위에서 장르를 고르거나 세부 설정에서 직접 적어요.</p>':'')}
+{const _df=drawFixed;drawFixed=function(){_df();drawPresets()}}
+$("pset").addEventListener("click",e=>{const b=e.target.closest("[data-gpre]");if(!b)return;const g=GPRE.find(x=>x[0]===b.dataset.gpre);if(!g)return;
+  Object.assign(P,GBASE,g[2]);drawFixed();update();msg(g[1]+" 고정값으로 채웠어요. 세부 설정에서 하나씩 바꿀 수 있어요.")});
+function setView(v){document.documentElement.classList.toggle("simple",v==="simple");
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
+  const n=$("viewNote");if(n)n.textContent=v==="simple"?"꼭 필요한 칸만 보여요":"모든 설정을 보여요";
+  try{localStorage.setItem("ms_view",v)}catch(e){}}
+document.querySelector(".viewsw").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)setView(b.dataset.view)});
+document.addEventListener("click",e=>{const b=e.target.closest(".advbtn");if(!b)return;const st=b.closest(".step");if(!st)return;
+  const on=st.classList.toggle("showadv");b.setAttribute("aria-expanded",String(on));b.textContent=on?"세부 설정 접기":"세부 설정 펼치기"});
+{let v="simple";try{v=localStorage.getItem("ms_view")||"simple"}catch(e){}setView(v)}
+drawPresets();
 window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 }
 
