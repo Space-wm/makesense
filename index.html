@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oKuiACE3yJjjIxXUuqh4gPgkObm33Bims4Z8vYB9yMk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zpo4Nwyb1a9/8NC84qhEQ6rLYEYRVrOLnJ3+hW12MVo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1230,6 +1230,31 @@ details.pjmore[open]>.pjpanel{transform-origin:top left;transition:opacity 180ms
 .mst-h{font-size:36px!important}
 @media (max-width:700px){.mstitle .mst-body{padding:16px!important}.mst-h{font-size:26px!important;margin:0 0 8px!important}.mst-why{font-size:15px!important}.gbtns{margin:14px 0 0!important}.ovh{margin:0 0 12px}}
 @media (max-width:700px){main{display:flex!important;flex-direction:column}main>*{min-width:0}.ovh{order:-3}.ovstat{order:-2}.nextbar{order:-1}}
+
+/* v13.1 intro card: one compact panel, a card header like the dashboard, folds once work starts */
+#msTitle>summary{display:flex!important;align-items:center;gap:10px;padding:12px 16px!important;min-height:0!important;cursor:pointer;list-style:none;border:0!important}
+#msTitle[open]>summary{border-bottom:1px solid var(--line)!important}
+#msTitle .mst-k{font:600 14px var(--sans)!important;color:var(--ink)!important}
+#msTitle .mst-one{flex:1 1 auto;font-size:12.5px;color:var(--mute)}
+#msTitle .mst-tg::after{content:""!important;display:block;width:7px;height:7px;padding:0!important;border:0!important;border-radius:0!important;border-right:1.5px solid var(--mute)!important;border-bottom:1.5px solid var(--mute)!important;transform:rotate(-45deg);transition:transform 200ms var(--ease-out)}
+#msTitle[open] .mst-tg::after{transform:rotate(45deg)}
+#msTitle .mst-h{display:none!important}
+#msTitle .mst-why{font-size:16px!important;line-height:1.55!important;margin:0!important;max-width:24em}
+#msTitle .mst-body{padding:16px!important;gap:20px!important;margin:0!important}
+#msTitle .gbtns{margin:16px 0 0!important}
+@media (min-width:900px){#msTitle .mst-body{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}
+/* v13.1 click and state motion (Emil Kowalski): short, ease-out, transform and opacity only */
+@keyframes msIn{from{opacity:0;transform:translateY(-4px)}}
+.step:not(.folded)>:not(header){animation:msIn 220ms var(--ease-out)}
+details[open]>:not(summary){animation:msIn 200ms var(--ease-out)}
+.thbtn svg{transition:transform 260ms var(--ease-out),opacity 200ms ease}
+@starting-style{.thbtn svg{opacity:0;transform:rotate(-90deg) scale(.6)}}
+.seg button,.pset .pchip,.rail a{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms var(--ease-out)}
+.pset .pchip:active,.seg button:active,.rail a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.nextbar button.cta::after{transition:transform 180ms var(--ease-out)}.nextbar button.cta:hover::after{transform:translateX(2px) rotate(45deg)}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step:not(.folded)>:not(header),details[open]>:not(summary){animation:none}.thbtn svg{transition:none}.pset .pchip:active,.seg button:active,.rail a:active{transform:none}}
+#msTitle>summary{flex-wrap:nowrap!important}#msTitle .mst-k{white-space:nowrap}#msTitle .mst-one{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#msTitle .mst-tg{flex:none;margin-left:auto}@media (max-width:700px){#msTitle .mst-one{display:none}}
 </style>
 </head>
 <body>
@@ -1277,7 +1302,7 @@ details.pjmore[open]>.pjpanel{transform-origin:top left;transition:opacity 180ms
 <div class="ovh"><h2 class="ovt" id="ovTitle">새 프로젝트</h2><p class="ovd" id="ovDate"></p></div>
 <div class="ovstat" aria-label="진행 현황"><div><b id="ovN">0</b><span>씬</span></div><div><b id="ovOk">0</b><span>통과한 컷</span></div><div><b id="ovTodo">0</b><span>할 일</span></div></div>
 <details class="mstitle" id="msTitle" open>
-<summary><span class="mst-k">Make sense <span class="mst-en">Prompt-making for your ideas</span></span><span class="mst-one">당신의 상상으로 펼쳐지는 프롬프트의 세계</span><span class="mst-tg"></span></summary>
+<summary><span class="mst-k">Make sense 소개</span><span class="mst-one">첫 편집본 PURPLISH로 보는 결과물</span><span class="mst-tg" aria-hidden="true"></span></summary>
 <div class="mst-body">
 <div class="mst-l">
 <div class="mst-kick">Cinematic prompt agent</div>
@@ -2986,13 +3011,17 @@ document.addEventListener("click",e=>{const b=e.target.closest(".advbtn");if(!b)
   const on=st.classList.toggle("showadv");b.setAttribute("aria-expanded",String(on));b.textContent=on?"세부 설정 접기":"세부 설정 펼치기"});
 {let v="simple";try{v=localStorage.getItem("ms_view")||"simple"}catch(e){}setView(v)}
 drawPresets();
+/* v13.1 intro card folds once work starts; number change feedback */
+let MSUSER=false;$("msTitle").querySelector("summary").addEventListener("click",()=>{MSUSER=true});
+const OVPREV={};
+function ovBump(id,v){const el=$(id);if(!el)return;const t=String(v);if(OVPREV[id]!==undefined&&OVPREV[id]!==t&&el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate([{transform:"translateY(6px)",opacity:.3},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.23,1,.32,1)"});OVPREV[id]=t;el.textContent=t}
 /* ================= v13 overview header, theme ================= */
 function drawOverview(){const t=$("ovTitle");if(!t)return;
   t.textContent=($("pj_name").value||"").trim()||"새 프로젝트";
   const d=new Date(),gl=P.genre&&P.genre!=="custom"?find(OPT.genre[1],P.genre)[1]:"";
   $("ovDate").textContent=d.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" · "+want()+(gl?" · "+gl:"");
-  $("ovN").textContent=S.length;$("ovOk").textContent=S.filter(s=>s.st==="ok").length;
-  $("ovTodo").textContent=(NEXT||[]).filter(x=>!x.pitch).length}
+  ovBump("ovN",S.length);ovBump("ovOk",S.filter(s=>s.st==="ok").length);ovBump("ovTodo",(NEXT||[]).filter(x=>!x.pitch).length);
+  if(!MSUSER){const m=$("msTitle"),busy=S.some(s=>(s.ko||"").trim()||(s.en||"").trim());if(m&&m.open===busy)m.open=!busy}}
 {const _dn=drawNext;drawNext=function(){_dn();drawOverview()}}
 $("pj_name").addEventListener("input",drawOverview);setInterval(drawOverview,60000);
 function setTheme(v){document.documentElement.dataset.theme=v;const b=$("thBtn"),l=v==="dark"?"밝은 화면으로 바꾸기":"어두운 화면으로 바꾸기";if(b){b.setAttribute("aria-label",l);b.title=l}try{localStorage.setItem("ms_theme",v)}catch(e){}}
