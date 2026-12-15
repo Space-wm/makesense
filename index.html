@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gf1VVrPkWR5Y4lulkQKv4Pl19tfac1Z+mjwZw1m7lfM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NMyGkFrpUR/+9zmx//dSzwgoyXJRu8NqzA2a1lpMgdU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1267,6 +1267,16 @@ html{scroll-behavior:smooth}
 .whatsnew button:active{transform:scale(.97)}
 @media (max-width:700px){.whatsnew{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.whatsnew,.whatsnew.out{transition:opacity .15s}.whatsnew.out{transform:none}@starting-style{.whatsnew{transform:none}}}
+
+/* v13.3 sub-step numbers + Korean line breaking */
+.step{counter-reset:rs}.rstep{counter-increment:rs}
+.rstep h3{align-items:center!important}
+.rn{display:inline-grid!important;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;background:var(--inner);border:1px solid var(--line);color:var(--ink)!important;font-weight:700!important;font-size:13px!important;line-height:1!important;font-family:var(--sans,inherit)!important;font-variant-numeric:tabular-nums}
+.rn::before{content:counter(rs)}
+html{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,h4,summary,.mst-one,.nextbar b,.ovh,.whatsnew p b{text-wrap:balance}
+p,li,.note,small,label,dd,td,.whatsnew p{text-wrap:pretty}
+pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word-break:normal;overflow-wrap:anywhere;text-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1337,12 +1347,12 @@ html{scroll-behavior:smooth}
 <div class="viewsw"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-view="simple" aria-pressed="true">간단히</button><button type="button" data-view="full" aria-pressed="false">자세히</button></div><span class="note" id="viewNote">꼭 필요한 칸만 보여요</span></div>
 <div class="grp g1">준비 · 한 번 정해 두면 되는 것</div>
 <section class="step g1" id="sR"><header><span class="no gb1">1</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
-  <div class="rstep"><h3><span class="rn">가</span> 사진 넣기</h3><div class="rboard" id="rBoard"></div>
+  <div class="rstep"><h3><span class="rn" aria-hidden="true"></span> 사진 넣기</h3><div class="rboard" id="rBoard"></div>
     <p class="note">남의 사진·브랜드 이미지를 생성 참조로 그대로 쓰면 저작권 문제가 생길 수 있어요.</p></div>
-  <div class="rstep adv"><h3><span class="rn">나</span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
-  <div class="rstep"><h3><span class="rn">다</span> Claude가 읽기 <small class="note">사진 → 고정값 문장</small></h3>
+  <div class="rstep adv"><h3><span class="rn" aria-hidden="true"></span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
+  <div class="rstep"><h3><span class="rn" aria-hidden="true"></span> Claude가 읽기 <small class="note">사진 → 고정값 문장</small></h3>
     <div class="row"><button type="button" class="sm" id="rRead">레퍼런스 읽기</button><span class="note" id="rReadMsg" aria-live="polite"></span></div><div id="rProp"></div></div>
-  <div class="rstep adv"><h3><span class="rn">라</span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
+  <div class="rstep adv"><h3><span class="rn" aria-hidden="true"></span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
 <button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 <section class="step g1" id="s1"><header><span class="no gb1">2</span><div><h2>프로젝트 고정값</h2><p>여기서 고른 문장이 모든 씬에 그대로 들어가요.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
   <div class="pset" id="pset"></div>
@@ -2035,7 +2045,7 @@ function cleanE(j){const o={};EKEYS.forEach(([k])=>o[k]=str(j[k],300));o.steps_k
 function edStyle(){const R=P.eref;if(!R||!R.dur)return null;const d=rDurs(R);return {ref:R.url||"",file:R.name||"",dur:R.dur,shots:d,avg:r2(R.dur/Math.max(d.length,1)),bpm:R.bpm||0,onbeat:R.onbeat,notes:R.res||null}}
 function guideText(st){const n=st.notes||{};return "편집 스타일 가이드 (레퍼런스: "+(st.ref||st.file||"파일")+")\n\n컷 "+st.shots.length+"개 · "+st.dur+"초 · 평균 "+st.avg+"초"+(st.bpm?" · 음악 약 "+st.bpm+" BPM"+(st.onbeat!=null?" · 컷의 "+st.onbeat+"%가 비트 위":""):"")+"\n컷 길이: "+st.shots.join(" / ")+"초\n\n"+
   EKEYS.filter(([k])=>n[k]).map(([k,l])=>l+": "+n[k]).join("\n")+(n.steps_ko&&n.steps_ko.length?"\n\n프리미어 순서:\n"+n.steps_ko.map((s,i)=>(i+1)+". "+s).join("\n"):"")+"\n"}
-const STAGE_FIX=()=>{const L=[];if(!PROD.photo)L.push("제품 사진이 없어요. 위 '가. 사진 넣기'의 제품 칸에 넣어야 생성 결과가 실제 제품과 같아져요.");if(!HFON())L.push("Higgsfield가 꺼져 있어요. 씬 영문은 만들 수 있지만 생성은 Higgsfield를 켜야 해요.");return L};
+const STAGE_FIX=()=>{const L=[];if(!PROD.photo)L.push("제품 사진이 없어요. 위 ‘사진 넣기’의 제품 칸에 넣어야 생성 결과가 실제 제품과 같아져요.");if(!HFON())L.push("Higgsfield가 꺼져 있어요. 씬 영문은 만들 수 있지만 생성은 Higgsfield를 켜야 해요.");return L};
 let VDRAW=false;function drawVRef(k){const el=$(k==="v"?"vrefV":"vrefE");if(!el||VDRAW)return;const R=P[k==="v"?"vref":"eref"]||VREF0(),f=VRF[k],th=VTH[k];
   const sig=JSON.stringify([R,f&&f.name,th.length,!!PROD.photo,HFON(),S.length]);if(sig===VSIG[k]&&el.innerHTML)return;VSIG[k]=sig;
   const kind=R.url?linkKind(R.url):"",soc=/인스타그램|틱톡/.test(kind),d=rDurs(R);
@@ -2057,7 +2067,7 @@ function vResHTML(R){const x=R.res;let h="";if(!x)return '<p class="note">'+AIN(
   const st=x.stages.slice(),loc=STAGE_FIX();
   h+='<b>지금 디벨롭할 수 있는 단계</b><ul class="vstage">'+st.map(s=>'<li class="'+s.can+'"><span class="ic">'+(s.can==="now"?"✓":"△")+'</span><span><b>'+esc(s.step)+'</b> '+esc(s.note)+'</span></li>').join("")+loc.map(t=>'<li class="need"><span class="ic">!</span><span>'+esc(t)+'</span></li>').join("")+x.need.map(t=>'<li class="need"><span class="ic">+</span><span>'+esc(t)+'</span></li>').join("")+'</ul>';
   const nf=Object.keys(x.fix).length;
-  h+='<div class="row"><button type="button" class="sm" data-vfix'+(nf?'':' disabled')+'>고정값 제안 '+nf+'개 보기 (다. 에서 적용)</button><button type="button" class="ghost sm" data-vtoe>이 영상을 편집 레퍼런스로도 쓰기</button></div>';
+  h+='<div class="row"><button type="button" class="sm" data-vfix'+(nf?'':' disabled')+'>고정값 제안 '+nf+'개 보기 (읽기 단계에서 적용)</button><button type="button" class="ghost sm" data-vtoe>이 영상을 편집 레퍼런스로도 쓰기</button></div>';
   if(x.shots.length){h+='<details class="vsh"><summary><b>컷 구성으로 씬 만들기</b> <span class="note">('+x.shots.length+'컷)</span></summary><div class="scroll"><table class="vshots"><thead><tr><th></th><th>#</th><th>종류 · 샷 · 앵글</th><th>장면</th></tr></thead><tbody>'+
     x.shots.map((s,i)=>'<tr><td><input type="checkbox" data-vs="'+i+'" checked aria-label="'+s.no+'번 컷"></td><td>'+s.no+'<br><small class="note">'+r2(s.t1-s.t0)+'초</small></td><td>'+(s.kind==="vid"?"영상":"이미지")+' · '+esc(find(SHOT,s.shot)[1])+' · '+esc(find(ANGLE,s.angle)[1])+(s.kind==="vid"?' · '+esc(find(VCAM,s.cam)[1]):'')+'</td><td>'+esc(s.ko)+'</td></tr>').join("")+
     '</tbody></table></div><div class="row"><button type="button" class="sm" data-vmake>고른 컷으로 씬 만들기</button></div></details>'}
