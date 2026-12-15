@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zpo4Nwyb1a9/8NC84qhEQ6rLYEYRVrOLnJ3+hW12MVo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gf1VVrPkWR5Y4lulkQKv4Pl19tfac1Z+mjwZw1m7lfM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1255,6 +1255,18 @@ details[open]>:not(summary){animation:msIn 200ms var(--ease-out)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step:not(.folded)>:not(header),details[open]>:not(summary){animation:none}.thbtn svg{transition:none}.pset .pchip:active,.seg button:active,.rail a:active{transform:none}}
 #msTitle>summary{flex-wrap:nowrap!important}#msTitle .mst-k{white-space:nowrap}#msTitle .mst-one{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#msTitle .mst-tg{flex:none;margin-left:auto}@media (max-width:700px){#msTitle .mst-one{display:none}}
+
+/* v13.2 whatsnew */
+.whatsnew{position:fixed;left:20px;bottom:20px;z-index:45;max-width:380px;padding:14px 16px;border-radius:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:14px;line-height:1.5;transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
+@starting-style{.whatsnew{opacity:0;transform:translateY(8px)}}
+.whatsnew.out{opacity:0;transform:translateY(8px)}
+.whatsnew p{margin:0 0 10px}
+.whatsnew .wn-b{display:flex;gap:8px;justify-content:flex-end}
+.whatsnew button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.whatsnew button.pri{background:var(--btn);border-color:var(--btn);color:#fff}
+.whatsnew button:active{transform:scale(.97)}
+@media (max-width:700px){.whatsnew{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.whatsnew,.whatsnew.out{transition:opacity .15s}.whatsnew.out{transform:none}@starting-style{.whatsnew{transform:none}}}
 </style>
 </head>
 <body>
@@ -3024,9 +3036,18 @@ function drawOverview(){const t=$("ovTitle");if(!t)return;
   if(!MSUSER){const m=$("msTitle"),busy=S.some(s=>(s.ko||"").trim()||(s.en||"").trim());if(m&&m.open===busy)m.open=!busy}}
 {const _dn=drawNext;drawNext=function(){_dn();drawOverview()}}
 $("pj_name").addEventListener("input",drawOverview);setInterval(drawOverview,60000);
-function setTheme(v){document.documentElement.dataset.theme=v;const b=$("thBtn"),l=v==="dark"?"밝은 화면으로 바꾸기":"어두운 화면으로 바꾸기";if(b){b.setAttribute("aria-label",l);b.title=l}try{localStorage.setItem("ms_theme",v)}catch(e){}}
+function setTheme(v,auto){document.documentElement.dataset.theme=v;const b=$("thBtn"),l=v==="dark"?"밝은 화면으로 바꾸기":"어두운 화면으로 바꾸기";if(b){b.setAttribute("aria-label",l);b.title=l}if(!auto)try{localStorage.setItem("ms_theme",v)}catch(e){}}
 $("thBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-{let v="dark";try{v=localStorage.getItem("ms_theme")||"dark"}catch(e){}setTheme(v)}
+/* v13.2 safeguards: returning users keep their old look, see a one-time notice, and get a leave warning */
+const MSOLD=(()=>{try{return Object.keys(localStorage).some(k=>/^makesense/.test(k))}catch(e){return false}})();
+{let v=null;try{v=localStorage.getItem("ms_theme")}catch(e){}
+ if(v)setTheme(v);else if(MSOLD)setTheme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",true);else setTheme("dark",true)}
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+{let seen=true;try{seen=!!localStorage.getItem("ms_seen13");localStorage.setItem("ms_seen13","1")}catch(e){}
+ if(MSOLD&&!seen){const t=document.createElement("div");t.className="whatsnew";t.setAttribute("role","status");
+  t.innerHTML='<p><b>화면이 새로워졌어요.</b> 저장한 프로젝트는 그대로예요. 세부 칸은 각 단계의 ‘세부 설정 펼치기’에 있어요.</p><div class="wn-b"><button type="button" data-wn="full">전체 보기로</button><button type="button" data-wn="ok" class="pri">알겠어요</button></div>';
+  t.addEventListener("click",e=>{const b=e.target.closest("[data-wn]");if(!b)return;if(b.dataset.wn==="full")setView("full");t.classList.add("out");setTimeout(()=>t.remove(),220)});
+  document.body.appendChild(t)}}
 window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 }
 
