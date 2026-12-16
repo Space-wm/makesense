@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fhGaJXp7R14v4IhAO4T2ZS3QkqLRXlI1oSI+dVdM7so='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://*.workers.dev https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NMyGkFrpUR/+9zmx//dSzwgoyXJRu8NqzA2a1lpMgdU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -723,11 +723,6 @@ button,label.up,summary,select,[data-radd]{touch-action:manipulation}
 .aibox.on .aidot{background:#3fae6a;box-shadow:0 0 0 3px color-mix(in oklab,#3fae6a 25%,transparent)}
 .aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 10px;margin-top:10px}
 .aibox .row{margin-top:8px;flex-wrap:wrap;gap:6px}
-.hfweb{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in oklab,currentColor 14%,transparent)}
-.hfweb .hfw-h{margin:0 0 6px}
-.hfweb>label{display:flex;flex-direction:column;gap:4px}
-.hfweb input[type=url]{width:100%}
-#hfw_msg:not(:empty){font-weight:600}
 .aibox .note{margin:6px 0 0}
 #ai_msg:not(:empty){font-weight:600}
 .aibox .warn{font-size:12px}
@@ -1306,11 +1301,6 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
    <p class="note" id="ai_msg" role="status"></p>
    <p class="note warn aik">키는 이 브라우저에만 저장되고, 브라우저가 고른 AI 회사로 직접 보내요. 이 사이트의 서버를 거치지 않아요. 사용료는 내 AI 계정에서 나가요. 공용 컴퓨터에서는 '키 기억'을 끄세요.</p>
    <p class="note warn" id="aiNone">키가 없어도 돼요. 7단계 'GPT용 복사'로 ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 구독과 API 키는 별개예요.</p>
-   <div class="hfweb" id="hfWeb"><p class="hfw-h"><b>Higgsfield 바로 생성</b> <small class="note" id="hfwSum">연결 안 됨</small></p>
-    <label>중계 주소 (Cloudflare Worker)<input id="hfw_relay" type="url" placeholder="https://makesense-higgsfield.내계정.workers.dev" autocomplete="off" spellcheck="false"></label>
-    <div class="row"><label class="srcsw"><input type="checkbox" id="hfw_remember"> 이 브라우저에 로그인 기억</label><button type="button" class="sm" id="hfw_login">Higgsfield 로그인</button><button type="button" class="ghost sm" id="hfw_out" hidden>로그아웃</button></div>
-    <p class="note" id="hfw_msg" role="status"></p>
-    <p class="note warn">Higgsfield 계정으로 로그인하면 씬마다 'Higgsfield 생성' 버튼이 생겨요. 로그인 정보는 이 브라우저에만 있고, 중계 서버는 요청을 Higgsfield로 넘기기만 할 뿐 아무것도 저장하지 않아요. 생성 비용은 내 Higgsfield 크레딧에서 나가요.</p></div>
   </details></div>
 <button type="button" class="ghost sm thbtn" id="thBtn" aria-label="밝은 화면으로 바꾸기" title="밝은 화면으로 바꾸기"><svg class="th-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="th-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
 <p class="note hfline"><span id="hfState">Higgsfield 연결 확인 중…</span> <label class="srcsw" id="hfModeWrap" hidden><input type="checkbox" id="hfMode" checked> Higgsfield로 바로 생성</label></p></div>
@@ -1495,11 +1485,6 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
 <script>
 var LIVESEEN=new Set(),LIVEBOOT=false;
 {
-/* Higgsfield sign-in popup: hand the code back to the page that opened it */
-{const q=new URLSearchParams(location.search);if(q.get("state")&&(q.get("code")||q.get("error"))){const m={code:q.get("code")||"",state:q.get("state"),error:q.get("error_description")||q.get("error")||""};
-  let sent=false;try{if(window.opener&&window.opener!==window){window.opener.postMessage({hfOAuth:m},location.origin);sent=true}}catch(e){}
-  if(!sent){try{localStorage.setItem("makesense_hfoauth",JSON.stringify(Object.assign({t:Date.now()},m)))}catch(e){}}
-  try{history.replaceState(null,"",location.pathname)}catch(e){}try{window.close()}catch(e){}}}
 /* ================= structure taken from the sample breakdown + EDIT BIBLE ================= */
 /* each option: [id, label, english text, source] — "custom" means the person writes it */
 const OPT={
@@ -2721,8 +2706,6 @@ function hfFindUrl(p){const ok=v=>typeof v==="string"&&/^https:\/\/\S+$/i.test(v
 function hfStatus(p){const s=(typeof p==="string"?p:(hfWalk(p,(k,v)=>/^(status|state)$/i.test(k||"")&&typeof v==="string"?v:undefined)||"")).toLowerCase();
   if(/nsfw|ip_detected|fail|error|cancel|reject/.test(s))return "failed";if(/complet|success|succeed|done|finish|ready/.test(s))return "done";return "pending"}
 function hfErrText(e){const c=e&&e.code;
-  if(HF&&HF.web){if(c==="hfw_login"||c==="needs_reauth")return "Higgsfield 로그인이 필요해요. 위쪽 'AI 연결'에서 Higgsfield 로그인을 다시 눌러 주세요.";
-    if(c==="relay_unavailable")return "중계 서버에 닿지 못했어요. 'AI 연결'의 중계 주소를 확인하세요.";}
   if(c==="server_not_connected"||c==="server_not_found")return "Higgsfield가 연결돼 있지 않아요. claude.ai 설정 → 커넥터에서 Higgsfield를 추가하세요.";
   if(c==="needs_reauth")return "Higgsfield 연결이 만료됐어요. claude.ai 설정 → 커넥터에서 다시 연결하세요.";
   if(c==="selection_required")return "Higgsfield 연결이 여러 개예요. claude.ai에 뜨는 선택 창에서 하나를 고르세요.";
@@ -2734,15 +2717,13 @@ function hfErrText(e){const c=e&&e.code;
   return "Higgsfield 호출 실패 ("+(c||"알 수 없음")+")"}
 let HFRAW=null;async function hfCall(tool,input){const r=await HF.callTool(HFS,tool,input,{cache:false});HFRAW=r;return hfPay(r)}
 function drawHFState(){const el=$("hfState"),w=$("hfModeWrap");
-  if(!HF){el.textContent=WEB?"Higgsfield 연결 없음 · 'AI 연결'에서 Higgsfield에 로그인하면 바로 생성돼요":"Higgsfield 연결 없음 · 영문을 복사해 Higgsfield 웹사이트에 붙여 넣으세요";w.hidden=true}
-  else if(HF.web){w.hidden=false;el.textContent="Higgsfield 로그인됨 · 씬에서 'Higgsfield 생성'을 누르면 내 계정 크레딧으로 바로 만들어요"}
+  if(!HF){el.textContent="Higgsfield 연결 없음 · 영문을 복사해 Higgsfield 웹사이트에 붙여 넣으세요";w.hidden=true}
   else{w.hidden=false;el.textContent=HFAUTH==="needs_reauth"?"Higgsfield 연결이 만료됐어요 · claude.ai 설정 → 커넥터에서 다시 연결하세요":"Higgsfield 연결됨 · 씬에서 'Higgsfield 생성'을 누르면 내 계정 크레딧으로 바로 만들어요"}
   drawHFProd();$("estBtn").hidden=!HFON()}
 async function initHF(){
   try{const m=window.claude&&window.claude.use?await window.claude.use("mcp"):null;
     if(m){let ok=true;try{const l=await m.listTools(HFS);const sv=(l.servers||[]).find(x=>x.server===HFS);if(!sv)ok=false;else{HFAUTH=sv.authStatus||"";if(sv.authStatus!=="unknown"&&!(sv.tools||[]).length)ok=false}}catch(e){ok=!(e&&/server_not_connected|not_granted|capability_disabled|held_export/.test(e.code||""))}
       HF=ok?m:null}}catch(e){HF=null}
-  if(!HF&&WEB){hfwLoad();hfwDraw();if(HFW.relay&&HFW.tok)HF=HFWEB}
   try{const v=localStorage.getItem(HFK);if(v)$("hfMode").checked=v==="on"}catch(e){}
   drawHFState();drawScenes(openSet());QUIET=true;update();QUIET=false;
   S.forEach(s=>{if(s.hf&&s.hf.status==="pending"&&s.hf.job)hfPoll(s)})}
@@ -2753,8 +2734,7 @@ async function hfUpload(blob,name){const type=blob.type||"image/jpeg";
   const p=await hfCall("media_upload",{filename:name||"image.jpg",content_type:type});HFLOG.upload=p;
   const url=hfWalk(p,(k,v)=>typeof v==="string"&&/^https:\/\//.test(v)&&/upload/i.test(k||"")?v:undefined)||hfWalk(p,(k,v)=>typeof v==="string"&&/^https:\/\//.test(v)?v:undefined);
   const id=hfFindId(p,/media_?id/i);if(!url||!id)throw {code:"hf_shape",message:"업로드 주소를 받지 못했어요"};
-  const uh=p&&typeof p==="object"&&[p.upload_headers,p.uploadHeaders,p.data&&p.data.upload_headers].find(v=>v&&typeof v==="object")||null;
-  let put;try{put=HF.web?await fetch(HFW.relay+"/upload?url="+encodeURIComponent(url),{method:"PUT",body:blob,headers:Object.assign({"Content-Type":type},uh?{"X-Upload-Headers":JSON.stringify(uh)}:{})}):await fetch(url,{method:"PUT",body:blob,headers:{"Content-Type":type}})}catch(e){throw {code:"upload_blocked"}}
+  let put;try{put=await fetch(url,{method:"PUT",body:blob,headers:{"Content-Type":type}})}catch(e){throw {code:"upload_blocked"}}
   if(!put.ok)throw {code:"upload_blocked",message:"HTTP "+put.status};
   await hfCall("media_confirm",{media_id:id,type:"image"});return id}
 async function hfImport(url){const p=await hfCall("media_import_url",{url,type:"image"});HFLOG.import=p;const id=hfFindId(p,/media_?id/i);if(!id)throw {code:"hf_shape",message:"미디어 ID를 받지 못했어요"};return id}
@@ -2817,9 +2797,7 @@ async function hfKeepStill(s,url){s.st="";
   if(blk){try{const bin=atob(blk.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const b=new Blob([u],{type:blk.mimeType||"image/png"});
     if(ASSETS){try{const a=await ASSETS.upload(b);s.still={id:a.id,url:a.url,hf:s.hf.job};s.rev++;return}catch(e){}}
     s.still={url:URL.createObjectURL(b),local:true,hf:s.hf.job};s.rev++;return}catch(e){}}
-  try{const r=await fetch(HF&&HF.web?HFW.relay+"/file?url="+encodeURIComponent(url):url);const b=await r.blob();
-    if(r.ok&&/^image\//.test(b.type||"")){if(ASSETS){try{const a=await ASSETS.upload(b);s.still={id:a.id,url:a.url,hf:s.hf.job};s.rev++;return}catch(e){}}
-      if(HF&&HF.web){s.still={url:URL.createObjectURL(b),local:true,hf:s.hf.job};s.rev++;return}}}catch(e){}
+  try{const b=await (await fetch(url)).blob();if(ASSETS){const a=await ASSETS.upload(b);s.still={id:a.id,url:a.url,hf:s.hf.job};s.rev++;return}}catch(e){}
   s.hf.noPreview=true}
 function hfResHTML(s,msg){const h=s.hf;if(!HFON()&&!h)return "";let t="";
   if(h&&h.status==="pending")t='<span class="hfst run">⏳ '+esc(msg||"생성 중…")+'</span> <button type="button" class="ghost sm" data-op="hfpoll">상태 다시 확인</button>';
@@ -2830,89 +2808,6 @@ function hfResHTML(s,msg){const h=s.hf;if(!HFON()&&!h)return "";let t="";
   const log=HFLOG[s.id]!==undefined?'<details class="hflog"><summary>응답 보기 (테스트용)</summary><pre>'+esc(JSON.stringify(HFLOG[s.id],null,1).slice(0,2000))+'</pre></details>':'';
   return t+log}
 function updHF(s,msg){const el=$("hr"+s.id);if(el)el.innerHTML=hfResHTML(s,msg)}
-
-/* ================= Higgsfield on the website: own sign-in + relay Worker ================= */
-/* The site has no server. Higgsfield's MCP server refuses calls from other websites, so a small
-   Cloudflare Worker (worker/higgsfield-relay.js) passes the calls through without keeping anything.
-   Put your Worker address in HF_RELAY_DEFAULT so visitors only have to sign in. */
-const HF_RELAY_DEFAULT="";
-const HF_MCP="https://mcp.higgsfield.ai/mcp",HF_AUTHZ="https://mcp.higgsfield.ai/oauth2/authorize",HF_SCOPE="openid email offline_access";
-const HFW={K:"makesense_hfweb",relay:"",client:null,tok:null,remember:false,pk:null,sid:"",pv:"",rid:0,ready:false};
-const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-function hfwLoad(){try{const o=JSON.parse(localStorage.getItem(HFW.K)||"null");if(o){HFW.relay=o.relay||"";HFW.client=o.client||null;HFW.remember=!!o.remember;if(o.tok)HFW.tok=o.tok}}catch(e){}
-  try{const t=JSON.parse(sessionStorage.getItem(HFW.K+"_t")||"null");if(t&&!HFW.tok)HFW.tok=t}catch(e){}
-  if(!HFW.relay)HFW.relay=HF_RELAY_DEFAULT}
-function hfwSave(){const o={relay:HFW.relay,client:HFW.client,remember:HFW.remember};if(HFW.remember&&HFW.tok)o.tok=HFW.tok;
-  try{localStorage.setItem(HFW.K,JSON.stringify(o))}catch(e){}
-  try{if(!HFW.remember&&HFW.tok)sessionStorage.setItem(HFW.K+"_t",JSON.stringify(HFW.tok));else sessionStorage.removeItem(HFW.K+"_t")}catch(e){}}
-function hfwRelayIn(){const v=String($("hfw_relay").value||"").trim().replace(/\/+$/,"");return /^https:\/\/[^\s/]+$/i.test(v)?v:""}
-const hfwMsg=t=>{$("hfw_msg").textContent=t};
-function hfwDraw(){const r=$("hfw_relay");if(!r)return;if(document.activeElement!==r)r.value=HFW.relay;$("hfw_remember").checked=HFW.remember;
-  const on=!!(HFW.relay&&HFW.tok);$("hfwSum").textContent=on?"로그인됨":HFW.relay?"로그인 필요":"중계 주소 필요";$("hfw_out").hidden=!HFW.tok;$("hfw_login").textContent=HFW.tok?"다시 로그인":"Higgsfield 로그인"}
-async function hfwPost(path,body,form){let r;
-  try{r=await fetch(HFW.relay+path,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?new URLSearchParams(body).toString():JSON.stringify(body)})}catch(e){throw {code:"relay_unavailable"}}
-  let j=null;try{j=await r.json()}catch(e){}return [r,j||{}]}
-async function hfwLogin(){const relay=hfwRelayIn();if(!relay){hfwMsg("중계 주소(https://…workers.dev)를 먼저 넣어 주세요. 만드는 법은 저장소의 worker/README.md에 있어요.");return}
-  HFW.relay=relay;HFW.remember=$("hfw_remember").checked;hfwSave();
-  const w=window.open("about:blank","hfauth","width=520,height=720");hfwMsg("Higgsfield 로그인 창을 여는 중…");
-  try{const redirect=location.origin+location.pathname;
-    if(!HFW.client||HFW.client.redirect!==redirect||HFW.client.relay!==relay){
-      const [r,j]=await hfwPost("/oauth/register",{client_name:"Make sense",redirect_uris:[redirect],grant_types:["authorization_code","refresh_token"],response_types:["code"],token_endpoint_auth_method:"none",scope:HF_SCOPE});
-      if(!r.ok||!j.client_id)throw {code:"register",message:j.error_description||j.error||("HTTP "+r.status)};
-      HFW.client={id:j.client_id,redirect,relay};hfwSave()}
-    const ver=b64u(rnd(32)),ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ver))),st=b64u(rnd(16));
-    HFW.pk={ver,st};
-    const u=HF_AUTHZ+"?"+new URLSearchParams({response_type:"code",client_id:HFW.client.id,redirect_uri:HFW.client.redirect,scope:HF_SCOPE,state:st,code_challenge:ch,code_challenge_method:"S256",resource:HF_MCP});
-    if(!w||w.closed){hfwMsg("팝업이 막혔어요. 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.");return}
-    w.location.href=u;hfwMsg("열린 창에서 Higgsfield에 로그인하세요. 끝나면 창이 저절로 닫혀요.")}
-  catch(e){try{w&&w.close()}catch(e2){}hfwMsg(e&&e.code==="relay_unavailable"?"중계 서버에 닿지 못했어요. 주소가 맞는지, Worker의 ALLOWED_ORIGINS에 이 사이트가 들어 있는지 확인하세요.":"로그인 준비에 실패했어요 ("+String(e&&e.message||e&&e.code||e).slice(0,160)+")")}}
-async function hfwCode(m){if(!m||!HFW.pk||m.state!==HFW.pk.st)return;const pk=HFW.pk;HFW.pk=null;
-  if(m.error||!m.code){hfwMsg("로그인이 취소됐거나 거절됐어요"+(m.error?" ("+String(m.error).slice(0,160)+")":"")+".");return}
-  hfwMsg("로그인 마무리 중…");
-  try{const [r,j]=await hfwPost("/oauth/token",{grant_type:"authorization_code",code:m.code,redirect_uri:HFW.client.redirect,client_id:HFW.client.id,code_verifier:pk.ver,resource:HF_MCP},true);
-    if(!r.ok||!j.access_token)throw {message:j.error_description||j.error||("HTTP "+r.status)};
-    HFW.tok={a:j.access_token,r:j.refresh_token||"",exp:Date.now()+(+j.expires_in||3600)*1000};HFW.sid="";HFW.ready=false;hfwSave();
-    await hfwInit();HF=HFWEB;HFAUTH="";hfwDraw();drawHFState();drawScenes(openSet());update();hfwMsg("Higgsfield에 로그인됐어요. 씬의 'Higgsfield 생성'을 눌러 보세요.")}
-  catch(e){hfwMsg("로그인을 마치지 못했어요 ("+String(e&&e.message||e&&e.code||e).slice(0,160)+")")}}
-addEventListener("message",e=>{if(e.origin===location.origin&&e.data&&e.data.hfOAuth)hfwCode(e.data.hfOAuth)});
-addEventListener("storage",e=>{if(e.key!=="makesense_hfoauth"||!e.newValue)return;try{localStorage.removeItem("makesense_hfoauth")}catch(x){}try{hfwCode(JSON.parse(e.newValue))}catch(x){}});
-function hfwLogout(){HFW.tok=null;HFW.sid="";HFW.ready=false;hfwSave();if(HF&&HF.web)HF=null;hfwDraw();drawHFState();drawScenes(openSet());update();hfwMsg("로그아웃했어요.")}
-async function hfwToken(force){if(!HFW.tok)throw {code:"hfw_login"};if(!force&&HFW.tok.exp>Date.now()+60000)return HFW.tok.a;
-  if(!HFW.tok.r){HFW.tok=null;hfwSave();hfwDraw();throw {code:"needs_reauth"}}
-  const [r,j]=await hfwPost("/oauth/token",{grant_type:"refresh_token",refresh_token:HFW.tok.r,client_id:HFW.client&&HFW.client.id||""},true);
-  if(!r.ok||!j.access_token){HFW.tok=null;hfwSave();hfwDraw();throw {code:"needs_reauth"}}
-  HFW.tok={a:j.access_token,r:j.refresh_token||HFW.tok.r,exp:Date.now()+(+j.expires_in||3600)*1000};hfwSave();return HFW.tok.a}
-function hfwSSE(t,id){let last=null;for(const ev of String(t).split(/\r?\n\r?\n/)){const d=ev.split(/\r?\n/).filter(l=>/^data:/.test(l)).map(l=>l.replace(/^data: ?/,"")).join("\n");
-    if(!d)continue;try{const o=JSON.parse(d);if(o&&o.id===id)return o;last=o}catch(e){}}return last}
-async function hfwRpc(method,params,notify){const tk=await hfwToken();
-  const h={"Content-Type":"application/json","Accept":"application/json, text/event-stream","Authorization":"Bearer "+tk};
-  if(HFW.sid)h["Mcp-Session-Id"]=HFW.sid;if(HFW.pv)h["Mcp-Protocol-Version"]=HFW.pv;
-  const id=notify?undefined:++HFW.rid,body=notify?{jsonrpc:"2.0",method,params}:{jsonrpc:"2.0",id,method,params};
-  let r;try{r=await fetch(HFW.relay+"/mcp",{method:"POST",headers:h,body:JSON.stringify(body)})}catch(e){throw {code:"relay_unavailable"}}
-  const sid=r.headers.get("Mcp-Session-Id");if(sid)HFW.sid=sid;
-  if(r.status===401)throw {code:"hfw_401"};if(r.status===404&&HFW.sid)throw {code:"hfw_session"};
-  if(notify)return null;
-  const t=await r.text();let m=null;
-  if(/event-stream/i.test(r.headers.get("Content-Type")||""))m=hfwSSE(t,id);else{try{m=JSON.parse(t)}catch(e){}}
-  if(!r.ok&&!(m&&m.error))throw {code:r.status>=500?"server_unavailable":"tool_error",message:"HTTP "+r.status+" "+t.slice(0,200)};
-  if(!m)throw {code:"server_unavailable"};if(m.error)throw {code:"tool_error",message:m.error.message||JSON.stringify(m.error)};return m.result}
-async function hfwInit(){HFW.sid="";HFW.pv="";HFW.ready=false;
-  const r=await hfwRpc("initialize",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"makesense",version:"13.4"}});
-  HFW.pv=r&&r.protocolVersion||"2025-06-18";await hfwRpc("notifications/initialized",{},true);HFW.ready=true}
-async function hfwCall(method,params){for(let i=0;;i++){
-    try{if(!HFW.ready)await hfwInit();return await hfwRpc(method,params)}
-    catch(e){if(i>=2)throw e;if(e&&e.code==="hfw_401"){await hfwToken(true);HFW.ready=false;continue}if(e&&e.code==="hfw_session"){HFW.ready=false;continue}throw e}}}
-const HFWEB={web:true,async callTool(server,tool,input){const res=await hfwCall("tools/call",{name:tool,arguments:input||{}});
-  const content=res&&Array.isArray(res.content)?res.content:[];
-  if(res&&res.isError)throw {code:"tool_error",message:content.map(c=>c&&c.text||"").join(" ")};
-  let payload=res&&res.structuredContent;
-  if(payload===undefined){const tx=content.filter(c=>c&&c.type==="text").map(c=>c.text).join("\n");try{payload=JSON.parse(tx)}catch(e){payload=tx}}
-  return {payload,content}}};
-$("hfw_login").addEventListener("click",hfwLogin);
-$("hfw_out").addEventListener("click",hfwLogout);
-$("hfw_remember").addEventListener("change",e=>{HFW.remember=e.target.checked;hfwSave()});
-$("hfw_relay").addEventListener("change",()=>{const v=hfwRelayIn();if(v!==HFW.relay){HFW.relay=v;HFW.sid="";HFW.ready=false;hfwSave();hfwDraw()}});
 
 /* ================= 다음 할 일 ================= */
 function todo(){
