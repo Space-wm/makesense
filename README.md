@@ -62,6 +62,14 @@ Make sense does not ship with an AI of its own. You bring yours. Open **"AI 연�
 
 | You have | How |
 |---|---|
+| A Higgsfield account (website) | Open **"AI 연결"**, enter the relay address and press **"Higgsfield 로그인"**. Sign in with your own Higgsfield account. Each scene then gets a **"Higgsfield 생성"** button that generates with your own credits, with every model Make sense lists. |
+| Claude with the Higgsfield connector | Open the Claude artifact version. Each scene gets a **"Higgsfield 생성"** button that generates with your own credits. |
+| A terminal | Press **"Higgsfield CLI 복사" (Copy for Higgsfield CLI)**. Paste the commands after a one-time setup: `npm install -g @higgsfield/cli`, then `higgsfield auth login`. |
+| None of these | Copy each prompt and paste it into the Higgsfield website. |
+
+Why a relay: Higgsfield's MCP server does not accept requests from other websites, and Make sense has no server. A tiny Cloudflare Worker in [`worker/`](worker/README.md) passes the requests through and keeps nothing. Deploy it once (free plan) and put its address in **"AI 연결"**, or in `HF_RELAY_DEFAULT` in `index.html` so visitors only sign in.
+
+---|---|
 | Claude with the Higgsfield connector | Open the Claude artifact version. Each scene gets a **"Higgsfield 생성"** button that generates with your own credits. |
 | A terminal | Press **"Higgsfield CLI 복사" (Copy for Higgsfield CLI)**. Paste the commands after a one-time setup: `npm install -g @higgsfield/cli`, then `higgsfield auth login`. |
 | Neither | Copy each prompt and paste it into the Higgsfield website. |
@@ -82,7 +90,8 @@ Why there is no "generate" button on this website: Higgsfield's API only accepts
 
 - **No server, no account, no tracking.** The site is static files on GitHub Pages. There are no analytics or ads and no third-party scripts. Fonts are served from this site, so your visit is not reported to Google.
 - **Your API key stays in your browser.** The browser sends it straight to the AI company you chose, and never to this site. It is saved only if you tick **"이 브라우저에 키 기억" (Remember key)**. Untick it on shared computers.
-- **Locked-down page.** A Content Security Policy allows only this page's own script, identified by its hash. It lets the page talk only to `api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com` and `openrouter.ai`, and allows images and video only from this site or from files you add yourself.
+- **Locked-down page.** A Content Security Policy allows only this page's own script, identified by its hash. It lets the page talk only to `api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `openrouter.ai` and a Higgsfield relay on `*.workers.dev`, and allows images and video only from this site or from files you add yourself.
+- **Higgsfield sign-in stays in your browser.** The relay passes your sign-in token to Higgsfield and stores nothing. The token is kept only if you tick **"이 브라우저에 로그인 기억"**; otherwise it lasts until you close the tab.
 - **Your costs are your own.** AI and Higgsfield usage is billed to your own accounts.
 
 ---
@@ -99,6 +108,7 @@ Build and release (from the `dev` branch):
 ```bash
 node tests/run.js            # full regression suite (Playwright + Chromium)
 python3 tools/build_web.py   # builds site/: bundled fonts, CSP with the script hash
+python3 tools/csp_hash.py index.html   # on main: recompute the CSP hash after editing the <script>
 # copy site/ to the main branch and push; GitHub Pages updates in 1-2 minutes
 ```
 

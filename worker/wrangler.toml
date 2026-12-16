@@ -1,0 +1,7 @@
+name = "makesense-higgsfield"
+main = "higgsfield-relay.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites that may use this relay. Add http://localhost:8080 while testing locally.
+ALLOWED_ORIGINS = "https://space-wm.github.io"
