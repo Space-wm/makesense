@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rTQYm+1XE5hM9p11bQBLcNDLAFnXCfz9UxNJ7u1QLNA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4SNqAnSumt1CHKweTwlKrV/DDW6sdYEKax7zwn+5Wi0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1303,6 +1303,15 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
 .sidenav .rail b[data-need]::after{content:none!important}
 .sidenav .rail b[data-need],.step header h2[data-opt]{color:var(--mute)}
 .step:not(.isnext)>header p:not(.fsum){display:none}
+
+/* v13.6 delete buttons live outside <summary>; shown only on open/hover/focus; destructive menu items at the bottom */
+details.sc,details.chcard{position:relative}
+details.sc>summary,details.chcard>summary{padding-right:84px}
+details.sc>.cdelx,details.chcard>.cdelx{position:absolute;top:4px;right:12px;margin:0;color:var(--bad)!important}
+details.sc:not([open]):not(:hover):not(:focus-within)>.cdelx,details.chcard:not([open]):not(:hover):not(:focus-within)>.cdelx{opacity:0}
+@media (hover:none){details.sc:not([open])>.cdelx,details.chcard:not([open])>.cdelx{display:none}}
+.topbar details.pjmore .pjpanel>.row.pjdanger{border-top:1px solid var(--line)!important;margin-top:4px!important;padding-top:8px!important}
+.topbar details.pjmore .pjpanel #pj_del{color:var(--bad)!important}
 </style>
 </head>
 <body>
@@ -1312,7 +1321,7 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
 <div class="proj" id="proj">
     <label>프로젝트<select id="pj_sel"></select></label>
     <label>이름<input id="pj_name" placeholder="예: 신제품 런칭 1차"></label>
-    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="pjpanel"><div class="row"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div><div class="row tbmore"><button type="button" class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div></div></details>
+    <div class="row"><button class="sm" id="pj_save">저장</button></div><details class="pjmore"><summary>더보기</summary><div class="pjpanel"><div class="row"><button class="ghost sm" id="archOpen">아카이브</button></div><div class="row lfrow"><button type="button" class="ghost sm" id="lfSave" title="프로젝트와 사진을 내 컴퓨터 폴더(또는 .zip)에 저장">내 폴더에 저장</button><button type="button" class="ghost sm" id="lfOpen" title="내 컴퓨터에 저장한 프로젝트 열기">폴더에서 열기</button><input type="file" id="lfZip" accept=".zip,application/zip" hidden></div><div class="row tbmore"><button type="button" class="ghost sm" data-pitch>제안서</button><label class="srcsw"><input type="checkbox" id="f_src"> 근거 보기</label><span class="tipq" tabindex="0" role="note" aria-describedby="tipSrc">?<span class="tipb" id="tipSrc" role="tooltip">각 설정 옆에 출처 꼬리표를 보여 줘요. 예: EDIT BIBLE 1-5항, 샘플 클립 02. 실제 작업에서 검증된 규칙인지 확인할 때 켜세요. 프롬프트 내용은 바뀌지 않아요.</span></span></div><div class="row pjdanger"><button class="ghost sm" id="pj_new">초기화</button><button class="ghost sm" id="pj_del">삭제</button></div></div></details>
     <span class="note" id="pj_msg">저장소 연결 중…</span>
   </div>
 <div class="tb-sp"></div>
@@ -1862,7 +1871,7 @@ function sceneHTML(s,open){
   const ko='<label class="full">'+L1(vid?(s.split?"움직임 (0–"+s.split+"초)":"움직임 (한글)"):s.kind==="edit"?"바꿀 점 (한글)":"장면 (한글)")+'<textarea data-f="ko" rows="3" placeholder="'+(vid?"예: 바람에 풀이 갈라지며 병이 드러난다":s.kind==="edit"?"예: 캡에 초점을 둔 익스트림 매크로로":"예: 이끼 둔덕 위의 병, 왼쪽에 블랙커런트")+'">'+esc(s.ko)+'</textarea></label>'+(vid&&s.split?'<label class="full">'+L1("움직임 ("+s.split+"–"+s.gen+"초)")+'<textarea data-f="ko2" rows="2">'+esc(s.ko2)+'</textarea></label>':'');
   const still=!vid?'<div class="stillbox">'+(s.still?'<img src="'+esc(s.still.url)+'" alt="'+num(s)+' 스틸">':'<span class="note">통과한 스틸을 올리면 영상 생성과 연결표에 쓰여요</span>')+'<label class="up">사진 넣기<input type="file" accept="image/*" data-still="'+s.id+'"></label></div>':'';
   const tk=takeStrip(s);
-  return '<details class="sc'+(s.st==="ok"?" ok":s.st==="ng"?" ng":"")+'" data-id="'+s.id+'"'+(open?' open':'')+'><summary><span class="kd kd-'+s.kind+'">'+(vid?"영상":s.kind==="edit"?"수정":"이미지")+'</span><h3>'+num(s)+'</h3>'+(isKey(s)?'<span class="tag key">★ 기준 컷 · img1</span>':'')+'<span class="meta" id="m'+s.id+'"></span><span class="warnbox" id="w'+s.id+'"></span><button type="button" class="ghost sm cdelx" data-op="del" aria-label="'+num(s)+' 씬 삭제">삭제</button></summary><div class="scb">'+
+  return '<details class="sc'+(s.st==="ok"?" ok":s.st==="ng"?" ng":"")+'" data-id="'+s.id+'"'+(open?' open':'')+'><summary><span class="kd kd-'+s.kind+'">'+(vid?"영상":s.kind==="edit"?"수정":"이미지")+'</span><h3>'+num(s)+'</h3>'+(isKey(s)?'<span class="tag key">★ 기준 컷 · img1</span>':'')+'<span class="meta" id="m'+s.id+'"></span><span class="warnbox" id="w'+s.id+'"></span></summary><button type="button" class="ghost sm cdelx" data-op="del" aria-label="'+num(s)+' 씬 삭제">삭제</button><div class="scb">'+
   '<div class="sel">'+f+'</div>'+(s.kind==="img"?lensViz(s):'')+ko+
   '<div class="row" style="margin:8px 0"><button class="sm" data-op="gen">영문 생성</button>'+(HFON()?'<button class="sm hfbtn" data-op="hfgen"'+(s.hf&&s.hf.status==="pending"?' disabled':'')+'>Higgsfield 생성</button>':'')+'<button class="ghost sm" data-copy="'+s.id+'">복사</button><details class="mmenu"><summary aria-label="'+num(s)+' 더보기">⋯ 더보기</summary><div class="menu" role="group"><button type="button" data-op="brief">요청문 복사 <small>ChatGPT 등 다른 AI용</small></button><button type="button" data-op="paste" aria-expanded="'+PX.has(s.id)+'" aria-controls="px'+s.id+'">결과 붙여넣고 검사</button><hr><button type="button" data-op="up">위로</button><button type="button" data-op="down">아래로</button><button type="button" data-op="dup">복제</button>'+(vid?'<button type="button" data-op="take">같은 스틸로 테이크 추가</button>':'')+(s.kind==="img"&&!isKey(s)?'<button type="button" data-op="key">기준 컷으로</button>':'')+'</div></details><span class="note" id="n'+s.id+'">'+esc(NOTES[s.id]||"")+'</span></div>'+
   '<div class="pxbox" id="px'+s.id+'"'+(PX.has(s.id)?'':' hidden')+'><label class="full">'+L1("다른 AI가 쓴 영문 붙여넣기","고정 문장 검사 후 아래 영문 프롬프트에 들어감")+'<textarea data-px rows="4" placeholder="ChatGPT 등에서 받은 결과를 붙여 넣으세요"></textarea></label><div class="row" style="margin-top:6px"><button class="sm" data-op="pasteok">검사하고 넣기</button><button class="ghost sm" data-op="paste">닫기</button></div></div>'+
@@ -2520,7 +2529,7 @@ document.body.addEventListener("click",e=>{const b=e.target.closest("button[data
 /* ================= character sheet ================= */
 function drawChars(){
   $("ch_on").checked=CH.on;$("chWrap").hidden=!CH.on;
-  $("chars").innerHTML=CH.list.map(c=>{const u=c.sheet?safeUrl(c.sheet.url):"";const w=sheetWarn(c);return '<details class="chcard" data-cid="'+c.id+'"'+(CHOPEN.has(c.id)?' open':'')+'><summary>'+(u?'<img src="'+esc(u)+'" alt="">':'<span class="cth">시트</span>')+'<b id="chn'+c.id+'">'+esc(c.name||"이름 없음")+'</b><span class="note">'+esc(ce(c.engine)[1])+' · 구성 '+partsOf(c).length+'개 · '+(c.sheet?"시트 있음":"시트 없음")+'</span>'+(w.length?'<span class="warn">'+w.length+'</span>':'')+'<button type="button" class="ghost sm cdelx" data-cdel="'+c.id+'" aria-label="'+esc(c.name||"이 캐릭터")+' 삭제">삭제</button></summary><div class="grid2"><div class="form">'+
+  $("chars").innerHTML=CH.list.map(c=>{const u=c.sheet?safeUrl(c.sheet.url):"";const w=sheetWarn(c);return '<details class="chcard" data-cid="'+c.id+'"'+(CHOPEN.has(c.id)?' open':'')+'><summary>'+(u?'<img src="'+esc(u)+'" alt="">':'<span class="cth">시트</span>')+'<b id="chn'+c.id+'">'+esc(c.name||"이름 없음")+'</b><span class="note">'+esc(ce(c.engine)[1])+' · 구성 '+partsOf(c).length+'개 · '+(c.sheet?"시트 있음":"시트 없음")+'</span>'+(w.length?'<span class="warn">'+w.length+'</span>':'')+'</summary><button type="button" class="ghost sm cdelx" data-cdel="'+c.id+'" aria-label="'+esc(c.name||"이 캐릭터")+' 삭제">삭제</button><div class="grid2"><div class="form">'+
   '<label>이름 (프롬프트에 쓰임)<input data-c="name" value="'+esc(c.name)+'" placeholder="예: Model A"></label>'+
   '<div><span class="lt" style="font-size:12.5px">사진으로 채우기</span><br><label class="up" style="margin-top:4px">인물 사진 고르기<input type="file" accept="image/*" data-cphoto="'+c.id+'"></label></div>'+
   '<label class="full">시트 만들 엔진<select data-c="engine">'+CE.map(e=>'<option value="'+e[0]+'"'+(e[0]===c.engine?' selected':'')+'>'+esc(e[1]+(e[7]?" · ★ "+e[7]:""))+'</option>').join("")+'</select></label>'+
