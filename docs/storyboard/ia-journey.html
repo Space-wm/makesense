@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스토리보드 웹사이트 IA·저니맵</title>
+<meta name="claude:search" content="스케치 콘티 스토리보드 웹사이트의 정보 구조(IA)와 사용자 저니맵 기획 문서. 사이트맵 트리, 컷 데이터 구조, 7단계 여정의 행동·감정 곡선·불편·기회, MVP 범위를 연필 스케치 느낌의 종이 화면에 정리했다. 사이트맵, 유저 플로우, UX 기획서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#16161a);--ink:light-dark(#1d1d1f,#ecebe6);--mute:light-dark(#5d5b55,#a9a7a0);--line:light-dark(#2a2a2a,#d8d6cf);--soft:light-dark(#efede5,#222227);--red:light-dark(#d6262b,#ff5a5f);--blk:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:8px}
+h3{font-size:18px;font-weight:700}
+.hand{font-family:Gaegu,cursive;font-weight:700}
+p{max-width:70ch}
+.lede{color:var(--mute);font-size:17px}
+header{background:var(--blk);color:#f4f2ea}
+header .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;padding-top:44px;padding-bottom:44px;align-items:center}
+header .tag{font-family:Gaegu,cursive;color:#ff5a5f;font-size:24px;margin-bottom:6px}
+header p{color:#cfccc2}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sum span{border:1.5px solid #f4f2ea;border-radius:999px;padding:4px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 12px;text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+section{padding:56px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fr{background:#fbfaf6;border:2px solid #f4f2ea;border-radius:4px;overflow:hidden;color:#1d1d1f}
+.fr .top{background:var(--blk);color:#ff5a5f;font-family:Gaegu,cursive;font-size:17px;padding:4px 8px;line-height:1.2}
+.fr svg{display:block;width:100%;height:auto}
+.fr .cap{font-size:12px;padding:4px 8px;border-top:1.5px solid #1d1d1f}
+.def{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{border:2px solid var(--line);border-radius:6px;padding:18px;background:var(--bg);box-shadow:4px 4px 0 var(--line)}
+.card b{color:var(--red)}
+.ia{margin-top:24px}
+.ia svg{width:100%;height:auto;min-width:860px;color:var(--ink)}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pages .card h3{margin-bottom:6px}
+.pages ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.no{font-family:Gaegu,cursive;font-size:22px;color:var(--red);margin-right:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1.5px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+.jm{margin-top:24px}
+.jm table{min-width:1080px}
+.jm th:first-child{width:110px}
+.jm thead th{background:var(--blk);color:#f4f2ea}
+.jm thead th small{display:block;font-weight:400;color:#ff8a8d}
+.pain{color:var(--red)}
+.emo svg{width:100%;height:auto;min-width:1080px;color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.flow div{border:2px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:700;font-size:15px}
+.flow i{font-style:normal;color:var(--red);font-weight:900}
+.mvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.mvp .card h3{margin-bottom:8px}
+.mvp ul{margin:0;padding-left:18px}
+.mvp .now{background:var(--blk);color:#f4f2ea;border-color:var(--blk)}
+.mvp .now h3{color:#ff5a5f}
+.q li{margin-bottom:8px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:860px){header .w,.def,.pages,.mvp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.fr{transition:transform .2s}.fr:hover{transform:rotate(-1deg)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="w">
+  <div>
+   <div class="tag">기획 v0.1 · 디자인 전 단계</div>
+   <h1>브리프 한 장이 스케치 콘티 보드가 되는 웹사이트</h1>
+   <p>영상 기획자가 브리프를 넣으면 컷이 나뉘고, 컷마다 연필 스케치 이미지가 그려지고, 회사 스토리보드 양식(A4 가로·4컷·1:1)으로 바로 내보내집니다. 이 문서는 그 사이트의 정보 구조(IA)와 사용자 저니맵입니다.</p>
+   <div class="sum"><span>메뉴 5개</span><span>작업 단계 6개</span><span>여정 7단계</span><span>MVP 기능 8개</span></div>
+  </div>
+  <div class="frames" aria-label="스케치 콘티 예시 4컷">
+   <!-- frames rendered by script -->
+  </div>
+ </div>
+</header>
+
+<nav aria-label="문서 목차"><div class="w">
+ <a href="#concept">1. 개념 정의</a><a href="#ia">2. IA 사이트맵</a><a href="#pages">3. 화면별 구성</a><a href="#model">4. 컷 데이터 구조</a><a href="#journey">5. 저니맵</a><a href="#mvp">6. 범위·다음 단계</a>
+</div></nav>
+
+<main>
+<section id="concept"><div class="w">
+ <h2>1. 개념 정의 — 무엇을 만드는가</h2>
+ <p class="lede"><b>IA(정보 구조)</b>는 사이트에 어떤 화면이 있고 어떻게 묶이고 이어지는지 정한 지도이고, <b>저니맵</b>은 한 사용자가 목표를 이루기까지 거치는 단계마다 무엇을 하고 느끼고 어디서 막히는지 시간 순으로 그린 표입니다. IA가 "집의 평면도"라면 저니맵은 "그 집에서 하루를 사는 동선"입니다.</p>
+ <div class="def">
+  <div class="card"><h3>서비스 정의</h3><p>컷 단위로 <b>훅 카피 · 장면 · 대사 · 스케치</b>를 한 화면에서 쓰고 그리는 웹 스토리보드 도구.</p></div>
+  <div class="card"><h3>왜 스케치인가</h3><p>실사 이미지는 "이게 최종 결과물이냐"는 오해를 부르고 수정 비용이 큽니다. 스케치는 <b>구도와 동선</b>에만 집중하게 하고, 컨펌이 빠릅니다.</p></div>
+  <div class="card"><h3>주 사용자</h3><p>커머스 브랜드의 <b>숏폼 광고 기획자·PD</b>. 클라이언트·촬영팀과 콘티를 주고받고 컨펌받는 사람.</p></div>
+ </div>
+</div></section>
+
+<section id="ia"><div class="w">
+ <h2>2. IA 사이트맵 — 메뉴 5개, 작업은 한 프로젝트 안에서</h2>
+ <p class="lede">핵심 작업은 모두 <b>프로젝트 워크스페이스</b> 하나 안에서 ①→⑥ 순서로 흐릅니다. 바깥 메뉴는 진입·관리용으로만 둡니다.</p>
+ <figure class="ia scroll">
+  <svg viewBox="0 0 1200 560" role="img" aria-label="사이트맵: 홈에서 프로젝트 목록, 프로젝트 워크스페이스로 들어가고, 워크스페이스는 브리프부터 내보내기까지 6단계로 이어진다">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+   <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <rect x="510" y="14" width="180" height="52" rx="6"/>
+    <path d="M600 66V96M130 96H1070M130 96V120M370 96V120M600 96V120M830 96V120M1070 96V120"/>
+    <rect x="40" y="120" width="180" height="52" rx="6"/>
+    <rect x="280" y="120" width="180" height="52" rx="6"/>
+    <rect x="500" y="120" width="200" height="52" rx="6" stroke="var(--red)" stroke-width="3"/>
+    <rect x="740" y="120" width="180" height="52" rx="6"/>
+    <rect x="980" y="120" width="180" height="52" rx="6"/>
+    <path d="M600 172V214" marker-end="url(#ar)"/>
+    <rect x="30" y="220" width="1140" height="200" rx="10" stroke-dasharray="7 6"/>
+   </g>
+   <g fill="currentColor" font-size="16" text-anchor="middle" font-weight="700" font-family="Noto Sans KR,sans-serif">
+    <text x="600" y="46">홈 (랜딩)</text>
+    <text x="130" y="152">프로젝트 목록</text>
+    <text x="370" y="152">스케치 스타일</text>
+    <text x="600" y="152" fill="var(--red)">프로젝트 워크스페이스</text>
+    <text x="830" y="152">공유 보기 (뷰어)</text>
+    <text x="1070" y="152">설정</text>
+   </g>
+   <g fill="currentColor" font-size="12" text-anchor="middle" font-family="Noto Sans KR,sans-serif" opacity=".75">
+    <text x="130" y="192">새로 만들기 · 복제 · 검색</text>
+    <text x="370" y="192">스타일 프리셋 · 인물 시트</text>
+    <text x="830" y="192">링크로 열람 · 코멘트</text>
+    <text x="1070" y="192">AI 연결 · 저장 위치</text>
+   </g>
+   <g id="steps"></g>
+   <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5">
+    <path d="M850 298V176" marker-end="url(#ar)"/>
+    <path d="M370 172C370 205 330 220 330 236" marker-end="url(#ar)"/>
+   </g>
+   <g fill="currentColor" font-size="12" font-family="Noto Sans KR,sans-serif" opacity=".75">
+    <text x="858" y="250">링크 공유</text>
+    <text x="250" y="212">스타일 적용</text>
+   </g>
+   <g fill="currentColor" font-size="13" font-family="Noto Sans KR,sans-serif">
+    <text x="50" y="460" font-weight="700">공통 영역</text>
+    <text x="50" y="484">상단: 프로젝트명 · 저장 상태 · 단계 탭 ①~⑥ · 공유 버튼</text>
+    <text x="50" y="508">우측 패널: 선택한 컷 상세 (모든 단계에서 열림)</text>
+    <text x="50" y="532">단축키: ← → 컷 이동 · R 스케치 다시 그리기 · ⌘Z 되돌리기</text>
+   </g>
+  </svg>
+  <figcaption>빨간 테두리가 핵심 화면입니다. 점선 박스 안 6단계가 워크스페이스 내부 탭이며, 공유 보기는 ⑤에서 만든 링크로만 들어옵니다.</figcaption>
+ </figure>
+</div></section>
+
+<section id="pages"><div class="w">
+ <h2>3. 화면별 구성 — 워크스페이스 6단계</h2>
+ <p class="lede">각 단계는 앞 단계의 결과를 받아 다음 단계로 넘깁니다. 어느 단계에서든 뒤로 돌아가 고칠 수 있고, 고친 내용은 보드에 바로 반영됩니다.</p>
+ <div class="pages" id="pageCards"></div>
+</div></section>
+
+<section id="model"><div class="w">
+ <h2>4. 컷 데이터 구조 — 회사 양식 칸과 1:1로 맞춘다</h2>
+ <p class="lede">화면의 입력 칸을 회사 스토리보드 PPT 양식의 칸과 똑같이 맞춰서, 웹에서 쓴 내용이 손실 없이 PPT로 나가게 합니다.</p>
+ <div class="scroll" style="margin-top:20px">
+ <table class="stack">
+  <thead><tr><th>묶음</th><th>항목</th><th>웹 입력 방식</th><th>PPT 양식 위치</th></tr></thead>
+  <tbody id="modelRows"></tbody>
+ </table>
+ </div>
+</div></section>
+
+<section id="journey"><div class="w">
+ <h2>5. 저니맵 — 가장 큰 고비는 "스케치가 의도와 다를 때"</h2>
+ <p class="lede"><b>페르소나</b>: 커머스 브랜드 숏폼 광고 기획자, 32세. 주 3~4편 콘티를 쓰고, 지금은 PPT에 손그림을 찍어 붙이거나 이미지 검색으로 대신합니다. <b>목표</b>: 브리프를 받은 당일 클라이언트에게 컨펌용 콘티를 보낸다.</p>
+ <div class="flow" id="flow"></div>
+ <figure class="emo scroll" style="margin-top:24px">
+  <svg id="emo" viewBox="0 0 1080 200" role="img" aria-label="감정 곡선: 진입과 브리프 입력은 보통, 컷 구성에서 오르고, 스케치 검토에서 가장 낮았다가 공유와 내보내기에서 가장 높아진다"></svg>
+  <figcaption>감정 곡선(위로 갈수록 만족). 가장 낮은 ④·⑤ 구간이 설계 우선순위입니다.</figcaption>
+ </figure>
+ <div class="jm scroll">
+  <table>
+   <thead id="jmHead"></thead>
+   <tbody id="jmBody"></tbody>
+  </table>
+ </div>
+</div></section>
+
+<section id="mvp"><div class="w">
+ <h2>6. 범위와 다음 단계</h2>
+ <p class="lede">저니맵의 고비(④·⑤)를 푸는 기능을 MVP에 먼저 넣고, 협업 기능은 뒤로 미룹니다.</p>
+ <div class="mvp">
+  <div class="card now"><h3>MVP (1차 제작)</h3><ul>
+   <li>프로젝트 목록 · 브리프 입력</li>
+   <li>AI 컷 나누기 (기본 8컷, 훅→문제→불안→해결→제품→CTA)</li>
+   <li>컷 편집 (회사 양식 칸 그대로)</li>
+   <li>스케치 스타일 고정 + 컷별 생성·다시 그리기</li>
+   <li>내 스케치 업로드 / 손그림 대체</li>
+   <li>보드 보기 (A4 4컷 미리보기)</li>
+   <li>PPT·PDF 내보내기</li>
+   <li>브라우저 저장 + 폴더 저장</li>
+  </ul></div>
+  <div class="card"><h3>2차</h3><ul>
+   <li>공유 링크 · 컷별 코멘트</li>
+   <li>버전 비교 (v1 ↔ v2)</li>
+   <li>인물 시트로 등장인물 일관성</li>
+   <li>Make sense로 컷 보내기 (실사 프롬프트)</li>
+  </ul></div>
+  <div class="card"><h3>3차</h3><ul>
+   <li>애니매틱 (컷 + 길이 + 대사로 미리보기 영상)</li>
+   <li>클라이언트 승인 상태 관리</li>
+   <li>팀 템플릿 · 브랜드 프리셋</li>
+  </ul></div>
+ </div>
+ <h3 style="margin-top:36px">진행 전에 정해야 할 것</h3>
+ <ol class="q">
+  <li><b>위치</b>: Make sense 안의 새 탭으로 넣을지, 같은 저장소에 별도 사이트(<code>/storyboard/</code>)로 만들지. 기획안은 별도 사이트 + 데이터 연동을 가정했습니다.</li>
+  <li><b>스케치 생성 방식</b>: Make sense처럼 사용자 본인 API 키(OpenAI 이미지)로 브라우저에서 바로 그릴지, Higgsfield CLI 복사 방식으로 할지.</li>
+  <li><b>스케치 톤</b>: 흑백 연필 / 마커 음영 / 빨간 포인트 한 색 중 기본값.</li>
+ </ol>
+</div></section>
+</main>
+<footer><div class="w">스토리보드 웹사이트 기획 v0.1 · IA·저니맵 · 다음 단계: 와이어프레임 → 디자인 → 개발</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* header sketch frames */
+const sk=[
+ ['아침마다 이거 때문에\n지각한다고?','#1 클로즈업 · 침실','<circle cx="60" cy="52" r="20"/><path d="M48 50q4-4 8 0M64 50q4-4 8 0M52 64q8 6 16 0"/><path d="M30 110q30-40 60 0"/><rect x="100" y="30" width="34" height="40" rx="4"/><path d="M117 40v12l8 6"/>'],
+ ['문제는\n바로 이 순간','#2 미디엄 · 현관','<rect x="96" y="14" width="44" height="100"/><circle cx="130" cy="64" r="3"/><circle cx="56" cy="38" r="13"/><path d="M56 51v36M56 60l-18 16M56 60l20 10M56 87l-12 26M56 87l14 26"/>'],
+ ['3초면\n끝','#3 인서트 · 제품','<rect x="58" y="22" width="44" height="86" rx="10"/><path d="M58 44h44M68 30h24"/><path d="M28 70l20-6M28 90l20 2M132 64l-20 4M132 88l-20 0" stroke-dasharray="4 4"/>'],
+ ['지금\n첫 구매 50%','#4 와이드 · CTA','<path d="M14 110h132"/><circle cx="48" cy="46" r="12"/><path d="M48 58v30M48 66l-14 12M48 66l16-8M48 88l-10 22M48 88l10 22"/><rect x="88" y="54" width="42" height="56" rx="6"/><path d="M98 70h22M98 82h16"/>']
+];
+document.querySelector('.frames').innerHTML=sk.map(([t,c,d])=>`<div class="fr"><div class="top">${esc(t).replace('\n','<br>')}</div><svg viewBox="0 0 160 124" aria-hidden="true"><g fill="none" stroke="#2a2a2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg><div class="cap">${esc(c)}</div></div>`).join('');
+
+/* IA steps */
+const st=[['① 브리프','붙여넣기 · 파일'],['② 표지 정보','9항목 · 로그라인'],['③ 컷 구성','AI 컷 나누기'],['④ 스케치','컷별 생성 · 업로드'],['⑤ 보드·리뷰','4컷 보기 · 공유'],['⑥ 내보내기','PPT · PDF · 이미지']];
+const bw=160,gap=(1100-bw*6)/5;
+document.getElementById('steps').innerHTML=st.map(([a,b],i)=>{const x=50+i*(bw+gap);return `<rect x="${x}" y="300" width="${bw}" height="64" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="${x+bw/2}" y="327" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" font-family="Noto Sans KR,sans-serif">${a}</text><text x="${x+bw/2}" y="349" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75" font-family="Noto Sans KR,sans-serif">${b}</text>`+(i<5?`<path d="M${x+bw+4} 332H${x+bw+gap-6}" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>`:'')}).join('')+`<text x="50" y="270" font-size="14" font-weight="700" fill="currentColor" font-family="Noto Sans KR,sans-serif">워크스페이스 내부 단계 (상단 탭)</text><text x="50" y="398" font-size="12" fill="currentColor" opacity=".75" font-family="Noto Sans KR,sans-serif">어느 단계에서든 뒤로 돌아가 수정 가능 · 수정 사항은 보드에 즉시 반영</text>`;
+
+/* page cards */
+const pg=[
+ ['①','브리프','받은 기획 내용을 그대로 넣는 곳',['텍스트 붙여넣기 · 문서 업로드','영상 길이 · 컷 수 · 화면비 선택','제품 사진 첨부 (제품 컷 참고용)']],
+ ['②','표지 정보','PPT 첫 장이 되는 프로젝트 개요',['9항목 표: 프로젝트명, 브랜드, 촬영 일시·장소 등','주제 · 로그라인 · 한 줄 요약 · 훅','비어 있는 칸은 AI가 초안 제안']],
+ ['③','컷 구성','컷 리스트를 만들고 순서를 다듬는 곳',['AI 컷 나누기 → 카드 목록','끌어서 순서 변경 · 추가 · 삭제 · 복제','컷별 길이 합계로 총 러닝타임 표시']],
+ ['④','스케치','컷마다 스케치 이미지를 채우는 곳',['스타일 고정 문장 + 컷 장면으로 생성','다시 그리기 · 후보 3장 중 고르기','내 손그림 / 사진 업로드로 대체']],
+ ['⑤','보드 · 리뷰','전체를 한눈에 보고 검토하는 곳',['A4 4컷 페이지 미리보기','그리드 / 한 컷씩 넘기기 보기','공유 링크 · 컷별 코멘트 (2차)']],
+ ['⑥','내보내기','완성본을 밖으로 보내는 곳',['회사 양식 PPT · PDF','컷 이미지 묶음 (.zip)','Make sense로 보내기 (실사 프롬프트, 2차)']]
+];
+document.getElementById('pageCards').innerHTML=pg.map(([n,t,d,l])=>`<div class="card"><h3><span class="no">${n}</span>${esc(t)}</h3><div style="color:var(--mute);font-size:15px">${esc(d)}</div><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* data model */
+const md=[
+ ['표지','프로젝트명 · 브랜드/클라이언트 · 촬영 일시 · 촬영 장소 · 출연/모델 · 촬영 스태프 · 영상 규격·길이 · 콘셉트/톤앤매너 · 준비물/소품','9칸 표 (빈칸 허용)','표지 정보 표'],
+ ['표지','주제 · 로그라인 · 한 줄 요약 · 훅 · 비고','짧은 글 칸','표지 상단 문단'],
+ ['컷','훅 카피','한 줄 16자 안팎, 최대 2줄 (글자 수 표시)','컷 위 검은 띠 빨간 글씨'],
+ ['컷','샷·장소 / 행동 / 사운드 / 비고','장면 4줄, 합계 90자 안팎','컷 아래 장면 칸'],
+ ['컷','소품 · 자료화면','항상 입력, 없으면 "없음"','장면 칸 * 줄'],
+ ['컷','대사 · N/A · 자막','화자 표기 A: / N/A ① / 자막:','대사 칸'],
+ ['컷','스케치 이미지','1:1, 생성 또는 업로드, 후보 보관','컷 프레임'],
+ ['컷','길이(초)','숫자, 합계 자동','웹 전용 (러닝타임 계산)']
+];
+document.getElementById('modelRows').innerHTML=md.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* journey */
+const J=[
+ {s:'진입',t:'홈 · 목록',e:2.5,do:'브리프 메일을 받고 사이트를 연다',th:'이번엔 PPT 말고 빨리 끝내고 싶다',p:'처음엔 뭘 눌러야 할지 모름',o:'"브리프 붙여넣고 시작" 버튼 하나를 첫 화면 중앙에'},
+ {s:'브리프 입력',t:'① 브리프',e:2.8,do:'메일 내용을 붙여넣고 길이·컷 수를 고른다',th:'정리 안 된 브리프인데 괜찮을까',p:'브리프가 길고 형식이 제각각',o:'형식 상관없이 붙여넣기, 빠진 정보는 질문 1번만'},
+ {s:'컷 구성',t:'② 표지 · ③ 컷',e:4.2,do:'AI가 나눈 8컷을 보고 순서·카피를 다듬는다',th:'뼈대가 바로 나오니 편하다',p:'카피가 칸보다 길어도 모름',o:'칸별 글자 수 표시와 초과 경고'},
+ {s:'스케치 생성',t:'④ 스케치',e:2.2,do:'컷별 스케치를 생성한다',th:'그림이 장면과 다르면 어쩌지',p:'인물·제품이 컷마다 달라짐, 기다림',o:'스타일·인물 고정 문장, 진행률 표시, 생성 중에도 편집 가능'},
+ {s:'검토·수정',t:'④ · ⑤ 보드',e:1.6,do:'의도와 다른 컷을 다시 그리거나 직접 그린 것으로 바꾼다',th:'한 컷 고치는데 전체를 다시 하긴 싫다',p:'다시 그리기 반복, 이전 것이 사라짐',o:'컷 단위 다시 그리기, 후보 보관, 손그림 업로드'},
+ {s:'공유·컨펌',t:'⑤ 공유 보기',e:3.8,do:'링크를 클라이언트에게 보내고 코멘트를 받는다',th:'메일에 파일 첨부 안 해도 된다',p:'피드백이 메일·메신저에 흩어짐',o:'컷별 코멘트, 수정 완료 체크'},
+ {s:'내보내기',t:'⑥ 내보내기',e:4.6,do:'회사 양식 PPT로 받아 촬영팀에 전달',th:'양식 맞추느라 시간 안 써서 좋다',p:'양식이 깨질까 걱정',o:'내보내기 전 A4 미리보기와 넘친 칸 알림'}
+];
+document.getElementById('flow').innerHTML=J.map((j,i)=>`<div>${i+1}. ${esc(j.s)}</div>${i<J.length-1?'<i>→</i>':''}`).join('');
+document.getElementById('jmHead').innerHTML=`<tr><th>단계</th>${J.map((j,i)=>`<th>${i+1}. ${esc(j.s)}<small>${esc(j.t)}</small></th>`).join('')}</tr>`;
+const rows=[['행동','do'],['생각','th'],['불편','p'],['기회 (기능)','o']];
+document.getElementById('jmBody').innerHTML=rows.map(([l,k])=>`<tr><th>${l}</th>${J.map(j=>`<td${k==='p'?' class="pain"':''}>${esc(j[k])}</td>`).join('')}</tr>`).join('');
+/* emotion curve */
+const W=1080,H=200,x0=110,cw=(W-x0)/J.length,Y=e=>H-20-(e/5)*(H-50);
+const pts=J.map((j,i)=>[x0+cw*i+cw/2,Y(j.e)]);
+let d=`M${pts[0][0]} ${pts[0][1]}`;
+for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(a+c)/2;d+=` C${m} ${b} ${m} ${e} ${c} ${e}`}
+const face=e=>e>=3.5?'M-6 3q6 6 12 0':e>=2.5?'M-6 4h12':'M-6 6q6-6 12 0';
+document.getElementById('emo').innerHTML=`<line x1="${x0}" y1="${Y(2.5)}" x2="${W}" y2="${Y(2.5)}" stroke="currentColor" stroke-dasharray="4 6" opacity=".4"/><text x="0" y="${Y(4.5)}" font-size="13" fill="currentColor" font-family="Noto Sans KR,sans-serif">만족</text><text x="0" y="${Y(.8)}" font-size="13" fill="currentColor" font-family="Noto Sans KR,sans-serif">불만</text><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`+pts.map(([x,y],i)=>{const low=J[i].e<2.5;return `<g transform="translate(${x} ${y})"><circle r="16" fill="var(--bg)" stroke="${low?'var(--red)':'currentColor'}" stroke-width="2.5"/><circle cx="-5" cy="-4" r="1.8" fill="currentColor"/><circle cx="5" cy="-4" r="1.8" fill="currentColor"/><path d="${face(J[i].e)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>`}).join('');
+}
+</script>
+</body>
+</html>
