@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NMyGkFrpUR/+9zmx//dSzwgoyXJRu8NqzA2a1lpMgdU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rTQYm+1XE5hM9p11bQBLcNDLAFnXCfz9UxNJ7u1QLNA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://openrouter.ai; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make sense</title>
@@ -1277,6 +1277,27 @@ html{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 h1,h2,h3,h4,summary,.mst-one,.nextbar b,.ovh,.whatsnew p b{text-wrap:balance}
 p,li,.note,small,label,dd,td,.whatsnew p{text-wrap:pretty}
 pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word-break:normal;overflow-wrap:anywhere;text-wrap:wrap}
+
+/* v13.4 3-step map + action-named steps */
+.ovmap{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ovmap li+li{border-left:1px solid var(--line)}
+.ovmap a{display:flex;align-items:flex-start;gap:12px;height:100%;min-height:44px;padding:14px 16px;color:inherit;text-decoration:none;transition:background-color .18s cubic-bezier(.23,1,.32,1)}
+.ovmap .mk{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);transition:background-color .2s cubic-bezier(.23,1,.32,1),color .2s,border-color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.ovmap .mt{display:grid;gap:3px;min-width:0}
+.ovmap b{font-size:15px;line-height:1.3}
+.ovmap small{font-size:12px;line-height:1.45;color:var(--mute)}
+.ovmap em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute)}
+.ovmap li.done .mk{color:var(--acc);border-color:var(--acc)}
+.ovmap li.now a{background:var(--accs)}
+.ovmap li.now .mk{background:var(--btn);border-color:var(--btn);color:#fff}
+.ovmap li.now em{color:var(--acc)}
+.ovmap a:active .mk{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.ovmap li:not(.now) a:hover{background:var(--inner)}}
+.need{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);font-family:var(--sans,inherit);font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:0;color:var(--mute);white-space:nowrap;text-wrap:nowrap}
+.need.req{color:var(--acc);border-color:color-mix(in oklab,var(--acc) 45%,var(--line))}
+.sidenav .rail b[data-need]::after{content:" · " attr(data-need);font-weight:500;color:var(--mute)}
+@media (max-width:700px){.ovmap{order:-2;grid-template-columns:1fr}.ovmap li+li{border-left:0;border-top:1px solid var(--line)}.ovmap a{padding:12px 14px}.ovmap small{display:none}.sidenav .rail b[data-need]::after{content:none}.need{font-size:12px;padding:2px 8px}}
+@media (prefers-reduced-motion:reduce){.ovmap a,.ovmap .mk{transition:none}}
 </style>
 </head>
 <body>
@@ -1307,22 +1328,22 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
 </header>
 <nav class="sidenav" aria-label="단계">
 <ol class="rail" aria-label="7단계">
-    <li class="lbl" aria-hidden="true">준비 · 한 번 정해 두면 되는 것</li>
-    <li><a href="#sR"><span class="no gb1" data-n="레퍼런스">1</span><b>레퍼런스 보드</b><small id="rR"></small></a></li>
-    <li><a href="#s1"><span class="no gb1" data-n="고정값">2</span><b>프로젝트 고정값</b><small id="r1"></small></a></li>
-    <li><a href="#s2"><span class="no gb1" data-n="제품">3</span><b>제품</b><small id="r2"></small></a></li>
-    <li><a href="#sC"><span class="no gb1" data-n="캐릭터">4</span><b>캐릭터 시트</b><small id="rC"></small></a></li>
-    <li class="lbl" aria-hidden="true">제작 · 씬을 만들고 이어 보기</li>
-    <li><a href="#s3"><span class="no gb2" data-n="씬">5</span><b>씬</b><small id="r3"></small></a></li>
-    <li><a href="#s4"><span class="no gb2" data-n="보드">6</span><b>보드 · 연결표</b><small id="r4"></small></a></li>
-    <li class="lbl" aria-hidden="true">마무리</li>
-    <li><a href="#s5"><span class="no gb3" data-n="편집">7</span><b>편집</b><small id="r5"></small></a></li>
+    <li class="lbl" aria-hidden="true">준비하기 · 1–4단계 · 약 3분</li>
+    <li><a href="#sR"><span class="no gb1" data-n="사진">1</span><b>제품 사진 넣기</b><small id="rR"></small></a></li>
+    <li><a href="#s1"><span class="no gb1" data-n="스타일">2</span><b>촬영 스타일 고르기</b><small id="r1"></small></a></li>
+    <li><a href="#s2"><span class="no gb1" data-n="제품">3</span><b>제품 정보 확인하기</b><small id="r2"></small></a></li>
+    <li><a href="#sC"><span class="no gb1" data-n="인물">4</span><b data-need="선택">인물 정하기</b><small id="rC"></small></a></li>
+    <li class="lbl" aria-hidden="true">장면 만들기 · 5–6단계</li>
+    <li><a href="#s3"><span class="no gb2" data-n="장면">5</span><b>장면 쓰고 만들기</b><small id="r3"></small></a></li>
+    <li><a href="#s4"><span class="no gb2" data-n="흐름">6</span><b data-need="선택">흐름 확인하기</b><small id="r4"></small></a></li>
+    <li class="lbl" aria-hidden="true">편집하기 · 7단계</li>
+    <li><a href="#s5"><span class="no gb3" data-n="편집">7</span><b>편집 계획 세우기</b><small id="r5"></small></a></li>
   </ol>
 </nav>
 
 <main>
 <div class="ovh"><h2 class="ovt" id="ovTitle">새 프로젝트</h2><p class="ovd" id="ovDate"></p></div>
-<div class="ovstat" aria-label="진행 현황"><div><b id="ovN">0</b><span>씬</span></div><div><b id="ovOk">0</b><span>통과한 컷</span></div><div><b id="ovTodo">0</b><span>할 일</span></div></div>
+<ol class="ovmap" id="ovMap" aria-label="3단계로 보는 순서"><li><a href="#sR"><span class="mk" aria-hidden="true">1</span><span class="mt"><b>준비하기</b><small>제품 사진 · 스타일 · 1–4단계 · 약 3분</small><em id="ovM1"></em></span></a></li><li><a href="#s3"><span class="mk" aria-hidden="true">2</span><span class="mt"><b>장면 만들기</b><small>한글로 쓰고 영문 생성 · 흐름 확인 · 5–6단계 · 씬마다 약 2분</small><em id="ovM2"></em></span></a></li><li><a href="#s5"><span class="mk" aria-hidden="true">3</span><span class="mt"><b>편집하기</b><small>컷 길이 · 타임라인 · 7단계 · 약 3분</small><em id="ovM3"></em></span></a></li></ol>
 <details class="mstitle" id="msTitle" open>
 <summary><span class="mst-k">Make sense 소개</span><span class="mst-one">첫 편집본 PURPLISH로 보는 결과물</span><span class="mst-tg" aria-hidden="true"></span></summary>
 <div class="mst-body">
@@ -1345,8 +1366,8 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
 </details>
 <div class="nextbar" id="nextBar" aria-live="polite"></div>
 <div class="viewsw"><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-view="simple" aria-pressed="true">간단히</button><button type="button" data-view="full" aria-pressed="false">자세히</button></div><span class="note" id="viewNote">꼭 필요한 칸만 보여요</span></div>
-<div class="grp g1">준비 · 한 번 정해 두면 되는 것</div>
-<section class="step g1" id="sR"><header><span class="no gb1">1</span><div><h2>레퍼런스 보드</h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
+<div class="grp g1">준비하기 · 1–4단계 · 약 3분</div>
+<section class="step g1" id="sR"><header><span class="no gb1">1</span><div><h2>제품 사진 넣기 <span class="need req">필수 · 약 1분</span></h2><p>사진을 먼저 모으면 모든 씬이 같은 세계에서 나와요. 사진·영상 넣기 → 읽기 → 기준 컷 확정.</p><p class="fsum" id="fs_sR"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sR" aria-expanded="true">숨기기</button></header>
   <div class="rstep"><h3><span class="rn" aria-hidden="true"></span> 사진 넣기</h3><div class="rboard" id="rBoard"></div>
     <p class="note">남의 사진·브랜드 이미지를 생성 참조로 그대로 쓰면 저작권 문제가 생길 수 있어요.</p></div>
   <div class="rstep adv"><h3><span class="rn" aria-hidden="true"></span> 영상 레퍼런스 <small class="note">만들고 싶은 영상 → 지금 만들 수 있는 단계</small></h3><div class="vref" id="vrefV"></div></div>
@@ -1354,7 +1375,7 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
     <div class="row"><button type="button" class="sm" id="rRead">레퍼런스 읽기</button><span class="note" id="rReadMsg" aria-live="polite"></span></div><div id="rProp"></div></div>
   <div class="rstep adv"><h3><span class="rn" aria-hidden="true"></span> 기준 컷 확정 <small class="note">대표 한 장 → 다른 이미지 씬이 따라감</small></h3><div id="rKey"></div></div>
 <button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
-<section class="step g1" id="s1"><header><span class="no gb1">2</span><div><h2>프로젝트 고정값</h2><p>여기서 고른 문장이 모든 씬에 그대로 들어가요.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="s1"><header><span class="no gb1">2</span><div><h2>촬영 스타일 고르기 <span class="need req">필수 · 약 1분</span></h2><p>여기서 고른 문장이 모든 씬에 그대로 들어가요.</p><p class="fsum" id="fs_s1"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s1" aria-expanded="true">숨기기</button></header>
   <div class="pset" id="pset"></div>
   <div class="grid2">
     <div>
@@ -1383,10 +1404,10 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
   </div>
 </section>
 
-<section class="step g1" id="s2"><header><span class="no gb1">3</span><div><h2>제품</h2><p>사진을 올리면 묘사와 보존 요소가 채워져요.</p><p class="fsum" id="fs_s2"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s2" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="s2"><header><span class="no gb1">3</span><div><h2>제품 정보 확인하기 <span class="need req">필수 · 사진을 넣으면 자동</span></h2><p>사진을 올리면 묘사와 보존 요소가 채워져요.</p><p class="fsum" id="fs_s2"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s2" aria-expanded="true">숨기기</button></header>
   <div class="grid2">
     <div class="form" id="prodf">
-      <div class="full prodpick"><label class="up">제품 사진 넣기<input type="file" id="f_photo" accept="image/*"></label><span class="note adv">1단계 레퍼런스 보드의 제품 사진과 같은 칸이에요. 넣으면 묘사·보존 요소가 채워져요.</span></div>
+      <div class="full prodpick"><label class="up">제품 사진 넣기<input type="file" id="f_photo" accept="image/*"></label><span class="note adv">1단계 ‘제품 사진 넣기’와 같은 칸이에요. 넣으면 묘사·보존 요소가 채워져요.</span></div>
       <label>제품 이름<input id="f_pname" placeholder="예: 브랜드 · 제품명"></label>
       <label class="full">제품 묘사 (영문, 라벨 글자 그대로)<textarea id="f_pdesc" placeholder="예: a tall frosted glass serum bottle with a gold dropper cap and the white label LUMEN"></textarea></label>
       <label class="full">보존 요소 (영문, 쉼표로 구분)<input id="f_keep" placeholder="예: label text LUMEN, bottle shape, gold cap"></label>
@@ -1404,7 +1425,7 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
   </div>
 <button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
-<section class="step g1" id="sC"><header><span class="no gb1">4</span><div><h2>캐릭터 시트</h2><p>사람이나 마스코트가 나올 때만 켜세요.</p><p class="fsum" id="fs_sC"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sC" aria-expanded="true">숨기기</button></header>
+<section class="step g1" id="sC"><header><span class="no gb1">4</span><div><h2>인물 정하기 <span class="need">선택 · 사람이 나올 때만</span></h2><p>사람이나 마스코트가 나올 때만 켜세요.</p><p class="fsum" id="fs_sC"></p></div><button type="button" class="ghost sm hidebtn" data-fold="sC" aria-expanded="true">숨기기</button></header>
   <label class="mono" style="margin-top:0"><input type="checkbox" id="ch_on"> <span><b>이 프로젝트에 캐릭터 사용</b> 끄면 씬에서 캐릭터 선택지가 사라지고 프롬프트에도 들어가지 않아요</span></label>
   <div id="chWrap">
     <div id="chars"></div>
@@ -1413,8 +1434,8 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
   </div>
 </section>
 
-<div class="grp g2">제작 · 씬을 만들고 이어 보기</div>
-<section class="step g2" id="s3"><header><span class="no gb2">5</span><div><h2>씬</h2><p>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 눌러요.</p><p class="fsum" id="fs_s3"></p></div></header>
+<div class="grp g2">장면 만들기 · 5–6단계</div>
+<section class="step g2" id="s3"><header><span class="no gb2">5</span><div><h2>장면 쓰고 만들기 <span class="need req">필수 · 씬마다 약 2분</span></h2><p>종류와 모델을 고르고 한글로 쓴 뒤 영문 생성을 눌러요.</p><p class="fsum" id="fs_s3"></p></div></header>
   <div class="row" style="margin-bottom:10px"><button class="sm" id="addImg">+ 이미지 씬</button><button class="ghost sm" id="addVid">+ 영상 씬</button><button class="ghost sm" id="genAll">모두 생성</button><button class="ghost sm" id="toggleAll">펼치기·접기</button><button class="sm estbtn" id="estBtn" hidden><span class="estc" aria-hidden="true"></span>예상 크레딧</button><span class="note" id="genMsg"></span></div>
   <p class="note est" id="estMsg" aria-live="polite"></p>
   <div id="scenes"></div>
@@ -1422,15 +1443,15 @@ pre,code,kbd,textarea,input,.mono,[class*=prompt],[id*=Prompt],[id*=prompt]{word
   <details class="more adv"><summary>검수 체크리스트</summary><div class="grid2"><div><div class="sub" style="margin-top:0">이미지</div><ul class="check" id="chkImg"></ul></div><div><div class="sub" style="margin-top:0">영상</div><ul class="check" id="chkVid"></ul></div></div></details>
 <button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
-<section class="step g2" id="s4"><header><span class="no gb2">6</span><div><h2>보드 · 연결표</h2><p>스틸과 그 스틸로 만드는 영상을 이어 봐요.</p><p class="fsum" id="fs_s4"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s4" aria-expanded="true">숨기기</button></header>
+<section class="step g2" id="s4"><header><span class="no gb2">6</span><div><h2>흐름 확인하기 <span class="need">선택 · 약 1분</span></h2><p>스틸과 그 스틸로 만드는 영상을 이어 봐요.</p><p class="fsum" id="fs_s4"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s4" aria-expanded="true">숨기기</button></header>
   <div class="bbar adv"><span class="note">카드 크기</span><div class="seg" role="group" aria-label="보드 카드 크기"><button type="button" data-bsize="s">작게</button><button type="button" data-bsize="m">보통</button><button type="button" data-bsize="l">크게</button></div><button type="button" class="ghost sm" id="bFold" aria-controls="board" hidden></button></div>
   <div class="board" id="board"></div>
   <details class="more adv" style="margin-top:12px"><summary>표로 보기 · 참조 번호</summary><p class="note">참조 번호는 프롬프트 안의 image 1, image 2와 같아요.</p><div class="scroll"><table class="stack"><thead><tr><th>씬</th><th>종류 · 모델</th><th>넣을 이미지</th><th>상태</th><th>스틸</th></tr></thead><tbody id="links"></tbody></table></div></details>
   <div class="row" style="margin-top:12px"><button class="ghost sm" id="copyAll">전체 프롬프트 복사</button><button class="ghost sm" id="copyGpt" title="ChatGPT·Gemini·Claude 대화창에 붙여 넣는 요청문 + 모든 씬">GPT용 복사</button><button class="ghost sm adv" id="copyCli" title="Higgsfield 공식 CLI로 모든 씬을 생성하는 명령 (터미널에 붙여 넣기)">Higgsfield CLI 복사</button></div>
 <button type="button" class="ghost sm advbtn" aria-expanded="false">세부 설정 펼치기</button></section>
 
-<div class="grp g3">마무리</div>
-<section class="step g3" id="s5"><header><span class="no gb3">7</span><div><h2>편집</h2><p>사용 길이로 타임라인을 점검해요.</p><p class="fsum" id="fs_s5"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s5" aria-expanded="true">숨기기</button></header>
+<div class="grp g3">편집하기 · 7단계</div>
+<section class="step g3" id="s5"><header><span class="no gb3">7</span><div><h2>편집 계획 세우기 <span class="need req">마무리 · 약 3분</span></h2><p>사용 길이로 타임라인을 점검해요.</p><p class="fsum" id="fs_s5"></p></div><button type="button" class="ghost sm hidebtn" data-fold="s5" aria-expanded="true">숨기기</button></header>
   <div class="form"><label>편집 프리셋<select id="f_preset"><option value="bible">EDIT BIBLE · 모노 콜드 루프</option><option value="free">자유 편집 (규칙 없음)</option></select></label></div>
   <ul class="check" id="rules" style="margin-top:10px"></ul>
   <div class="timeline" id="tl"></div>
@@ -2812,7 +2833,7 @@ function updHF(s,msg){const el=$("hr"+s.id);if(el)el.innerHTML=hfResHTML(s,msg)}
 /* ================= 다음 할 일 ================= */
 function todo(){
   const L=[],sc=(s,txt,field)=>L.push({txt,go:s.id,field});
-  if(!PROD.photo&&!PROD.desc.trim())L.push({txt:"1단계 레퍼런스 보드에 제품 사진을 넣으세요",sec:"sR"});
+  if(!PROD.photo&&!PROD.desc.trim())L.push({txt:"1단계에서 제품 사진을 넣으세요",sec:"sR"});
   [["genre","촬영 장르를"],["bg","배경을"],["light","조명을"]].forEach(([k,n])=>{if(P[k]==="custom"&&!(P.custom[k]||"").trim()&&!((k==="bg"||k==="light")&&refOn(k)))L.push({txt:"2단계 "+n+" 목록에서 고르거나 직접 입력하세요",sec:"s1"})});
   if(!PROD.desc.trim()&&S.some(s=>s.kind==="img"&&/prod|char$|hand/.test(s.subj)))L.push({txt:"3단계 제품 묘사를 채우세요 (배경만 원하면 씬의 대상을 '제품 없음'으로 두세요)",sec:"s2"});
   if(charOn())CH.list.forEach(c=>{if(!c.desc.trim())L.push({txt:"4단계 "+(c.name||"캐릭터")+"의 외형을 적으세요",sec:"sC"});else if(!c.sheet)L.push({txt:"4단계 "+(c.name||"캐릭터")+" 시트 프롬프트로 시트를 만들어 올리세요",sec:"sC"})});
@@ -2863,7 +2884,7 @@ function drawFold(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-fold]");if(b){const id=b.dataset.fold;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
   const hd=e.target.closest(".step>header");if(hd&&FOLDABLE.includes(hd.parentNode.id)&&!e.target.closest("button,a,input,select,textarea,label,summary")&&!String(getSelection()||"")){const id=hd.parentNode.id;P.fold=P.fold.includes(id)?P.fold.filter(x=>x!==id):[...P.fold,id];drawFold();QUIET=true;update();QUIET=false;return}
-  const a=e.target.closest('.rail a[href^="#"],.qsteps a[href^="#"],.mtab a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
+  const a=e.target.closest('.rail a[href^="#"],.qsteps a[href^="#"],.mtab a[href^="#"],.ovmap a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(P.fold.includes(id)){P.fold=P.fold.filter(x=>x!==id);drawFold();QUIET=true;update();QUIET=false}}
   if(!e.target.closest("details.mmenu"))document.querySelectorAll("details.mmenu[open]").forEach(d=>d.open=false);
 });
 /* sources: hidden unless "근거 보기" */
@@ -3042,7 +3063,7 @@ function drawOverview(){const t=$("ovTitle");if(!t)return;
   t.textContent=($("pj_name").value||"").trim()||"새 프로젝트";
   const d=new Date(),gl=P.genre&&P.genre!=="custom"?find(OPT.genre[1],P.genre)[1]:"";
   $("ovDate").textContent=d.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" · "+want()+(gl?" · "+gl:"");
-  ovBump("ovN",S.length);ovBump("ovOk",S.filter(s=>s.st==="ok").length);ovBump("ovTodo",(NEXT||[]).filter(x=>!x.pitch).length);
+  drawMap();
   if(!MSUSER){const m=$("msTitle"),busy=S.some(s=>(s.ko||"").trim()||(s.en||"").trim());if(m&&m.open===busy)m.open=!busy}}
 {const _dn=drawNext;drawNext=function(){_dn();drawOverview()}}
 $("pj_name").addEventListener("input",drawOverview);setInterval(drawOverview,60000);
@@ -3058,6 +3079,14 @@ addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="
   t.innerHTML='<p><b>화면이 새로워졌어요.</b> 저장한 프로젝트는 그대로예요. 세부 칸은 각 단계의 ‘세부 설정 펼치기’에 있어요.</p><div class="wn-b"><button type="button" data-wn="full">전체 보기로</button><button type="button" data-wn="ok" class="pri">알겠어요</button></div>';
   t.addEventListener("click",e=>{const b=e.target.closest("[data-wn]");if(!b)return;if(b.dataset.wn==="full")setView("full");t.classList.add("out");setTimeout(()=>t.remove(),220)});
   document.body.appendChild(t)}}
+function drawMap(){const L=[...document.querySelectorAll("#ovMap li")];if(!L.length)return;
+  const wr=S.filter(s=>(s.ko||"").trim()),en=S.filter(s=>(s.en||"").trim()),ok=S.filter(s=>s.st==="ok").length;
+  const done=[!!PROD.photo,en.length>0&&wr.every(s=>(s.en||"").trim()),ok>0];done[1]=done[1]&&done[0];done[2]=done[2]&&done[1];
+  const txt=[PROD.photo?"제품 사진 있음":"제품 사진부터 넣으세요","씬 "+S.length+"개 · 영문 "+en.length+"개",ok?"통과한 컷 "+ok+"개":"통과한 컷 아직 없음"];
+  const now=done.indexOf(false);
+  L.forEach((li,i)=>{li.classList.toggle("done",done[i]);li.classList.toggle("now",i===now);const a=li.querySelector("a");if(i===now)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");
+    const mk=li.querySelector(".mk");mk.innerHTML=done[i]?'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>':String(i+1);
+    $("ovM"+(i+1)).textContent=(i===now?"지금 · ":"")+txt[i]})}
 window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 }
 
