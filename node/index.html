@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node card 9:16 · Make sense</title>
+<link href="../fonts/noto.css" rel="stylesheet">
+<style>
+:root{--bg:#121114;--panel:#1a181c;--line:#2e2a31;--ink:#f1ecef;--mute:#9d939a;--accent:#ffb38a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr);height:100vh}
+aside{border-right:1px solid var(--line);overflow:auto;padding:20px 18px 40px;background:var(--panel)}
+main{display:grid;place-items:center;padding:20px;overflow:hidden;position:relative}
+canvas{height:min(calc(100vh - 40px),1920px);aspect-ratio:9/16;width:auto;max-width:100%;border-radius:14px;box-shadow:0 20px 60px #0008;background:#0b0b0d}
+h1{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:12.5px;margin:0 0 16px}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:13.5px "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#0f0e10;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+textarea{resize:vertical;min-height:64px}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+button{font:600 13px "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#26222a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+button:hover{background:#302b35}
+button.primary{background:var(--accent);color:#1a1210;border-color:transparent}
+button.small{padding:4px 8px;font-size:12px;flex:none}
+.stage{border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;margin:14px 0;background:#151317}
+.stage>.head{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.node{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+.drop{border:1.5px dashed #4a434f;border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:12.5px;margin:8px 0 4px;cursor:pointer}
+.drop.on{border-color:var(--accent);color:var(--ink)}
+.exports{position:sticky;bottom:-40px;background:var(--panel);padding:12px 0 6px;margin-top:16px;border-top:1px solid var(--line)}
+.status{font-size:12px;color:var(--mute);min-height:18px;margin-top:6px}
+input[type=file]{font-size:12px;color:var(--mute);width:100%}
+input[type=color]{width:40px;height:30px;padding:0;border:none;background:none;flex:none}
+@media(max-width:860px){body{grid-template-columns:1fr;height:auto}main{order:-1}canvas{height:70vh}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>노드 카드 9:16</h1>
+  <p class="sub">결과물을 넣으면 노드 에디터 화면처럼 에셋·프롬프트·결과를 선으로 이어 인스타 릴스용 1080×1920으로 만듭니다.</p>
+
+  <div class="drop" id="drop">파일 여러 개를 여기로 끌어다 놓기<br><small>첫 영상 = 가운데 메인, 나머지 3장 = 상단, 그 뒤 = 하단</small>
+    <input type="file" id="files" accept="image/*,video/*" multiple hidden>
+  </div>
+
+  <div class="row">
+    <div><label for="labelTop">상단 큰 글씨</label><input type="text" id="labelTop"></div>
+    <div><label for="labelBottom">하단 큰 글씨</label><input type="text" id="labelBottom"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="anim"> 등장 애니메이션</label>
+    <label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="flow"> 선 위 흐르는 점</label>
+  </div>
+
+  <div id="stages"></div>
+
+  <div class="exports">
+    <div class="row">
+      <button id="replay">▶ 다시 재생</button>
+      <button id="png">PNG 저장</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="secs" title="영상 길이"><option value="auto">길이: 자동</option><option>5</option><option>8</option><option>10</option><option>15</option></select>
+      <button class="primary" id="rec">영상 저장</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</aside>
+<main><canvas id="cv" width="1080" height="1920"></canvas></main>
+<script src="app.js"></script>
+</body>
+</html>
