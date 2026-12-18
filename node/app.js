@@ -4,8 +4,9 @@
    extra shots below) on a 1080×1920 canvas, and exports PNG or a recorded video.
    Everything stays in the browser. */
 (() => {
-  const W = 1080, H = 1920;
-  const FONT = '"Noto Sans KR", system-ui, sans-serif';
+  const W = 1080, H = 1920, ACCENT = '#ffb38a';
+  // Futura where installed (most Macs), else Jost (free Futura-style, bundled), Noto Sans KR for Korean.
+  const FONT = 'Futura, "Futura PT", Jost, "Noto Sans KR", system-ui, sans-serif';
   const cv = document.getElementById('cv');
   const ctx = cv.getContext('2d');
   const $ = id => document.getElementById(id);
@@ -15,7 +16,7 @@
   const SAMPLE = 'A full body character reference of the same man as the attached reference, standing in a relaxed neutral pose, natural athletic build, short hair, plain black compression shorts and running shoes. Soft even studio light, seamless grey background, no shadows on the floor, 85mm lens, f/8, sharp focus from head to toe.\n\nCamera locked off at knee height, slow motion 120fps, the runner lands mid-stride on a treadmill belt, calf muscles flex, blue shoes catch a rim light from the left.';
   const state = {
     labelTop: 'Assets',
-    labelBottom: 'Location',
+    labelBottom: '',
     anim: true,
     flow: false,
     assets: [mk('image', 'Image Generator #1'), mk('image', 'Image Generator #2'), mk('image', 'Image Generator #3')],
@@ -53,7 +54,7 @@
   const allText = () => [state.labelTop, state.labelBottom, ...allNodes().flatMap(n => [n.name, n.text]), '…'].join(' ');
   function loadFonts() {
     const t = allText();
-    return Promise.all(['400', '500', '700'].map(w => document.fonts.load(`${w} 40px "Noto Sans KR"`, t))).catch(() => {});
+    return Promise.all(['400', '500', '700'].flatMap(w => [document.fonts.load(`${w} 40px "Noto Sans KR"`, t), document.fonts.load(`${w} 40px Jost`, t)])).catch(() => {});
   }
 
   /* ---------- layout ---------- */
@@ -80,7 +81,7 @@
       const ht = HS[i], w = clamp(ht / n.aspect, ht * 0.55, ht * 1.5);
       return { n, w, h: ht };
     });
-    const gapA = 36, avail = heroX1 - 180;
+    const gapA = 36, avail = heroX1 - (state.labelTop ? 340 : 180); // keep the label corner clear
     let total = items.reduce((s, it) => s + it.w, 0) + gapA * Math.max(0, items.length - 1);
     const k = total > avail ? avail / total : 1;
     items.forEach(it => { it.w *= k; it.h *= k; });
@@ -129,13 +130,26 @@
   }
   function port(x, y) {
     ctx.fillStyle = '#1c1c1f'; ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,179,138,0.45)'; ctx.stroke();
+    ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
   }
   function coverDraw(el, iw, ih, x, y, w, h) {
     if (!iw || !ih) return;
     const s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s;
     ctx.drawImage(el, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+  }
+  // One shared size for every text card: the largest (15–30px) at which each still fits its card.
+  function textSize() {
+    let best = 30;
+    for (const n of state.texts) {
+      let fs = 15;
+      for (let f = best; f >= 15; f -= 1) {
+        ctx.font = `400 ${f}px ${FONT}`;
+        if (wrap(n.text, n._w - 40).length * f * 1.48 <= n._h - 50) { fs = f; break; }
+      }
+      best = Math.min(best, fs);
+    }
+    return best;
   }
   function node(n, a, big) {
     if (a <= 0) return;
@@ -154,12 +168,7 @@
     ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.11)'; ctx.stroke();
     if (n.kind === 'text') {
       ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.clip();
-      // largest size (15–30px) at which the text still fills the card
-      let fs = 15, lines;
-      for (let f = 30; f >= 15; f -= 1) {
-        ctx.font = `400 ${f}px ${FONT}`; lines = wrap(n.text, w - 40);
-        if (lines.length * f * 1.48 <= h - 50) { fs = f; break; }
-      }
+      const fs = textSize(); let lines;
       ctx.font = `400 ${fs}px ${FONT}`; lines = wrap(n.text, w - 40); ctx.fillStyle = 'rgba(255,255,255,0.62)';
       lines.forEach((l, i) => ctx.fillText(l, x + 20, y + 22 + fs + i * fs * 1.48));
       const g = ctx.createLinearGradient(0, y + h - 60, 0, y + h);
@@ -196,7 +205,7 @@
   function wire(p, q, prog, t) {
     if (prog <= 0) return;
     const B = bezPts(p, q), steps = 60, upto = Math.round(steps * prog);
-    ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(160,175,160,0.55)';
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(255,179,138,0.38)';
     ctx.beginPath();
     for (let i = 0; i <= upto; i++) { const pt = bpt(B, i / steps); i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y); }
     ctx.stroke();
@@ -206,12 +215,18 @@
     }
     ctx.restore();
   }
-  function bigLabel(text, x, y, a) {
+  // Section label: set in clear space (never over a card), with a small item count.
+  function bigLabel(text, x, y, a, count) {
     if (!text || a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
-    ctx.font = `700 70px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#000'; ctx.strokeText(text, x, y);
+    ctx.font = `700 68px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#fff'; ctx.fillText(text, x, y);
+    const tw = ctx.measureText(text).width;
+    if (count) {
+      ctx.font = `500 24px ${FONT}`; ctx.fillStyle = ACCENT;
+      ctx.fillText(String(count).padStart(2, '0'), x + tw + 10, y - 40);
+    }
+    ctx.fillStyle = ACCENT; ctx.fillRect(x + 2, y + 18, 56 * ease(a), 4);
     ctx.restore();
   }
 
@@ -255,8 +270,8 @@
       ctx.globalAlpha = 1;
     }
     // big labels
-    if (L.assets.length) { const f = L.assets[0]; bigLabel(state.labelTop, clamp(f._x - 70, 36, W), f._y + f._h - 30, A(T.assets + 0.4)); }
-    if (L.extras.length) bigLabel(state.labelBottom, 36, L.extras[0]._y - (L.extras[0]._x < 420 ? 66 : 30), A(T.extras + 0.3));
+    if (L.assets.length) bigLabel(state.labelTop, 44, 112, A(T.assets + 0.4), L.assets.length + L.extras.length);
+    if (L.extras.length) bigLabel(state.labelBottom, 44, L.extras[0]._y - 70, A(T.extras + 0.3));
     ctx.restore();
   }
 

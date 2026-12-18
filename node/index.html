@@ -7,22 +7,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Node card 9:16 · Make sense</title>
 <link href="../fonts/noto.css" rel="stylesheet">
+<style>@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/Jost-latin-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--bg:#121114;--panel:#1a181c;--line:#2e2a31;--ink:#f1ecef;--mute:#9d939a;--accent:#ffb38a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr);height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Futura,"Futura PT",Jost,"Noto Sans KR",system-ui,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr);height:100vh}
 aside{border-right:1px solid var(--line);overflow:auto;padding:20px 18px 40px;background:var(--panel)}
 main{display:grid;place-items:center;padding:20px;overflow:hidden;position:relative}
 canvas{height:min(calc(100vh - 40px),1920px);aspect-ratio:9/16;width:auto;max-width:100%;border-radius:14px;box-shadow:0 20px 60px #0008;background:#0b0b0d}
 h1{font-size:18px;margin:0 0 4px}
 .sub{color:var(--mute);font-size:12.5px;margin:0 0 16px}
 label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
-input[type=text],textarea,select{width:100%;font:13.5px "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#0f0e10;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+input[type=text],textarea,select{width:100%;font:13.5px Futura,"Futura PT",Jost,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#0f0e10;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
 textarea{resize:vertical;min-height:64px}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1}
-button{font:600 13px "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#26222a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+button{font:600 13px Futura,"Futura PT",Jost,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#26222a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
 button:hover{background:#302b35}
 button.primary{background:var(--accent);color:#1a1210;border-color:transparent}
 button.small{padding:4px 8px;font-size:12px;flex:none}
