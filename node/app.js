@@ -270,7 +270,7 @@
       ctx.globalAlpha = 1;
     }
     // big labels
-    if (L.assets.length) bigLabel(state.labelTop, 44, 112, A(T.assets + 0.4), L.assets.length + L.extras.length);
+    if (L.assets.length) bigLabel(state.labelTop, 44, 112, A(T.assets + 0.4));
     if (L.extras.length) bigLabel(state.labelBottom, 44, L.extras[0]._y - 70, A(T.extras + 0.3));
     ctx.restore();
   }
