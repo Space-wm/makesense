@@ -146,7 +146,7 @@
     const fs = big ? 34 : n._w < 220 ? 24 : 28, is = big ? 30 : 24;
     icon(n.kind, x + 4, y - fs - 4 - (is - fs) / 2 - 4, is);
     ctx.font = `700 ${fs}px ${FONT}`; ctx.fillStyle = '#f2f2f4'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(fit(n.name || (n.kind === 'text' ? 'Text' : n.fileName || 'Untitled'), w - is - 16), x + is + 16, y - 16);
+    ctx.fillText(fit(n.name || (n.kind === 'text' ? 'Text' : n.fileName || 'Untitled'), w - is - 16 + 30), x + is + 16, y - 16);
     // card
     ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
     ctx.fillStyle = '#1a1a1d'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill();
@@ -245,13 +245,18 @@
       L.assets.forEach(n => port(n._x + n._w, n._y + 30));
       state.texts.forEach(n => port(n._x + n._w, n._y + 30));
       port(h._x, h._y + 30); port(h._x + h._w, h._y + 30); port(h._x + h._w, h._y + h._h * 0.35);
-      if (L.extras.length) port(h._x, h._y + h._h - 30);
+      ctx.globalAlpha = 1;
+    }
+    const pe = A(T.extras);
+    if (pe > 0 && L.extras.length) {
+      ctx.globalAlpha = pe;
+      port(h._x, h._y + h._h - 30);
       L.extras.forEach(n => port(n._x, n._y + 30));
       ctx.globalAlpha = 1;
     }
     // big labels
     if (L.assets.length) { const f = L.assets[0]; bigLabel(state.labelTop, clamp(f._x - 70, 36, W), f._y + f._h - 30, A(T.assets + 0.4)); }
-    if (L.extras.length) bigLabel(state.labelBottom, 36, L.extras[0]._y - 60, A(T.extras + 0.3));
+    if (L.extras.length) bigLabel(state.labelBottom, 36, L.extras[0]._y - (L.extras[0]._x < 420 ? 66 : 30), A(T.extras + 0.3));
     ctx.restore();
   }
 
@@ -281,7 +286,7 @@
       im.src = n.src; n.el = im;
     }
   }
-  // Main result = the first video (else the last file); the next 3 go on top, the rest below.
+  // Main result = the first video (else the last file); the next 3 (4 when there are 7+) go on top, up to 3 more below.
   function fromFiles(files) {
     files = [...files].filter(f => /^(image|video)\//.test(f.type));
     if (!files.length) return;
@@ -289,8 +294,9 @@
     if (hi < 0) hi = files.length - 1;
     const rest = files.filter((_, i) => i !== hi);
     state.hero = mk('video', ''); setMedia(state.hero, files[hi]);
-    state.assets = rest.slice(0, 3).map(f => { const n = mk('image'); setMedia(n, f); return n; });
-    state.extras = rest.slice(3, 6).map(f => { const n = mk('image'); setMedia(n, f); return n; });
+    const nTop = rest.length > 6 ? 4 : 3;
+    state.assets = rest.slice(0, nTop).map(f => { const n = mk('image'); setMedia(n, f); return n; });
+    state.extras = rest.slice(nTop, nTop + 3).map(f => { const n = mk('image'); setMedia(n, f); return n; });
     renderPanel(); loadFonts(); restart();
   }
 
@@ -394,9 +400,22 @@
   addEventListener('dragleave', () => drop.classList.remove('on'));
   addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); fromFiles(e.dataTransfer.files); });
 
+  // Frame-exact render for offline export: seek every video to time t, then draw.
+  async function renderAt(t) {
+    frozenT = t;
+    await Promise.all(allNodes().filter(n => n.kind === 'video' && n.el && isFinite(n.el.duration)).map(n => new Promise(res => {
+      const v = n.el; v.pause();
+      const target = Math.min((t % v.duration) + 0.02, v.duration - 0.01); // mid-frame, so the seek lands on the intended frame
+      if (Math.abs(v.currentTime - target) < 1e-4 && v.readyState >= 2) return res();
+      v.addEventListener('seeked', res, { once: true }); v.currentTime = target;
+    })));
+    draw(t);
+  }
+  function release() { frozenT = null; restart(); }
+
   // small API for automated rendering
   window.NodeCard = {
-    state, fromFiles, restart, stillBlob, recordBlob, revealEnd, mk,
+    state, fromFiles, restart, stillBlob, recordBlob, revealEnd, mk, renderAt, release,
     set(patch) { Object.assign(state, patch); $('labelTop').value = state.labelTop; $('labelBottom').value = state.labelBottom; $('anim').checked = state.anim; $('flow').checked = state.flow; renderPanel(); loadFonts(); restart(); },
   };
 
