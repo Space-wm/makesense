@@ -17,3 +17,7 @@ This repository is **public** and `main` is served as-is by GitHub Pages. Anythi
 
 - Work on a branch; push to `main` only when the user asks for that deploy.
 - After any change to the inline `<script>`, recompute the CSP `script-src` sha256 hash.
+
+## Video projects
+
+- When making or organizing a video (new project, generating shots, sorting picks), follow `.claude/skills/video-project/SKILL.md`: SEQ folder template under `projects/`, file naming `SEQ03_SH020_v02_desc.ext`, and the step order there.
